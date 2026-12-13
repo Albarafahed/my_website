@@ -289,3 +289,15 @@ body{color:#26332d}
     font-size:.92rem!important;
   }
 }
+
+
+/* Keep the small section label aligned with the section's left edge on mobile */
+@media(max-width:640px){
+  .section-heading>p.section-eyebrow{
+    width:fit-content!important;
+    justify-content:flex-start!important;
+    margin-left:0!important;
+    margin-right:auto!important;
+    text-align:left!important;
+  }
+}
