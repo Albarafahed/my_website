@@ -224,3 +224,68 @@ body{color:#26332d}
     margin-right:auto!important;
   }
 }
+
+/* Refined typography, section eyebrow placement and journey number contrast */
+.section-eyebrow{
+  min-height:1rem;
+  width:fit-content;
+  font-size:.7rem!important;
+  line-height:1.35!important;
+  letter-spacing:.18em!important;
+  color:#587763!important;
+}
+.section-heading-title{
+  font-size:clamp(1rem,4.2vw,2rem)!important;
+  line-height:1.2!important;
+  letter-spacing:-.04em!important;
+}
+.section-heading>p:last-child{
+  font-size:1rem;
+  line-height:1.75;
+  max-width:44rem;
+}
+.journey-number{
+  color:#dcebdd!important;
+  background:#10203a!important;
+  border-color:#789782!important;
+  font-size:.9rem!important;
+  letter-spacing:.02em;
+  text-shadow:0 1px 1px rgba(0,0,0,.28);
+}
+#journey .relative.mb-4 .text-white{
+  font-size:1rem;
+  line-height:1.4;
+  color:#26332d!important;
+}
+#journey .relative.mb-4 .text-muted-foreground{
+  font-size:.875rem;
+  line-height:1.5;
+}
+@media(max-width:640px){
+  .section-eyebrow{
+    justify-content:center!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    font-size:.68rem!important;
+    letter-spacing:.16em!important;
+  }
+  .section-heading-title{
+    font-size:clamp(.98rem,4.35vw,1.55rem)!important;
+    line-height:1.25!important;
+  }
+  .section-heading>p:last-child{
+    font-size:.94rem!important;
+    line-height:1.72!important;
+  }
+  #journey .relative.mb-4 .text-white{
+    font-size:.98rem!important;
+    line-height:1.35!important;
+  }
+  #journey .relative.mb-4 .text-muted-foreground{
+    font-size:.84rem!important;
+  }
+  .journey-number{
+    color:#e5f1e6!important;
+    font-size:.92rem!important;
+  }
+}
