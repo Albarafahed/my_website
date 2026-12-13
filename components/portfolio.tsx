@@ -89,7 +89,7 @@ function Navbar() {
         </div>
 
         <div className="hidden lg:block">
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="petrol-button">
             <Link href="#contact">Let&apos;s connect <ArrowRight className="size-3.5" /></Link>
           </Button>
         </div>
@@ -134,7 +134,7 @@ function Hero() {
             {profile.headline}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.32 }} className="mt-9 flex flex-wrap gap-3">
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="petrol-button">
               <a href={profile.cvPath} download><Download className="size-4" />Download CV</a>
             </Button>
             <Button asChild variant="outline" size="lg">
