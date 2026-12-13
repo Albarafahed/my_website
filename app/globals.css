@@ -900,23 +900,24 @@ a[role="button"]:active *,
 .project-tech:hover * { color: #FFFFFF !important; }
 
 
-/* Profile value chips — explicit selector prevents utility-style overrides. */
-.profile-card .hero-value-chip,
-.hero-section .hero-value-chip {
+/* About section value chips — target the actual chip element globally. */
+.hero-value-chip {
   background-color: #178499 !important;
-  border-color: #178499 !important;
+  background-image: none !important;
+  border: 1px solid #178499 !important;
   color: #FFFFFF !important;
 }
-.profile-card .hero-value-chip:hover,
-.hero-section .hero-value-chip:hover {
+.hero-value-chip:hover,
+.hero-value-chip:focus-visible {
   background-color: #42A6B6 !important;
+  background-image: none !important;
   border-color: #42A6B6 !important;
   color: #FFFFFF !important;
   transform: translateY(-2px);
 }
-.profile-card .hero-value-chip:active,
-.hero-section .hero-value-chip:active {
+.hero-value-chip:active {
   background-color: #126C7D !important;
+  background-image: none !important;
   border-color: #126C7D !important;
   color: #FFFFFF !important;
 }
