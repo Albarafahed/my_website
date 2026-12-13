@@ -59,7 +59,7 @@ function ExternalLink({ href, children, className }: { href: string; children: R
 
 function Background() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#050d22]">
+    <div aria-hidden="true" className="site-background pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0 bg-hero-grid bg-[length:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_74%)]" />
       <div className="orb orb-one" />
       <div className="orb orb-two" />
@@ -74,15 +74,15 @@ function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-[#08132f]/75 px-4 py-3 backdrop-blur-xl sm:px-5">
-        <Link href="#top" className="flex items-center gap-2 text-sm font-bold tracking-[-0.02em] text-white" onClick={() => setIsOpen(false)}>
+      <nav className="site-nav mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
+        <Link href="#top" className="site-brand flex items-center gap-2 text-sm font-bold tracking-[-0.02em]" onClick={() => setIsOpen(false)}>
           <span className="grid size-8 place-items-center rounded-lg bg-cyan font-mono text-xs text-navy">AF</span>
           <span>albara.dev</span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition hover:bg-white/[0.06] hover:text-white">
+            <Link key={item.href} href={item.href} className="site-nav-link rounded-lg px-3 py-2 text-sm transition">
               {item.label}
             </Link>
           ))}
@@ -94,16 +94,16 @@ function Navbar() {
           </Button>
         </div>
 
-        <button className="grid size-9 place-items-center rounded-lg text-white lg:hidden" onClick={() => setIsOpen((value) => !value)} aria-label="Toggle menu" aria-expanded={isOpen}>
+        <button className="mobile-menu-button grid size-9 place-items-center rounded-lg lg:hidden" onClick={() => setIsOpen((value) => !value)} aria-label="Toggle menu" aria-expanded={isOpen}>
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </nav>
       <AnimatePresence>
         {isOpen ? (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mx-auto max-w-6xl overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-[#08132f]/95 px-4 pb-4 backdrop-blur-xl lg:hidden">
+          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mobile-nav mx-auto max-w-6xl overflow-hidden rounded-b-2xl px-4 pb-4 lg:hidden">
             <div className="grid gap-1 pt-2">
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-white/[0.06] hover:text-white" onClick={() => setIsOpen(false)}>
+                <Link key={item.href} href={item.href} className="site-nav-link rounded-lg px-3 py-2.5 text-sm" onClick={() => setIsOpen(false)}>
                   {item.label}
                 </Link>
               ))}
@@ -117,14 +117,14 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="top" className="relative mx-auto flex min-h-[calc(100svh-88px)] max-w-6xl items-center px-6 pb-16 pt-20 sm:px-8 lg:pb-24 lg:pt-28">
+    <section id="top" className="hero-section relative mx-auto flex min-h-[calc(100svh-88px)] max-w-6xl items-center px-6 pb-16 pt-16 sm:px-8 lg:pb-24 lg:pt-20">
       <div className="grid w-full items-center gap-14 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
         <div className="relative z-10">
           <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-cyan">
             <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-cyan" /></span>
             {profile.availability}
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.62, delay: 0.08 }} className="max-w-3xl text-balance text-5xl font-bold leading-[0.98] tracking-[-0.065em] text-white sm:text-6xl lg:text-7xl">
+          <motion.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.62, delay: 0.08 }} className="hero-title max-w-3xl text-balance text-5xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
             Albara Fahed <span className="text-gradient">Alharissy</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.14 }} className="mt-6 font-mono text-sm font-bold uppercase tracking-[0.12em] text-cyan sm:text-base">
@@ -155,20 +155,20 @@ function Hero() {
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative mx-auto w-full max-w-md lg:ml-auto">
-          <motion.div animate={{ y: [-7, 7, -7], rotate: [-1, 1, -1] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="relative aspect-square rounded-[2rem] border border-cyan/25 bg-gradient-to-br from-[#153373] via-[#0d2050] to-[#08132f] p-3 shadow-cyan-lg">
-            <div className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle_at_20%_15%,rgba(36,230,255,.35),transparent_25%),radial-gradient(circle_at_85%_90%,rgba(69,93,255,.23),transparent_33%)]" />
-            <div className="relative h-full overflow-hidden rounded-[1.55rem] border border-white/10 bg-[#08132f]">
-              <Image src={profile.avatar} alt={`Profile photo of ${profile.name}`} fill priority sizes="(max-width: 768px) 90vw, 450px" className="object-cover object-top opacity-90 mix-blend-luminosity" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_38%,rgba(8,19,47,.2)_58%,rgba(8,19,47,.96)_100%)]" />
+        <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="hero-portrait relative mx-auto w-full max-w-md lg:ml-auto">
+          <motion.div animate={{ y: [-7, 7, -7], rotate: [-1, 1, -1] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="hero-portrait-frame relative aspect-[.92] rounded-[2rem] p-2.5 shadow-cyan-lg sm:aspect-square">
+            <div className="hero-portrait-glow absolute inset-0 rounded-[2rem]" />
+            <div className="hero-portrait-image relative h-full overflow-hidden rounded-[1.55rem]">
+              <Image src={profile.avatar} alt={`Profile photo of ${profile.name}`} fill priority sizes="(max-width: 768px) 90vw, 450px" className="object-cover object-top" />
+              <div className="hero-portrait-shade absolute inset-0" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-cyan">Engineering reliable systems</p>
                 <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-white">Junior .NET Developer</p>
               </div>
             </div>
           </motion.div>
-          <div className="absolute -bottom-5 -left-5 grid size-20 place-items-center rounded-2xl border border-white/15 bg-[#102454]/90 text-cyan shadow-cyan backdrop-blur"><Sparkles className="size-7" /></div>
-          <div className="absolute -right-5 top-1/4 rounded-xl border border-cyan/20 bg-[#0a1737]/90 px-4 py-3 text-xs font-medium text-white shadow-cyan backdrop-blur"><span className="mr-2 text-cyan">01</span> Build with intent</div>
+          <div className="hero-float-mark absolute -bottom-4 -left-4 grid size-16 place-items-center rounded-2xl text-cyan shadow-cyan backdrop-blur"><Sparkles className="size-7" /></div>
+          <div className="hero-note absolute -right-4 top-1/4 rounded-xl px-4 py-3 text-xs font-medium shadow-cyan backdrop-blur"><span className="mr-2 text-cyan">01</span> Build with intent</div>
         </motion.div>
       </div>
       <Link href="#about" aria-label="Scroll to about section" className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 text-muted-foreground transition hover:text-cyan sm:flex sm:flex-col sm:items-center sm:gap-2"><span className="text-[10px] font-bold uppercase tracking-[0.18em]">Explore</span><ArrowDown className="size-4 animate-bounce" /></Link>
@@ -182,14 +182,14 @@ function About() {
     <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
       <div className="grid items-center gap-12 lg:grid-cols-[.88fr_1.12fr]">
         <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative mx-auto w-full max-w-sm">
-          <Card className="relative overflow-hidden p-6 shadow-cyan">
+          <Card className="profile-card relative overflow-hidden p-6 shadow-cyan">
             <div className="absolute right-0 top-0 size-40 translate-x-1/3 -translate-y-1/3 rounded-full border border-cyan/20" />
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan">Developer profile</p>
             <div className="mt-8 grid gap-5">
               {highlights.map((item, index) => (
                 <div key={item} className="flex items-center gap-4">
                   <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-cyan/20 bg-cyan/10 font-mono text-xs font-bold text-cyan">0{index + 1}</span>
-                  <span className="text-sm font-semibold text-slate-200">{item}</span>
+                  <span className="text-sm font-semibold">{item}</span>
                 </div>
               ))}
             </div>
@@ -217,9 +217,9 @@ function Skills() {
           const Icon = group.icon;
           return (
             <motion.div key={group.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: index * 0.08 }}>
-              <Card className="h-full p-6 transition hover:-translate-y-1 hover:border-cyan/30 hover:shadow-cyan sm:p-7">
+              <Card className="skill-card h-full p-6 transition hover:-translate-y-1 hover:border-cyan/30 hover:shadow-cyan sm:p-7">
                 <div className="flex items-start justify-between gap-6"><div><h3 className="text-xl font-bold tracking-[-0.025em] text-white">{group.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{group.description}</p></div><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-cyan/10 text-cyan"><Icon className="size-5" /></span></div>
-                <div className="mt-6 flex flex-wrap gap-2">{group.skills.map((skill) => <span key={skill} className="rounded-lg border border-white/10 bg-white/[0.035] px-2.5 py-1.5 text-xs font-medium text-slate-300">{skill}</span>)}</div>
+                <div className="mt-6 flex flex-wrap gap-2">{group.skills.map((skill) => <span key={skill} className="skill-tag rounded-lg px-2.5 py-1.5 text-xs font-medium">{skill}</span>)}</div>
               </Card>
             </motion.div>
           );
@@ -239,8 +239,8 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
   return (
     <AnimatePresence>
       {project ? (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 grid place-items-center bg-[#030817]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={onClose}>
-          <motion.div initial={{ opacity: 0, scale: 0.96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 18 }} transition={{ duration: 0.2 }} onMouseDown={(event) => event.stopPropagation()} className="w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-[#0b193b] shadow-2xl">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="project-dialog-backdrop fixed inset-0 z-50 grid place-items-center p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={onClose}>
+          <motion.div initial={{ opacity: 0, scale: 0.96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 18 }} transition={{ duration: 0.2 }} onMouseDown={(event) => event.stopPropagation()} className="project-dialog w-full max-w-xl overflow-hidden rounded-3xl shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-5"><span className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">{project.category}</span><button className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-white/[0.08] hover:text-white" onClick={onClose} aria-label="Close project details"><X className="size-5" /></button></div>
             <div className="p-6 sm:p-8"><h3 id="project-title" className="text-2xl font-bold tracking-[-0.03em] text-white">{project.title}</h3><p className="mt-4 leading-7 text-muted-foreground">{project.description}</p>
               <div className="mt-7"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Highlights</p><ul className="mt-4 grid gap-3 sm:grid-cols-2">{project.highlights.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-slate-300"><Check className="mt-1 size-3.5 shrink-0 text-cyan" />{item}</li>)}</ul></div><div className="mt-8 flex flex-wrap gap-3">{project.repository ? <Button asChild><ExternalLink href={project.repository}><Github className="size-4" />Open repository <ArrowUpRight className="size-4" /></ExternalLink></Button> : null}<Button variant="outline" onClick={onClose}>Close</Button></div></div>
@@ -258,8 +258,8 @@ function Projects() {
 
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
-      <div className="no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">{projectCategories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${category === item ? "border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}</div>
+      <div className="projects-heading flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
+      <div className="project-filters no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">{projectCategories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${category === item ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}</div>
       <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{filteredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} onDetails={setSelectedProject} />)}</motion.div>
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
@@ -281,15 +281,15 @@ function Contact() {
       id="contact"
       className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8"
     >
-      <Card className="relative overflow-hidden p-7 sm:p-12">
+      <Card className="contact-panel relative overflow-hidden p-7 sm:p-12">
         <div className="absolute -right-20 -top-28 size-80 rounded-full bg-cyan/10 blur-3xl" />
-        <div className="absolute -bottom-28 -left-24 size-72 rounded-full bg-blue-600/15 blur-3xl" />
+        <div className="contact-panel-glow absolute -bottom-28 -left-24 size-72 rounded-full blur-3xl" />
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
           <div>
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan">
               <span className="size-2 rounded-full bg-cyan" />
-              Available for internships
+              {profile.availability}
             </p>
 
             <h2 className="mt-5 max-w-xl text-balance text-3xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
@@ -323,7 +323,7 @@ function Contact() {
 
             {/* GitHub */}
             <ExternalLink href={profile.github} className="contact-link">
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
+              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
                 <Github className="size-5" />
               </span>
 
@@ -331,7 +331,7 @@ function Contact() {
                 <span className="block text-xs text-muted-foreground">
                   GitHub
                 </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
+                <span className="mt-0.5 block text-sm font-semibold">
                   @Albarafahed
                 </span>
               </span>
@@ -341,7 +341,7 @@ function Contact() {
 
             {/* LinkedIn */}
             <ExternalLink href={profile.linkedin} className="contact-link">
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
+              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
                 <Linkedin className="size-5" />
               </span>
 
@@ -349,7 +349,7 @@ function Contact() {
                 <span className="block text-xs text-muted-foreground">
                   LinkedIn
                 </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
+                <span className="mt-0.5 block text-sm font-semibold">
                   albara-csharp-developer
                 </span>
               </span>
@@ -362,7 +362,7 @@ function Contact() {
               href="mailto:alharissyalbara@gmail.com"
               className="contact-link"
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
+              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
                 <Mail className="size-5" />
               </span>
 
@@ -370,7 +370,7 @@ function Contact() {
                 <span className="block text-xs text-muted-foreground">
                   Email
                 </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
+                <span className="mt-0.5 block text-sm font-semibold">
                   alharissyalbara@gmail.com
                 </span>
               </span>
@@ -383,7 +383,7 @@ function Contact() {
               href="https://wa.me/967774559799"
               className="contact-link"
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
+              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
                 <MessageCircle className="size-5" />
               </span>
 
@@ -391,7 +391,7 @@ function Contact() {
                 <span className="block text-xs text-muted-foreground">
                   WhatsApp
                 </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
+                <span className="mt-0.5 block text-sm font-semibold">
                   +967 774 559 799
                 </span>
               </span>
@@ -404,7 +404,7 @@ function Contact() {
               href="tel:+967774559799"
               className="contact-link"
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
+              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
                 <Phone className="size-5" />
               </span>
 
@@ -412,7 +412,7 @@ function Contact() {
                 <span className="block text-xs text-muted-foreground">
                   Phone
                 </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
+                <span className="mt-0.5 block text-sm font-semibold">
                   +967 774 559 799
                 </span>
               </span>
@@ -428,7 +428,7 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer className="border-t border-white/10 px-6 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><p className="text-sm text-muted-foreground">Designed &amp; Developed by <span className="font-semibold text-white">Albara Fahed Alharissy</span></p><div className="flex items-center gap-4">{socialLinks.map((social) => { const Icon = social.icon; return <ExternalLink key={social.label} href={social.href} className="text-muted-foreground transition hover:text-cyan"><Icon className="size-4" aria-label={social.label} /></ExternalLink>; })}<span className="text-xs text-slate-500">© {new Date().getFullYear()}</span></div></div></footer>;
+  return <footer className="border-t border-white/10 px-6 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><p className="text-sm text-muted-foreground">Designed &amp; Developed by <span className="font-semibold">Albara Fahed Alharissy</span></p><div className="flex items-center gap-4">{socialLinks.map((social) => { const Icon = social.icon; return <ExternalLink key={social.label} href={social.href} className="text-muted-foreground transition hover:text-cyan"><Icon className="size-4" aria-label={social.label} /></ExternalLink>; })}<span className="text-xs text-slate-500">© {new Date().getFullYear()}</span></div></div></footer>;
 }
 
 export function Portfolio() {
