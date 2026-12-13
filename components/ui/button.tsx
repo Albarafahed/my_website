@@ -5,13 +5,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#178499] focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100",
   {
     variants: {
       variant: {
-        default: "bg-cyan text-navy shadow-cyan hover:-translate-y-0.5 hover:bg-cyan/90",
-        outline: "border border-white/15 bg-white/[0.03] text-ink hover:border-cyan/50 hover:bg-cyan/10",
-        ghost: "text-muted-foreground hover:bg-white/[0.06] hover:text-white",
+        default: "bg-[#178499] text-white shadow-md shadow-[#178499]/20 hover:-translate-y-0.5 hover:bg-[#126C7D] hover:text-white hover:shadow-lg hover:shadow-[#178499]/25 active:translate-y-0 active:bg-[#0F5B69] active:shadow-sm",
+        outline: "border border-[#BFC8CC] bg-white text-[#292F33] shadow-sm hover:-translate-y-0.5 hover:border-[#178499] hover:bg-[#178499] hover:text-white hover:shadow-md hover:shadow-[#178499]/15 active:translate-y-0 active:bg-[#126C7D] active:text-white",
+        ghost: "text-[#505A60] hover:-translate-y-0.5 hover:bg-[#178499]/10 hover:text-[#126C7D] active:translate-y-0 active:bg-[#178499]/20",
       },
       size: {
         default: "h-11 px-5",
