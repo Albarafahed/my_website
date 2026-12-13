@@ -78,34 +78,34 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.035, 0.18) }}
-      className="group"
+      className="project-card-wrap group"
     >
       <Card className="project-card flex h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
-        <div className={`relative flex h-44 items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br ${toneMap[project.category]}`}>
-          <div aria-hidden="true" className="absolute inset-0 bg-[#08132f]/35" />
+        <div className={`project-preview relative flex h-44 items-center justify-center overflow-hidden ${toneMap[project.category]}`}>
+          <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
-          <div className="relative grid size-24 place-items-center rounded-3xl border border-cyan/25 bg-[#08132f]/70 text-cyan shadow-[0_0_55px_rgba(34,211,238,0.14)] backdrop-blur-sm transition duration-500 group-hover:scale-110 group-hover:border-cyan/50">
+          <div className="project-icon-tile relative grid size-24 place-items-center rounded-3xl text-cyan transition duration-500 group-hover:scale-105">
             <Icon className="size-11" strokeWidth={1.6} />
           </div>
-          <div className="absolute left-3 top-3 rounded-full border border-white/10 bg-[#08132f]/80 px-3 py-1 text-xs font-semibold text-cyan backdrop-blur">
+          <div className="project-category absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur">
             {project.category}
           </div>
           {project.featured ? (
-            <div className="absolute right-3 top-3 rounded-full border border-cyan/25 bg-[#08132f]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-cyan backdrop-blur">
+            <div className="project-featured absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] backdrop-blur">
               Featured
             </div>
           ) : null}
         </div>
 
-        <div className="flex flex-1 flex-col p-5">
+        <div className="project-card-content flex flex-1 flex-col p-5">
           <h3 className="text-xl font-bold tracking-[-0.02em] text-white">{project.title}</h3>
           <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{project.description}</p>
 
           {project.featured ? (
             <ul className="mt-4 grid gap-2">
               {project.highlights.slice(0, 2).map((item) => (
-                <li key={item} className="flex gap-2 text-xs leading-5 text-slate-300">
+                <li key={item} className="flex gap-2 text-xs leading-5 text-muted-foreground">
                   <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan" />
                   <span>{item}</span>
                 </li>
@@ -115,7 +115,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
 
           <div className="mt-5 flex flex-wrap gap-2">
             {project.technologies.slice(0, 4).map((technology) => (
-              <span key={technology} className="rounded-md border border-white/10 bg-white/[0.035] px-2.5 py-1 text-[11px] font-medium text-slate-300">
+              <span key={technology} className="project-tech rounded-md px-2.5 py-1 text-[11px] font-medium">
                 {technology}
               </span>
             ))}
