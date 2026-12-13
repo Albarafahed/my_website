@@ -180,7 +180,7 @@ function About() {
   const highlights = ["C# / .NET backend developer", "Clean Architecture & API security", "SQL Server & data-access design"];
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <SectionHeading eyebrow="About me" title="Intentional software, engineered to last." />
+      <SectionHeading eyebrow="About" title="Intentional software, engineered to last." />
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
         <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative w-full max-w-sm">
           <Card className="profile-card relative overflow-hidden p-6 shadow-cyan">
@@ -210,7 +210,7 @@ function About() {
 function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <SectionHeading eyebrow="Capabilities" title="A backend-first toolkit." description="Practical backend capabilities demonstrated across API and desktop projects — from architecture and database design to authentication, authorization, and testing." />
+      <SectionHeading eyebrow="Skills" title="A backend-first toolkit." description="Practical backend capabilities demonstrated across API and desktop projects — from architecture and database design to authentication, authorization, and testing." />
       <div className="mt-14 grid gap-5 sm:grid-cols-2">
         {skillGroups.map((group, index) => {
           const Icon = group.icon;
@@ -269,7 +269,7 @@ function Journey() {
   return (
     <section id="journey" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
       <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming to building backend systems that solve practical problems." />
-      <div className="relative mt-10 max-w-3xl pl-0"><div className="absolute bottom-6 left-6 top-6 w-px bg-gradient-to-b from-cyan via-cyan/35 to-transparent" />{journey.map((step, index) => <motion.div key={step} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.4 }} className="relative mb-4 flex items-center gap-5"><div className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-cyan/40 bg-[#08132f] font-mono text-xs font-bold text-cyan shadow-cyan">{String(index + 1).padStart(2, "0")}</div><div className="min-w-0 flex-1"><Card className={`p-4 transition hover:border-cyan/30 sm:px-5 ${index === journey.length - 1 ? "border-cyan/30 bg-cyan/10" : ""}`}><p className="text-sm font-semibold text-white">{step}</p><p className="mt-1 text-xs text-muted-foreground">Stage {String(index + 1).padStart(2, "0")}</p></Card></div></motion.div>)}</div>
+      <div className="relative mt-10 max-w-3xl pl-0"><div className="absolute bottom-6 left-6 top-6 w-px bg-gradient-to-b from-cyan via-cyan/35 to-transparent" />{journey.map((step, index) => <motion.div key={step} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.4 }} className="relative mb-4 flex items-center gap-5"><div className="journey-number relative z-10 grid size-12 shrink-0 place-items-center rounded-full border font-mono text-sm font-bold shadow-cyan">{String(index + 1).padStart(2, "0")}</div><div className="min-w-0 flex-1"><Card className={`p-4 transition hover:border-cyan/30 sm:px-5 ${index === journey.length - 1 ? "border-cyan/30 bg-cyan/10" : ""}`}><p className="text-sm font-semibold text-white">{step}</p><p className="mt-1 text-xs text-muted-foreground">Stage {String(index + 1).padStart(2, "0")}</p></Card></div></motion.div>)}</div>
     </section>
   );
 }
