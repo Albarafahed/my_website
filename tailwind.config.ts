@@ -6,6 +6,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ink: "#26332D",
         navy: "#26332D",
         "navy-light": "#536F5B",
         cyan: "#718A78",
