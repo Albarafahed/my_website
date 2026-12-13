@@ -608,3 +608,33 @@ body { background: #E5E7E9; color: #292F33; }
 }
 #journey .relative.mb-4 .text-muted-foreground { color: #505A60 !important; }
 ::selection { background: rgba(20,125,134,.22); color: #292F33; }
+
+
+/* Click and touch feedback */
+.back-to-top {
+  color: #FFFFFF;
+  background: #0D626A;
+  border-color: rgba(20,125,134,.35);
+  box-shadow: 0 12px 30px rgba(13,98,106,.24);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.back-to-top:hover {
+  background: #147D86;
+  box-shadow: 0 16px 34px rgba(13,98,106,.3);
+}
+.back-to-top:focus-visible {
+  outline: 3px solid rgba(20,125,134,.35);
+  outline-offset: 4px;
+}
+.project-card-wrap { cursor: default; }
+.project-card-wrap:active .project-icon-tile { transform: scale(.97); }
+.site-nav-link, .contact-link, .project-filter, .mobile-menu-button {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.project-filter:active, .mobile-menu-button:active { transform: scale(.96); }
+.contact-link:active { transform: scale(.99); }
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top, .site-nav-link, .contact-link, .project-filter, .mobile-menu-button {
+    transition: none !important;
+  }
+}
