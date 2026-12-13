@@ -757,3 +757,50 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline:3
   .project-card, .back-to-top, button, a { transition:none !important; }
   .project-card-wrap:hover .project-card { transform:none; }
 }
+
+
+/* Consistent, visible hover contrast for every interactive control */
+button:not(:disabled):hover,
+a.inline-flex.items-center.justify-center:hover,
+a[role="button"]:hover {
+  background-color: #178499 !important;
+  border-color: #178499 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(23,132,153,.20);
+}
+button:not(:disabled):hover *,
+a.inline-flex.items-center.justify-center:hover *,
+a[role="button"]:hover * {
+  color: #FFFFFF !important;
+}
+button:not(:disabled):active,
+a.inline-flex.items-center.justify-center:active,
+a[role="button"]:active {
+  background-color: #126C7D !important;
+  border-color: #126C7D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(18,108,125,.18);
+}
+/* Secondary controls and filters follow the same petrol/white hover rule. */
+.mobile-menu-button:hover,
+.project-filter:not(.is-active):hover,
+.project-dialog button:hover {
+  background-color: #178499 !important;
+  border-color: #178499 !important;
+  color: #FFFFFF !important;
+}
+.site-nav-link:hover,
+.site-nav-link:focus-visible,
+.contact-link:hover,
+.contact-link:focus-visible {
+  background-color: #178499 !important;
+  border-color: #178499 !important;
+  color: #FFFFFF !important;
+}
+.site-nav-link:hover *,
+.contact-link:hover * { color: #FFFFFF !important; }
+.back-to-top:hover {
+  background-color: #126C7D !important;
+  border-color: #126C7D !important;
+  color: #FFFFFF !important;
+}
