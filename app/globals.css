@@ -340,3 +340,83 @@ footer { padding-block: 1.75rem; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Brighter, clearer visual finish */
+:root {
+  --page: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #202d25;
+  --muted: #536158;
+  --line: #e5e9e1;
+  --accent: #83a08a;
+  --accent-strong: #587660;
+  --accent-wash: rgba(131,160,138,.14);
+  --shadow-soft: 0 18px 48px rgba(38,51,45,.055);
+}
+
+body { background-color: var(--page); color: var(--ink); }
+.site-background {
+  background:
+    radial-gradient(ellipse at 8% 2%, rgba(202,216,197,.22), transparent 34rem),
+    radial-gradient(ellipse at 95% 35%, rgba(239,229,207,.18), transparent 32rem),
+    #fbfaf7;
+}
+.site-background:after {
+  opacity: .13;
+  background-image: radial-gradient(rgba(83,111,91,.11) .55px, transparent .55px);
+}
+.site-nav, .mobile-nav {
+  background: rgba(255,255,255,.96);
+  border-color: #e8ebe5;
+  box-shadow: 0 8px 26px rgba(38,51,45,.045);
+}
+.surface-card, .profile-card, .skill-card, .project-card, .contact-panel {
+  background-color: #fff !important;
+  border-color: #e7ebe4 !important;
+}
+.surface-card, .profile-card, .skill-card, .project-card {
+  box-shadow: 0 10px 30px rgba(38,51,45,.045);
+}
+.skill-tag, .project-tech {
+  background: #f7f8f4;
+  color: #435248;
+  border-color: #e7ebe4;
+}
+.section-eyebrow { color: #587660; }
+.section-heading-title, .hero-title, .skill-card h3, .project-card h3 {
+  color: #202d25;
+}
+.section-heading > p:last-child,
+.hero-section .hero-title ~ p:not(:first-of-type),
+#about p.max-w-2xl,
+.skill-card p, .project-card p,
+#contact .contact-panel p {
+  color: #4b5950;
+}
+.hero-portrait-frame {
+  background: linear-gradient(145deg,#edf3e9,#ffffff 55%,#eaf0e7);
+  border-color: rgba(112,145,119,.28);
+  box-shadow: 0 24px 58px rgba(45,61,49,.10);
+}
+.hero-portrait-image img {
+  opacity: 1;
+  filter: none;
+}
+.hero-portrait-image:hover img { opacity: 1; filter: none; }
+.project-preview {
+  background: linear-gradient(135deg,#f0f4ed 0%,#faf9f4 56%,#edf1e8 100%);
+}
+.project-preview-wash {
+  background: radial-gradient(circle at 20% 15%,rgba(255,255,255,.92),transparent 36%),
+    linear-gradient(145deg,rgba(131,160,138,.07),rgba(239,229,207,.12));
+}
+.contact-link { background: #fff; }
+.contact-link:hover { background: #f6f9f5; }
+.project-filter { background: #fff; }
+.project-filter.is-active { background: #587660; border-color: #587660; }
+.journey-number {
+  background: #1d3049 !important;
+  color: #f0f5ed !important;
+  border-color: #9ab29c !important;
+}
