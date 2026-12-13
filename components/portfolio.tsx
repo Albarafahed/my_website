@@ -180,8 +180,9 @@ function About() {
   const highlights = ["C# / .NET backend developer", "Clean Architecture & API security", "SQL Server & data-access design"];
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <div className="grid items-center gap-12 lg:grid-cols-[.88fr_1.12fr]">
-        <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative mx-auto w-full max-w-sm">
+      <SectionHeading eyebrow="About me" title="Intentional software, engineered to last." />
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative w-full max-w-sm">
           <Card className="profile-card relative overflow-hidden p-6 shadow-cyan">
             <div className="absolute right-0 top-0 size-40 translate-x-1/3 -translate-y-1/3 rounded-full border border-cyan/20" />
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan">Developer profile</p>
@@ -196,9 +197,8 @@ function About() {
             <div className="mt-8 border-t border-white/10 pt-5"><span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground"><span className="size-2 rounded-full bg-cyan" /> {profile.location}</span></div>
           </Card>
         </motion.div>
-        <div>
-          <SectionHeading eyebrow="About me" title="Intentional software, engineered to last." />
-          <p className="mt-7 max-w-2xl text-pretty leading-8 text-muted-foreground">{profile.summary}</p>
+        <div className="min-w-0">
+          <p className="max-w-2xl text-pretty leading-8 text-muted-foreground">{profile.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {["Structured code", "Layered architecture", "Practical systems"].map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300">{item}</span>)}
           </div>
@@ -207,7 +207,6 @@ function About() {
     </section>
   );
 }
-
 function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
