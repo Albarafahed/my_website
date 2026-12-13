@@ -192,3 +192,35 @@ body{color:#26332d}
 @media(min-width:1024px){
   .section-heading-title{font-size:clamp(1.8rem,2.6vw,2.25rem)!important}
 }
+
+/* Center section labels, titles and supporting copy on mobile */
+@media(max-width:640px){
+  .section-heading{
+    margin-left:auto!important;
+    margin-right:auto!important;
+    text-align:center!important;
+  }
+  .section-heading>p:first-child{
+    justify-content:center!important;
+    text-align:center!important;
+  }
+  .section-heading-title{
+    width:100%;
+    text-align:center!important;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .section-heading>p:not(:first-child){
+    margin-left:auto!important;
+    margin-right:auto!important;
+    text-align:center!important;
+  }
+  .projects-heading{
+    align-items:center!important;
+    text-align:center!important;
+  }
+  .projects-heading>.section-heading{
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
