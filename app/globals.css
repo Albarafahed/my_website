@@ -165,3 +165,18 @@ body{color:#26332d}
  .hero-section>div>div:first-child>*:nth-child(4){font-size:.82rem!important}
  .hero-section .hero-portrait-frame{aspect-ratio:.72!important}
 }
+
+/* Consistent section-heading alignment and About composition */
+.section-heading{width:100%;max-width:42rem;margin-left:0;margin-right:auto;text-align:left}
+.section-heading>p:first-child{display:flex;align-items:center;justify-content:flex-start;width:100%;margin-bottom:1rem}
+.section-heading-title{max-width:42rem;text-align:left}
+#about>.section-heading{margin-bottom:0}
+#about>.mt-10{margin-top:2.5rem}
+@media(max-width:640px){
+  #about .grid{display:grid!important;grid-template-columns:minmax(0,1fr);gap:1.5rem!important}
+  #about .grid>div:first-child,#about .grid>div:last-child{order:initial!important;width:100%;max-width:none}
+  #about .grid>div:first-child{max-width:100%}
+  #about>.mt-10{margin-top:1.75rem}
+  .section-heading{max-width:100%}
+  .section-heading-title{max-width:100%}
+}
