@@ -921,3 +921,22 @@ a[role="button"]:active *,
   border-color: #126C7D !important;
   color: #FFFFFF !important;
 }
+
+
+/* Final contrast safeguard: white text and icons on solid petrol buttons. */
+button[class*="bg-[#178499]"],
+a[class*="bg-[#178499]"],
+[role="button"][class*="bg-[#178499]"],
+button[class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]),
+a[class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]),
+[role="button"][class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]) {
+  color: #FFFFFF !important;
+}
+button[class*="bg-[#178499]"] *,
+a[class*="bg-[#178499]"] *,
+[role="button"][class*="bg-[#178499]"] *,
+button[class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]) *,
+a[class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]) *,
+[role="button"][class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]) * {
+  color: #FFFFFF !important;
+}
