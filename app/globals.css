@@ -804,3 +804,75 @@ a[role="button"]:active {
   border-color: #126C7D !important;
   color: #FFFFFF !important;
 }
+
+
+/* Accessible petrol contrast: white text on every solid petrol surface. */
+.bg-cyan,
+[class~="bg-cyan"],
+.project-filter.is-active,
+.journey-number,
+.site-brand > span:first-child,
+.back-to-top {
+  color: #FFFFFF !important;
+}
+.bg-cyan *,
+[class~="bg-cyan"] *,
+.project-filter.is-active *,
+.journey-number *,
+.site-brand > span:first-child *,
+.back-to-top * {
+  color: #FFFFFF !important;
+}
+
+/* Softer, brighter petrol hover — applies to primary, outline, ghost,
+   mobile, modal, filter (including Backend), and CTA buttons. */
+button:not(:disabled):hover,
+a.inline-flex.items-center.justify-center:hover,
+a[role="button"]:hover,
+.project-filter:not(.is-active):hover,
+.mobile-menu-button:hover,
+.project-dialog button:hover,
+.site-nav-link:hover,
+.site-nav-link:focus-visible,
+.contact-link:hover,
+.contact-link:focus-visible {
+  background-color: #42A6B6 !important;
+  border-color: #42A6B6 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 7px 18px rgba(23,132,153,.16);
+  filter: none !important;
+}
+button:not(:disabled):hover *,
+a.inline-flex.items-center.justify-center:hover *,
+a[role="button"]:hover *,
+.project-filter:not(.is-active):hover *,
+.mobile-menu-button:hover *,
+.project-dialog button:hover *,
+.site-nav-link:hover *,
+.contact-link:hover * {
+  color: #FFFFFF !important;
+}
+button:not(:disabled):active,
+a.inline-flex.items-center.justify-center:active,
+a[role="button"]:active,
+.project-filter:active,
+.mobile-menu-button:active,
+.project-dialog button:active {
+  background-color: #178499 !important;
+  border-color: #178499 !important;
+  color: #FFFFFF !important;
+}
+button:not(:disabled):active *,
+a.inline-flex.items-center.justify-center:active *,
+a[role="button"]:active *,
+.project-filter:active * {
+  color: #FFFFFF !important;
+}
+
+/* Petrol icons, labels, and chips retain white foreground when filled. */
+[class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]) {
+  color: #FFFFFF !important;
+}
+[class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]) * {
+  color: #FFFFFF !important;
+}
