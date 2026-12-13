@@ -127,3 +127,41 @@ body{color:#26332d}
  #about p.max-w-2xl{font-size:.96rem;line-height:1.82}
 }
 @media(max-width:360px){.hero-section>div{grid-template-columns:minmax(0,1fr) 108px;column-gap:.65rem}.hero-section .hero-title{font-size:1.75rem}.hero-section .hero-title~p:not(:first-of-type){font-size:.86rem}}
+
+
+/* Mobile hero: deliberate two-column composition, with actions below */
+@media(max-width:640px){
+  .hero-section{display:block;min-height:0!important;padding:1.5rem 1.1rem 2.4rem!important}
+  .hero-section>div{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(118px,.88fr);column-gap:1rem;row-gap:.8rem;align-items:start}
+  .hero-section>div>div:first-child{display:contents}
+  .hero-section>div>div:first-child>*:nth-child(1){grid-column:1/-1;grid-row:1;margin:0 0 .35rem!important;max-width:max-content;font-size:.62rem!important;line-height:1.4;padding:.4rem .65rem}
+  .hero-section>div>div:first-child>*:nth-child(2){grid-column:1;grid-row:2;margin:0!important;max-width:none;font-size:clamp(1.75rem,7.6vw,2.35rem)!important;line-height:1.08!important;letter-spacing:-.055em}
+  .hero-section>div>div:first-child>*:nth-child(3){grid-column:1;grid-row:3;margin:.65rem 0 0!important;font-size:.63rem!important;line-height:1.5;letter-spacing:.07em}
+  .hero-section>div>div:first-child>*:nth-child(4){grid-column:1;grid-row:4;margin:.55rem 0 0!important;font-size:.88rem!important;line-height:1.62!important;max-width:none}
+  .hero-section>div>div:last-child{grid-column:2;grid-row:2/5;width:100%;max-width:none!important;margin:.1rem 0 0!important;align-self:start}
+  .hero-section .hero-portrait-frame{aspect-ratio:.76!important;padding:.32rem!important;border-radius:1.2rem!important}
+  .hero-section .hero-portrait-image{border-radius:.9rem!important}
+  .hero-section .hero-portrait-image>div:last-child{padding:.55rem!important}
+  .hero-section .hero-portrait-image>div:last-child p:first-child{font-size:6px!important;line-height:1.35;letter-spacing:.1em}
+  .hero-section .hero-portrait-image>div:last-child p:last-child{font-size:.7rem!important;line-height:1.2;margin-top:.2rem}
+  .hero-section .hero-note{display:none!important}
+  .hero-section .hero-float-mark{width:2rem;height:2rem;left:-.35rem;bottom:-.35rem}
+  .hero-section .hero-float-mark svg{width:1rem;height:1rem}
+  .hero-section>div>div:first-child>*:nth-child(5){grid-column:1/-1;grid-row:5;margin:.75rem 0 0!important;display:flex;flex-direction:row;flex-wrap:wrap;gap:.55rem}
+  .hero-section>div>div:first-child>*:nth-child(5)>a{min-height:2.8rem;padding:.65rem .9rem;font-size:.78rem;white-space:nowrap}
+  .hero-section>div>div:first-child>*:nth-child(6){grid-column:1/-1;grid-row:6;margin:.1rem 0 0!important;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+  .hero-section>div>div:first-child>*:nth-child(6)>a{width:2.5rem;height:2.5rem}
+  .hero-section>a[aria-label="Scroll to about section"]{display:none}
+  #about{padding-top:2.6rem!important}
+  #about .grid{gap:1.6rem}
+  #about .grid>div:first-child{order:2}
+  #about .grid>div:last-child{order:1}
+  #about .section-heading-title{max-width:100%}
+  main>section:not(.hero-section){padding-top:3.25rem;padding-bottom:3.25rem}
+}
+@media(max-width:380px){
+ .hero-section>div{grid-template-columns:minmax(0,1fr) 112px;column-gap:.7rem}
+ .hero-section>div>div:first-child>*:nth-child(2){font-size:1.72rem!important}
+ .hero-section>div>div:first-child>*:nth-child(4){font-size:.82rem!important}
+ .hero-section .hero-portrait-frame{aspect-ratio:.72!important}
+}
