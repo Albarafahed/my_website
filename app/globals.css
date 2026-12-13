@@ -515,3 +515,72 @@ body { background: #fff; color: #17251d; }
 }
 #journey .relative.mb-4 .text-muted-foreground { color: #405247 !important; }
 ::selection { background: #cfe3d0; color: #17251d; }
+
+
+/* Final 60 / 30 / 10 brand palette */
+:root {
+  --page: #F6F3EA;
+  --surface: #FFFFFF;
+  --ink: #294638;
+  --muted: #536157;
+  --line: #DEDCCF;
+  --accent: #C47B5D;
+  --accent-strong: #A85F43;
+  --accent-wash: rgba(196,123,93,.12);
+  --shadow-soft: 0 14px 36px rgba(41,70,56,.08);
+}
+body { background: #F6F3EA; color: #294638; }
+.site-background {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(223,231,215,.55), transparent 36rem),
+    radial-gradient(ellipse at 94% 28%, rgba(232,211,194,.28), transparent 32rem),
+    #F6F3EA;
+}
+.site-nav,.mobile-nav {
+  background: rgba(246,243,234,.97);
+  border-color: #DEDCCF;
+}
+.site-brand>span:first-child,
+.project-filter.is-active {
+  background: #294638;
+  color: #fff;
+}
+.site-nav-link { color: #294638; }
+.site-nav-link:hover { color: #A85F43; background: rgba(196,123,93,.10); }
+.hero-title,.section-heading-title,
+.skill-card h3,.project-card h3 { color: #294638; }
+.text-gradient {
+  background: linear-gradient(110deg,#294638 0%,#52745E 65%,#C47B5D 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.section-eyebrow { color: #A85F43; }
+.section-heading>p:last-child,
+.hero-section .hero-title ~ p:not(:first-of-type),
+#about p.max-w-2xl,.skill-card p,.project-card p,
+#contact .contact-panel p { color: #536157; }
+.surface-card,.profile-card,.skill-card,.project-card,.contact-panel {
+  background: #fff !important;
+  border-color: #DEDCCF !important;
+  box-shadow: 0 12px 32px rgba(41,70,56,.07);
+}
+.skill-tag,.project-tech {
+  background: #F6F3EA;
+  border-color: #DEDCCF;
+  color: #294638;
+}
+.project-icon-tile,.contact-icon {
+  background: rgba(196,123,93,.13);
+  border-color: rgba(196,123,93,.3);
+  color: #A85F43;
+}
+.project-filter { background: #fff; color: #294638; border-color: #DEDCCF; }
+.project-filter.is-active { background: #294638; border-color: #294638; }
+.contact-link { background: #fff; border-color: #DEDCCF; color: #294638; }
+.contact-link:hover { background: rgba(196,123,93,.08); border-color: #C47B5D; }
+.journey-number {
+  color: #fff !important;
+  background: #294638 !important;
+  border-color: #C47B5D !important;
+}
+::selection { background: rgba(196,123,93,.28); color: #294638; }
