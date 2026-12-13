@@ -8,7 +8,7 @@ export const profile = {
     "I’m an Information Technology student focused on C#/.NET backend development, with hands-on experience building RESTful APIs and database-driven applications. My main project is a .NET 8 Contacts Management API built with Clean Architecture, ASP.NET Core, EF Core, and SQL Server. It brings together JWT authentication, refresh-token rotation and revocation, role-based and ownership-based authorization, rate limiting, and audit logging. I have also built an ASP.NET Core Student Management API using a layered architecture and ADO.NET, alongside C# Windows Forms systems backed by SQL Server. I care about secure access to data, clear architectural boundaries, reliable database operations, and code that remains understandable as an application grows. I’m seeking a remote junior .NET opportunity where I can contribute, learn from experienced engineers, and keep improving through real software work.",
   github: "https://github.com/Albarafahed",
   linkedin: "https://www.linkedin.com/in/albara-csharp-developer/",
-  avatar: "/images/albara-portrait.webp",
+  avatar: "/images/Albarafahed.jpg",
   cvPath: "/albara-fahed-alharissy-cv.pdf",
   availability: "Open to remote junior .NET opportunities",
   location: "Ibb, Yemen · Remote",
