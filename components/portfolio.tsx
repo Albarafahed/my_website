@@ -64,7 +64,7 @@ function Background() {
       <div className="orb orb-one" />
       <div className="orb orb-two" />
       <div className="orb orb-three" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(19,37,95,0.65),transparent_34%)]" />
+
     </div>
   );
 }
