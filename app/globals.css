@@ -876,3 +876,25 @@ a[role="button"]:active *,
 [class*="bg-cyan"]:not([class*="/10"]):not([class*="/20"]):not([class*="/25"]):not([class*="/30"]) * {
   color: #FFFFFF !important;
 }
+
+
+/* Skill and technology chips: solid petrol background with white labels. */
+.skill-tag,
+.project-tech {
+  background: #178499 !important;
+  border: 1px solid #178499 !important;
+  color: #FFFFFF !important;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.skill-tag *,
+.project-tech * { color: #FFFFFF !important; }
+.skill-tag:hover,
+.project-tech:hover {
+  background: #42A6B6 !important;
+  border-color: #42A6B6 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(23,132,153,.16);
+}
+.skill-tag:hover *,
+.project-tech:hover * { color: #FFFFFF !important; }
