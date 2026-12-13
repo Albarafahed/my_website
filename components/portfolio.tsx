@@ -200,7 +200,7 @@ function About() {
         <div className="min-w-0">
           <p className="max-w-2xl text-pretty leading-8 text-muted-foreground">{profile.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {["Structured code", "Layered architecture", "Practical systems"].map((item) => <span key={item} className="hero-value-chip rounded-full border border-[#178499] bg-[#178499] px-3 py-1.5 text-xs font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42A6B6] hover:bg-[#42A6B6] hover:text-white">{item}</span>)}
+            {["Structured code", "Layered architecture", "Practical systems"].map((item) => <span key={item} style={{ backgroundColor: "#178499", borderColor: "#178499", color: "#FFFFFF" }} className="hero-value-chip rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5">{item}</span>)}
           </div>
         </div>
       </div>
