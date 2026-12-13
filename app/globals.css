@@ -180,3 +180,15 @@ body{color:#26332d}
   .section-heading{max-width:100%}
   .section-heading-title{max-width:100%}
 }
+
+/* Keep every section title on a single line, scaling type to available width */
+.section-heading-title{
+  white-space:nowrap!important;
+  font-size:clamp(.9rem,4.2vw,2rem)!important;
+  line-height:1.2!important;
+  letter-spacing:-.045em!important;
+  max-width:none!important;
+}
+@media(min-width:1024px){
+  .section-heading-title{font-size:clamp(1.8rem,2.6vw,2.25rem)!important}
+}
