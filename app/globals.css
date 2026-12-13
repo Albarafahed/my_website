@@ -921,3 +921,10 @@ a[role="button"]:active *,
   border-color: #126C7D !important;
   color: #FFFFFF !important;
 }
+
+
+/* Explicit white foreground for the named petrol CTA buttons. */
+.petrol-button,
+.petrol-button * {
+  color: #FFFFFF !important;
+}
