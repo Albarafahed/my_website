@@ -426,10 +426,42 @@ function Contact() {
   );
 }
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setVisible(window.scrollY > 480);
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible ? (
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 12, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.9 }}
+          whileHover={{ y: -3, scale: 1.04 }}
+          whileTap={{ scale: 0.92 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="back-to-top fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-2xl border shadow-lg backdrop-blur sm:bottom-7 sm:right-7"
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <ArrowDown className="size-5 rotate-180" />
+        </motion.button>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
 function Footer() {
   return <footer className="border-t border-white/10 px-6 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><p className="text-sm text-muted-foreground">Designed &amp; Developed by <span className="font-semibold">Albara Fahed Alharissy</span></p><div className="flex items-center gap-4">{socialLinks.map((social) => { const Icon = social.icon; return <ExternalLink key={social.label} href={social.href} className="text-muted-foreground transition hover:text-cyan"><Icon className="size-4" aria-label={social.label} /></ExternalLink>; })}<span className="text-xs text-slate-500">© {new Date().getFullYear()}</span></div></div></footer>;
 }
 
 export function Portfolio() {
-  return <><Background /><Navbar /><main><Hero /><About /><Skills /><Projects /><Journey /><Contact /></main><Footer /></>;
+  return <><Background /><Navbar /><main><Hero /><About /><Skills /><Projects /><Journey /><Contact /></main><BackToTop /><Footer /></>;
 }
