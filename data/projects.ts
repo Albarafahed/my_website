@@ -1,9 +1,9 @@
-export type ProjectCategory = "C# WinForms" | "C++" | "Backend" | "Frontend" | "Full Stack" | "Mobile Applications" | "UI Projects" | "AI & Machine Learning" | "Automation" | "Python Applications";
+export type ProjectCategory = "C# WinForms" | "C++" | "Backend" | "Frontend" | "Full Stack" | "UI Projects" | "Games" | "Applications" | "AI & Machine Learning" | "Automation" | "Python Applications";
 
 export const projectCategoryGroups = [
   { id: "desktop", label: "Desktop Development", categories: ["C# WinForms", "C++"] },
   { id: "web", label: "Web Development", categories: ["Backend", "Frontend", "Full Stack"] },
-  { id: "flutter", label: "Flutter Development", categories: ["Mobile Applications", "UI Projects"] },
+  { id: "flutter", label: "Flutter Development", categories: ["UI Projects", "Games", "Applications"] },
   { id: "python", label: "Python Development", categories: ["AI & Machine Learning", "Automation", "Python Applications"] },
 ] as const;
 
@@ -38,6 +38,7 @@ export interface Project {
   technologies: readonly string[];
   highlights: readonly string[];
   repository?: string;
+  collectionHref?: string;
   icon: ProjectIcon;
   featured?: boolean;
 }
@@ -228,6 +229,7 @@ export const projects: Project[] = [
     slug: "flutter-ui-projects",
     title: "Flutter UI Projects",
     category: "UI Projects",
+    collectionHref: "/flutter/ui",
     description: "Mobile interface projects including Modern UI, Smart Home UI, and ImageLab.",
     image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?auto=format&fit=crop&w=1200&q=85",
     technologies: ["Flutter", "Dart", "UI"],
@@ -238,7 +240,8 @@ export const projects: Project[] = [
   {
     slug: "flutter-games",
     title: "Flutter Games",
-    category: "Mobile Applications",
+    category: "Games",
+    collectionHref: "/flutter/games",
     description: "A Flutter game collection focused on interaction and game mechanics.",
     image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
     technologies: ["Flutter", "Dart", "Games"],
@@ -249,7 +252,8 @@ export const projects: Project[] = [
   {
     slug: "flutter-applications",
     title: "Flutter Applications",
-    category: "Mobile Applications",
+    category: "Applications",
+    collectionHref: "/flutter/apps",
     description: "Flutter application projects including a BMI Calculator and Event Manager.",
     image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=85",
     technologies: ["Flutter", "Dart", "Apps"],
