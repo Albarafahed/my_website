@@ -1642,3 +1642,14 @@ body {
 .career-card .section-eyebrow {
   color: var(--accent-strong) !important;
 }
+
+/* Clear vertical separation between career card icons, labels, and titles. */
+.career-card .career-card-label {
+  display: block;
+  margin-top: 4rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.22em;
+}
+.career-card .career-card-title {
+  margin-top: 0;
+}
