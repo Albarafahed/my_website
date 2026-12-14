@@ -80,7 +80,7 @@ export function CareerSection() {
                   </span>
                 </div>
 
-                <p className="section-eyebrow mt-8 mb-0 text-xs font-bold uppercase tracking-[0.22em] text-cyan">
+                <p className="section-eyebrow mt-10 mb-0 text-xs font-bold uppercase tracking-[0.22em] text-cyan">
                   {item.label}
                 </p>
                 <h3 className="mt-3 text-xl font-bold leading-snug text-white sm:text-2xl">
