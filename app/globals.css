@@ -1638,3 +1638,7 @@ body {
   opacity: .07 !important;
 }
 .orb { opacity: .12 !important; }
+/* Keep career card eyebrow labels consistent with the ABOUT section heading. */
+.career-card .section-eyebrow {
+  color: var(--accent-strong) !important;
+}
