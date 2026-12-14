@@ -1021,3 +1021,55 @@ a[role="button"]:active *,
   background: #42A6B6 !important;
   border-color: #42A6B6 !important;
 }
+
+
+/* Project action refinements: GitHub white label; monochrome secondary actions. */
+.project-card .project-github-button,
+.project-card .project-github-button *,
+.project-card .project-github-button:hover,
+.project-card .project-github-button:hover *,
+.project-card .project-github-button:focus-visible,
+.project-card .project-github-button:focus-visible *,
+.project-card .project-github-button:active,
+.project-card .project-github-button:active * {
+  color: #FFFFFF !important;
+}
+
+.project-card .case-study-button,
+.project-card .details-button,
+.project-card .case-study-button:focus-visible,
+.project-card .details-button:focus-visible {
+  background: #292F33 !important;
+  background-color: #292F33 !important;
+  border-color: #292F33 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.project-card .case-study-button *,
+.project-card .details-button *,
+.project-card .case-study-button:focus-visible *,
+.project-card .details-button:focus-visible * {
+  color: #FFFFFF !important;
+}
+.project-card .case-study-button:hover,
+.project-card .details-button:hover {
+  background: #505A60 !important;
+  background-color: #505A60 !important;
+  border-color: #505A60 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 14px rgba(41,47,51,.16) !important;
+  filter: none !important;
+}
+.project-card .case-study-button:hover *,
+.project-card .details-button:hover * {
+  color: #FFFFFF !important;
+}
+.project-card .case-study-button:active,
+.project-card .details-button:active {
+  background: #424B50 !important;
+  background-color: #424B50 !important;
+  border-color: #424B50 !important;
+  color: #FFFFFF !important;
+}
+.project-card .case-study-button:active *,
+.project-card .details-button:active * { color: #FFFFFF !important; }
