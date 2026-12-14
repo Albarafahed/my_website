@@ -425,7 +425,7 @@ function BackToTop() {
 }
 
 function Footer() {
-  return <footer className="border-t border-white/10 px-6 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><p className="text-sm text-muted-foreground">Designed &amp; Developed by <span className="font-semibold">Albara Fahed Alharissy</span></p><div className="flex items-center gap-4">{socialLinks.map((social) => { const Icon = social.icon; return <ExternalLink key={social.label} href={social.href} className="text-muted-foreground transition hover:text-cyan"><Icon className="size-4" aria-label={social.label} /></ExternalLink>; })}<span className="text-xs text-slate-500">© {new Date().getFullYear()}</span></div></div></footer>;
+  return <footer className="border-t border-white/10 px-6 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><p className="text-sm text-muted-foreground">Designed &amp; Developed by <span className="font-semibold">Albara Fahed Alharissy</span> <span className="whitespace-nowrap">© {new Date().getFullYear()}</span></p><div className="flex items-center gap-4">{socialLinks.map((social) => { const Icon = social.icon; return <ExternalLink key={social.label} href={social.href} className="text-muted-foreground transition hover:text-cyan"><Icon className="size-4" aria-label={social.label} /></ExternalLink>; })}</div></div></footer>;
 }
 
 export function Portfolio() {
