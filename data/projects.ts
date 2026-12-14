@@ -39,7 +39,7 @@ export const projects: Project[] = [
     slug: "enterprise-inventory-analytics",
     title: "Enterprise AI-Powered Inventory Management & Analytics System",
     category: "Backend",
-    description: "An in-progress graduation project focused on an offline-first enterprise inventory platform, with a central SQL Server authority, per-device SQLite data, synchronization workflows, and predictive analytics.",
+    description: "Dec 2026 – Present · In progress: an offline-first enterprise inventory platform with a central SQL Server authority, per-device SQLite data, synchronization workflows, and predictive analytics.",
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
     technologies: ["C#", ".NET", "ASP.NET Core Web API", "SQL Server", "SQLite", "Python"],
     highlights: ["Offline-first architecture designed for continued warehouse operations during connectivity interruptions", "Central SQL Server and per-device SQLite synchronization model", "Modular backend services and controlled synchronization workflows", "Predictive inventory analytics planned through a Python-based AI service", "Current stage: requirements, architecture, and system design"],
