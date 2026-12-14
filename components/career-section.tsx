@@ -26,7 +26,7 @@ const careerItems = [
   {
     label: "Project experience",
     title: ".NET Backend Developer",
-    organization: "Independent & Capstone Projects",
+    organization: "Independent & Academic Projects",
     period: "Oct 2025 – Present",
     mode: "Remote",
     description:
@@ -80,7 +80,8 @@ export function CareerSection() {
                   </span>
                 </div>
 
-                <p className="mt-7 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan">
+                <p className="section-eyebrow mt-7 mb-0 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan">
+                  <span className="h-px w-8 bg-cyan/70" />
                   {item.label}
                 </p>
                 <h3 className="mt-3 text-xl font-bold leading-snug text-white sm:text-2xl">
