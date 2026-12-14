@@ -1,4 +1,4 @@
-export type ProjectCategory = "WinForms" | "C++" | "SQL Server" | "Flutter" | "PHP & MySQL" | "Python" | "Backend";
+export type ProjectCategory = "WinForms" | "C++" | "SQL Server" | "Flutter" | "Python" | "Backend";
 
 export type ProjectIcon =
   | "id"
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     category: "WinForms",
     description: "Windows Forms ordering application built using C#.",
     image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85",
-    technologies: ["C# WinForms", "UI Design", "Order Management","Json Storage"],
+    technologies: ["C# WinForms", "UI Design", "Order Management","JSON Storage"],
     highlights: ["C# WinForms", "User interface design", "Order management"],
     repository: "https://github.com/Albarafahed/Pizza-Ordering-Management-System--Windows-Form-CSharp",
     icon: "pizza",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
   },
   {
     slug: "note-book",
-    title: "Note Book",
+    title: "Notebook",
     category: "WinForms",
     description: "Text editing desktop application.",
     image: "https://images.unsplash.com/photo-1455390582262-044c5703a38b?auto=format&fit=crop&w=1200&q=85",
