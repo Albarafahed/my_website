@@ -1440,7 +1440,7 @@ a[role="button"]:active *,
 /* Career and certification cards retain the portfolio's dark-card visual system. */
 .career-card {
   border: 1px solid rgba(255,255,255,.12) !important;
-  background: rgba(17, 29, 39, .94) !important;
+  background: #292F33 !important;
 }
 .certification-chip { transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
 .certification-chip:hover {
@@ -1462,7 +1462,7 @@ a[role="button"]:active *,
   min-height: 100%;
   border: 1px solid rgba(201,206,210,.2) !important;
   border-radius: 1.35rem !important;
-  background: linear-gradient(145deg, rgba(41,47,51,.98), rgba(31,39,43,.98)) !important;
+  background: #292F33 !important;
   box-shadow: 0 16px 38px rgba(0,0,0,.13);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
@@ -1494,7 +1494,7 @@ a[role="button"]:active *,
 }
 .certification-chip {
   border: 1px solid rgba(201,206,210,.16);
-  background: rgba(41,47,51,.72);
+  background: #292F33;
   transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
 }
 .certification-chip:hover {
