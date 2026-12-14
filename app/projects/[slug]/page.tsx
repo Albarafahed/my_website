@@ -171,7 +171,7 @@ const caseStudies = {
     stackNote: "C# · Windows Forms · .NET Framework 4.7.2 · ADO.NET · SQL Server · 3-Tier architecture",
   },
   "enterprise-inventory-analytics": {
-    eyebrow: "Graduation project · In progress",
+    eyebrow: "Graduation project · Dec 2026 – Present",
     architecture: "Offline-first modular architecture",
     summary:
       "An enterprise inventory management and analytics system being developed as a university graduation project. Its target architecture combines a central SQL Server database, per-device SQLite storage, synchronization workflows, modular .NET backend services, and predictive analytics through a Python AI service.",
