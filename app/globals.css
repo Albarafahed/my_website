@@ -1327,3 +1327,71 @@ a[role="button"]:active *,
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-link { transition: none !important; }
 }
+
+/* Give every navigation item its own surface and clear separation. */
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: .45rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.site-nav-links .site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: .65rem .95rem !important;
+  border: 1px solid #D5DADD !important;
+  border-radius: .85rem !important;
+  background: #FFFFFF !important;
+  color: #292F33 !important;
+  box-shadow: 0 3px 9px rgba(41,47,51,.045);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.site-nav-links .site-nav-link:hover,
+.site-nav-links .site-nav-link:focus-visible {
+  background: #42A6B6 !important;
+  border-color: #42A6B6 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(23,132,153,.16);
+}
+.mobile-nav .grid {
+  gap: .6rem !important;
+}
+.mobile-nav-link {
+  min-height: 50px !important;
+  padding: .75rem 1rem !important;
+  border: 1px solid #D5DADD !important;
+  border-radius: .9rem !important;
+  background: #FFFFFF !important;
+  color: #292F33 !important;
+  box-shadow: 0 3px 10px rgba(41,47,51,.045);
+}
+.mobile-nav-index {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid rgba(23,132,153,.2);
+  border-radius: .6rem;
+  background: rgba(23,132,153,.09);
+  color: #126C7D !important;
+  opacity: 1 !important;
+}
+.mobile-nav-link:hover .mobile-nav-index,
+.mobile-nav-link:focus-visible .mobile-nav-index {
+  border-color: rgba(255,255,255,.4);
+  background: rgba(255,255,255,.18);
+  color: #FFFFFF !important;
+}
+@media (max-width: 1023px) {
+  .mobile-nav { padding: .8rem !important; }
+  .mobile-nav .mt-3 { margin-top: .8rem !important; padding-top: .8rem !important; }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .site-nav-links { gap: .25rem !important; }
+  .site-nav-links .site-nav-link { padding-inline: .7rem !important; font-size: 12px !important; }
+}
