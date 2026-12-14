@@ -71,41 +71,75 @@ function Background() {
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
-      <nav className="site-nav mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
-        <Link href="#top" className="site-brand flex items-center gap-2 text-sm font-bold tracking-[-0.02em]" onClick={() => setIsOpen(false)}>
-          <span className="grid size-8 place-items-center rounded-lg bg-cyan font-mono text-xs text-navy">AF</span>
-          <span>albara.dev</span>
+    <header className="site-header sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+      <nav aria-label="Main navigation" className="site-nav mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl px-3 py-3 sm:px-5">
+        <Link href="#top" className="site-brand flex shrink-0 items-center gap-2.5 text-sm font-bold tracking-[-0.02em]" onClick={() => setIsOpen(false)}>
+          <span className="site-brand-mark grid size-9 place-items-center rounded-xl font-mono text-xs font-bold">AF</span>
+          <span className="site-brand-name">albara.dev</span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="site-nav-links hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="site-nav-link rounded-lg px-3 py-2 text-sm transition">
+            <Link key={item.href} href={item.href} className="site-nav-link rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition">
               {item.label}
             </Link>
           ))}
         </div>
 
-        <div className="hidden lg:block">
-          <Button asChild size="sm" className="petrol-button">
+        <div className="hidden shrink-0 lg:block">
+          <Button asChild size="sm" className="petrol-button nav-connect-button">
             <Link href="#contact">Let&apos;s connect <ArrowRight className="size-3.5" /></Link>
           </Button>
         </div>
 
-        <button className="mobile-menu-button grid size-9 place-items-center rounded-lg lg:hidden" onClick={() => setIsOpen((value) => !value)} aria-label="Toggle menu" aria-expanded={isOpen}>
+        <button
+          type="button"
+          className="mobile-menu-button grid size-10 shrink-0 place-items-center rounded-xl lg:hidden"
+          onClick={() => setIsOpen((value) => !value)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-controls="mobile-navigation"
+          aria-expanded={isOpen}
+        >
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </nav>
-      <AnimatePresence>
+
+      <AnimatePresence initial={false}>
         {isOpen ? (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mobile-nav mx-auto max-w-6xl overflow-hidden rounded-b-2xl px-4 pb-4 lg:hidden">
-            <div className="grid gap-1 pt-2">
-              {navItems.map((item) => (
-                <Link key={item.href} href={item.href} className="site-nav-link rounded-lg px-3 py-2.5 text-sm" onClick={() => setIsOpen(false)}>
-                  {item.label}
+          <motion.div
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -10, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.985 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="mobile-nav mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl p-3 lg:hidden"
+          >
+            <div className="grid gap-1.5">
+              {navItems.map((item, index) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="site-nav-link mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span>{item.label}</span>
+                  <span className="mobile-nav-index font-mono text-[10px]">0{index + 1}</span>
                 </Link>
               ))}
+            </div>
+            <div className="mt-3 border-t border-[#D5DADD] pt-3">
+              <Button asChild size="sm" className="petrol-button w-full justify-center">
+                <Link href="#contact" onClick={() => setIsOpen(false)}>Let&apos;s connect <ArrowRight className="size-3.5" /></Link>
+              </Button>
             </div>
           </motion.div>
         ) : null}
