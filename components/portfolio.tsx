@@ -213,7 +213,7 @@ function Hero() {
 function About() {
   const highlights = ["C# / .NET backend developer", "Clean Architecture & API security", "SQL Server & data-access design"];
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-8 pb-24 sm:px-8">
+    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <SectionHeading eyebrow="About" title="Intentional software, engineered to last." />
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
         <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative w-full max-w-sm">
@@ -243,7 +243,7 @@ function About() {
 }
 function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <SectionHeading eyebrow="Skills" title="A backend-first toolkit." description="Practical backend capabilities demonstrated across API and desktop projects — from architecture and database design to authentication, authorization, and testing." />
       <div className="mt-14 grid gap-5 sm:grid-cols-2">
         {skillGroups.map((group, index) => {
@@ -290,7 +290,7 @@ function Projects() {
   const filteredProjects = useMemo(() => category === "All" ? projects : projects.filter((project) => project.category === category), [category]);
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <div className="projects-heading flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
       <div className="project-filters no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">{projectCategories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${category === item ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}</div>
       <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{filteredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} onDetails={setSelectedProject} />)}</motion.div>
@@ -301,7 +301,7 @@ function Projects() {
 
 function Journey() {
   return (
-    <section id="journey" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="journey" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming to building backend systems that solve practical problems." />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {journey.map((step, index) => (
@@ -347,7 +347,7 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8"
+      className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8"
     >
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#126C7D]">
