@@ -49,7 +49,7 @@ const careerItems = [
 
 export function CareerSection() {
   return (
-    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <SectionHeading
         eyebrow="Experience & education"
         title="The foundation behind my work."
