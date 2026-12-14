@@ -928,3 +928,51 @@ a[role="button"]:active *,
 .petrol-button * {
   color: #FFFFFF !important;
 }
+
+
+/* Contact section refinement — clear hierarchy and accessible petrol contrast. */
+#contact .contact-panel-redesign {
+  border: 1px solid #C9CED2 !important;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFA 100%) !important;
+  box-shadow: 0 22px 54px rgba(41,47,51,.10) !important;
+}
+#contact .contact-panel-glow {
+  background: rgba(23,132,153,.12);
+}
+#contact .contact-availability {
+  background: #178499 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #178499;
+}
+#contact .contact-availability * { color: #FFFFFF !important; }
+#contact .contact-methods { align-content: center; }
+#contact .contact-link {
+  min-height: 78px;
+  padding: .9rem;
+  border: 1px solid #D5DADD;
+  background: #FFFFFF;
+  color: #292F33 !important;
+  box-shadow: 0 5px 16px rgba(41,47,51,.035);
+}
+#contact .contact-link > span:nth-child(2) { min-width: 0; }
+#contact .contact-icon {
+  background: rgba(23,132,153,.11) !important;
+  color: #126C7D !important;
+  border: 1px solid rgba(23,132,153,.18);
+}
+#contact .contact-arrow { color: #657078 !important; }
+#contact .contact-link:hover,
+#contact .contact-link:focus-visible {
+  background: #42A6B6 !important;
+  border-color: #42A6B6 !important;
+  color: #FFFFFF !important;
+}
+#contact .contact-link:hover *,
+#contact .contact-link:focus-visible * { color: #FFFFFF !important; }
+#contact .contact-secondary-button:hover,
+#contact .contact-secondary-button:hover * { color: #FFFFFF !important; }
+#contact .petrol-button,
+#contact .petrol-button * { color: #FFFFFF !important; }
+@media (max-width: 639px) {
+  #contact .contact-methods { grid-template-columns: minmax(0, 1fr); }
+}
