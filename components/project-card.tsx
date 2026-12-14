@@ -58,7 +58,8 @@ const toneMap: Partial<Record<Project["category"], string>> = {
   "C++": "from-violet-500/25 via-blue-500/10 to-transparent",
   Frontend: "from-indigo-400/20 via-blue-500/10 to-transparent",
   "Full Stack": "from-cyan-400/20 via-teal-400/10 to-transparent",
-  "Mobile Applications": "from-sky-400/20 via-indigo-500/10 to-transparent",
+  Games: "from-violet-400/20 via-indigo-500/10 to-transparent",
+  Applications: "from-sky-400/20 via-indigo-500/10 to-transparent",
   "UI Projects": "from-sky-400/20 via-indigo-500/10 to-transparent",
   "AI & Machine Learning": "from-amber-300/20 via-sky-500/10 to-transparent",
   Automation: "from-amber-300/20 via-sky-500/10 to-transparent",
@@ -137,7 +138,14 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
           </div>
 
           <div className="mt-auto flex items-center gap-2 pt-6">
-            {project.repository ? (
+            {project.collectionHref ? (
+              <Button asChild variant="outline" size="sm" className="project-github-button flex-1">
+                <Link href={project.collectionHref} onClick={(event) => event.stopPropagation()}>
+                  <ArrowUpRight className="size-3.5" />
+                  Explore collection
+                </Link>
+              </Button>
+            ) : project.repository ? (
               <Button asChild variant="outline" size="sm" className="project-github-button flex-1">
                 <a href={project.repository} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} aria-label={`Open ${project.title} on GitHub`}>
                   <Github className="size-3.5" />
