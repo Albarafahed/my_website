@@ -43,6 +43,7 @@ export const projects: Project[] = [
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
     technologies: ["C#", ".NET", "ASP.NET Core Web API", "SQL Server", "SQLite", "Python"],
     highlights: ["Offline-first architecture designed for continued warehouse operations during connectivity interruptions", "Central SQL Server and per-device SQLite synchronization model", "Modular backend services and controlled synchronization workflows", "Predictive inventory analytics planned through a Python-based AI service", "Current stage: requirements, architecture, and system design"],
+    repository: "https://github.com/Albarafahed/EnterpriseInventory",
     icon: "brain",
     featured: true,
   },
