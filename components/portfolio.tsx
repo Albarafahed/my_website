@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   Check,
-  ChevronRight,
   Download,
   Github,
   Linkedin,
