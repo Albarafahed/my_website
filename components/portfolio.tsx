@@ -294,7 +294,7 @@ function Journey() {
       </div>
       <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#178499]/20 bg-[#178499]/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#178499] text-white">
+          <span className="professional-goal-icon grid size-10 shrink-0 place-items-center rounded-xl bg-[#178499] text-white">
             <BriefcaseBusiness className="size-4" />
           </span>
           <div>
