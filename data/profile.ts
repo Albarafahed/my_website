@@ -11,7 +11,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/albara-csharp-developer/",
   avatar: "/images/Albarafahed.jpg",
   cvPath: "/albara-fahed-alharissy-cv.pdf",
-  availability: "Open to remote junior .NET opportunities",
+  availability: "Open to Remote Junior Roles",
   location: "Ibb, Yemen · Remote",
 } as const;
 
