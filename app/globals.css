@@ -1584,3 +1584,12 @@ a[role="button"]:active *,
   color: #FFFFFF !important;
 }
 
+
+
+/* Make the silver 60% base visibly read as silver instead of near-white. */
+.site-background {
+  background: linear-gradient(180deg, #E5E7E9 0%, #DDE1E4 48%, #E5E7E9 100%) !important;
+}
+html, body {
+  background-color: #E5E7E9 !important;
+}
