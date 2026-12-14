@@ -12,7 +12,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Backend Development",
     description: "Designing HTTP APIs and backend workflows with C#, ASP.NET Core, EF Core, and ADO.NET across practical management projects.",
     icon: ServerCog,
-    skills: ["C#", ".NET 8", "ASP.NET Core Web API", "RESTful APIs", "Entity Framework Core", "ADO.NET", "LINQ", "Asynchronous Programming"],
+    skills: ["C#", ".NET", "ASP.NET Core Web API", "RESTful APIs", "Entity Framework Core", "ADO.NET", "LINQ", "Asynchronous Programming"],
   },
   {
     title: "Databases",
