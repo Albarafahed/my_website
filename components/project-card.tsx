@@ -153,7 +153,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
                 </Link>
               </Button>
             ) : (
-              <Button variant="ghost" size="sm" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
+              <Button variant="ghost" size="sm" className="details-button" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
                 Details
                 <ChevronRight className="size-3.5" />
               </Button>
