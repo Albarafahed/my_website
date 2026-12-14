@@ -1653,3 +1653,42 @@ body {
 .career-card .career-card-title {
   margin-top: 0;
 }
+
+ 
+/* Lightweight card skeletons shown only until client hydration is ready. */
+.skeleton-card {
+  position: relative;
+  overflow: hidden;
+  --skeleton-base: #E4E8EB;
+  --skeleton-highlight: #F7F9FA;
+}
+.skeleton-block {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  background: var(--skeleton-base, #E4E8EB);
+  border-radius: .45rem;
+}
+.skeleton-block::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, var(--skeleton-highlight, rgba(255,255,255,.72)) 50%, transparent 100%);
+  animation: card-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-card-dark {
+  --skeleton-base: rgba(255,255,255,.13);
+  --skeleton-highlight: rgba(255,255,255,.27);
+  background: #292F33 !important;
+  border-color: rgba(201,206,210,.2) !important;
+}
+.skeleton-project-media {
+  background: rgba(255,255,255,.055);
+}
+@keyframes card-skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block::after { animation: none; transform: none; opacity: .35; }
+}
