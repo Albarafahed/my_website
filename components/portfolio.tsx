@@ -279,7 +279,7 @@ function Journey() {
           >
             <Card className="group relative flex h-full min-h-36 flex-col overflow-hidden border border-[#D5DADD] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#178499]/50 hover:shadow-lg">
               <div className="mb-5 flex items-center justify-between">
-                <span className="grid size-10 place-items-center rounded-xl bg-[#178499] font-mono text-sm font-bold text-white shadow-sm">
+                <span className="journey-stage-number grid size-10 place-items-center rounded-xl bg-[#178499] font-mono text-sm font-bold text-white shadow-sm">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B858A]">
