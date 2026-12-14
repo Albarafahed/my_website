@@ -48,9 +48,9 @@ const journey = [
   "Entity Framework Core",
 ];
 
-function ExternalLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+function ExternalLink({ href, children, className, "aria-label": ariaLabel, title }: { href: string; children: ReactNode; className?: string; "aria-label"?: string; title?: string }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={className}>
+    <a href={href} target="_blank" rel="noreferrer" className={className} aria-label={ariaLabel} title={title}>
       {children}
     </a>
   );
