@@ -976,3 +976,48 @@ a[role="button"]:active *,
 @media (max-width: 639px) {
   #contact .contact-methods { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Explicit contrast for Journey numbers and project actions. */
+#journey .journey-stage-number,
+#journey .journey-stage-number * {
+  color: #FFFFFF !important;
+}
+
+/* Case study returns to a monochrome charcoal-and-white treatment. */
+.project-card .case-study-button,
+.project-card .case-study-button:hover,
+.project-card .case-study-button:focus-visible,
+.project-card .case-study-button:active {
+  background: #292F33 !important;
+  border-color: #292F33 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.project-card .case-study-button *,
+.project-card .case-study-button:hover *,
+.project-card .case-study-button:focus-visible *,
+.project-card .case-study-button:active * {
+  color: #FFFFFF !important;
+}
+
+/* GitHub action uses petrol fill with a deliberate charcoal label. */
+.project-card .project-github-button,
+.project-card .project-github-button:hover,
+.project-card .project-github-button:focus-visible,
+.project-card .project-github-button:active {
+  background: #178499 !important;
+  border-color: #178499 !important;
+  color: #292F33 !important;
+  box-shadow: none !important;
+}
+.project-card .project-github-button *,
+.project-card .project-github-button:hover *,
+.project-card .project-github-button:focus-visible *,
+.project-card .project-github-button:active * {
+  color: #292F33 !important;
+}
+.project-card .project-github-button:hover {
+  background: #42A6B6 !important;
+  border-color: #42A6B6 !important;
+}
