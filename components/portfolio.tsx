@@ -46,7 +46,6 @@ const journey = [
   "ADO.NET",
   "ASP.NET Core",
   "Entity Framework Core",
-  "Seeking a Remote Junior .NET Role",
 ];
 
 function ExternalLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
@@ -269,7 +268,42 @@ function Journey() {
   return (
     <section id="journey" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
       <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming to building backend systems that solve practical problems." />
-      <div className="relative mt-10 max-w-3xl pl-0"><div className="absolute bottom-6 left-6 top-6 w-px bg-gradient-to-b from-cyan via-cyan/35 to-transparent" />{journey.map((step, index) => <motion.div key={step} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.4 }} className="relative mb-4 flex items-center gap-5"><div className="journey-number relative z-10 grid size-12 shrink-0 place-items-center rounded-full border font-mono text-sm font-bold shadow-cyan">{String(index + 1).padStart(2, "0")}</div><div className="min-w-0 flex-1"><Card className={`p-4 transition hover:border-cyan/30 sm:px-5 ${index === journey.length - 1 ? "border-cyan/30 bg-cyan/10" : ""}`}><p className="text-sm font-semibold text-white">{step}</p><p className="mt-1 text-xs text-muted-foreground">Stage {String(index + 1).padStart(2, "0")}</p></Card></div></motion.div>)}</div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {journey.map((step, index) => (
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: index * 0.06 }}
+          >
+            <Card className="group relative flex h-full min-h-36 flex-col overflow-hidden border border-[#D5DADD] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#178499]/50 hover:shadow-lg">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="grid size-10 place-items-center rounded-xl bg-[#178499] font-mono text-sm font-bold text-white shadow-sm">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B858A]">
+                  Stage {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <p className="text-sm font-semibold leading-6 text-[#292F33]">{step}</p>
+              <div className="absolute bottom-0 left-5 right-5 h-0.5 origin-left scale-x-0 bg-[#178499] transition-transform duration-200 group-hover:scale-x-100" />
+            </Card>
+          </motion.div>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#178499]/20 bg-[#178499]/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#178499] text-white">
+            <BriefcaseBusiness className="size-4" />
+          </span>
+          <div>
+            <p className="text-sm font-semibold text-[#292F33]">Professional goal</p>
+            <p className="mt-1 text-sm text-[#59646A]">Seeking a Remote Junior .NET Role</p>
+          </div>
+        </div>
+        <span className="w-fit rounded-full border border-[#178499]/25 bg-white px-3 py-1 text-xs font-semibold text-[#178499]">Open to opportunities</span>
+      </div>
     </section>
   );
 }
