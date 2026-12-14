@@ -1646,8 +1646,8 @@ body {
 /* Clear vertical separation between career card icons, labels, and titles. */
 .career-card .career-card-label {
   display: block;
-  margin-top: 4rem;
-  margin-bottom: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
   letter-spacing: 0.22em;
 }
 .career-card .career-card-title {
