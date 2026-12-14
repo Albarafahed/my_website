@@ -1395,3 +1395,11 @@ a[role="button"]:active *,
   .site-nav-links { gap: .25rem !important; }
   .site-nav-links .site-nav-link { padding-inline: .7rem !important; font-size: 12px !important; }
 }
+
+/* Keep the desktop link group hidden on phones and tablets; show only the mobile menu. */
+@media (max-width: 1023px) {
+  .site-nav-links { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .site-nav-links { display: flex !important; }
+}
