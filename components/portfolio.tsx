@@ -198,7 +198,7 @@ function Hero() {
               <div className="hero-portrait-shade absolute inset-0" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-cyan">Engineering reliable systems</p>
-                <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-white"> .NET Backend Developer</p>
+                <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-white">.NET Backend Developer</p>
               </div>
             </div>
           </motion.div>
