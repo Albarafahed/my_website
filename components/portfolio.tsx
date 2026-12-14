@@ -213,7 +213,7 @@ function Hero() {
 function About() {
   const highlights = ["C# / .NET backend developer", "Clean Architecture & API security", "SQL Server & data-access design"];
   return (
-    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-8 pb-24 sm:px-8">
       <SectionHeading eyebrow="About" title="Intentional software, engineered to last." />
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
         <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative w-full max-w-sm">
