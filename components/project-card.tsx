@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   BookOpen,
@@ -73,6 +74,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
+  const router = useRouter();
+  const openProject = () => project.collectionHref ? router.push(project.collectionHref) : onDetails(project);
   const Icon = iconMap[project.icon] ?? CircleHelp;
 
   return (
@@ -83,12 +86,12 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.035, 0.18) }}
       className="project-card-wrap group"
-      onClick={() => onDetails(project)}
+      onClick={openProject}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          onDetails(project);
+          openProject();
         }
       }}
       tabIndex={0}
@@ -162,6 +165,13 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
               <Button asChild size="sm" className="case-study-button">
                 <Link href={`/projects/${project.slug}`} onClick={(event) => event.stopPropagation()}>
                   Case Study
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+              </Button>
+            ) : project.collectionHref ? (
+              <Button asChild size="sm" className="case-study-button">
+                <Link href={project.collectionHref} onClick={(event) => event.stopPropagation()}>
+                  View projects
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Button>
