@@ -349,13 +349,20 @@ function Contact() {
       id="contact"
       className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8"
     >
-      <SectionHeading
-        eyebrow="Contact"
-        title="Let&apos;s build something useful."
-        description="Have a project, an opportunity, or a technical conversation in mind? I&apos;d be glad to connect."
-      />
+      <div className="mx-auto mb-10 max-w-2xl text-center">
+        <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#126C7D]">
+          Contact
+        </p>
+        <h2 className="text-balance text-3xl font-bold tracking-[-0.045em] text-[#292F33] sm:text-5xl">
+          Let&apos;s build something useful.
+        </h2>
+        <p className="mt-4 text-base leading-7 text-[#505A60]">
+          Have a project, an opportunity, or a technical conversation in mind?
+          I&apos;d be glad to connect.
+        </p>
+      </div>
 
-      <Card className="contact-panel contact-icons-panel relative mt-10 overflow-hidden p-8 sm:p-12">
+      <Card className="contact-panel contact-icons-panel relative overflow-hidden p-8 sm:p-12">
         <div className="contact-panel-glow absolute -right-20 -top-24 size-80 rounded-full blur-3xl" />
         <div className="relative flex flex-col items-center gap-7">
           <span className="contact-availability inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
