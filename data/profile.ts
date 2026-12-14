@@ -18,7 +18,7 @@ export const profile = {
 export const siteConfig = {
   url: "https://albaradev.netlify.app",
   github: "https://github.com/Albarafahed",
-  title: "Albara Fahed Alharissy |  .NET Backend Developer",
+  title: "Albara Fahed Alharissy | .NET Backend Developer",
   description:
     "Portfolio of Albara Fahed Alharissy, a .NET Backend Developer focused on C#, ASP.NET Core Web API, EF Core, ADO.NET, SQL Server, Clean Architecture, API security, and testing.",
 } as const;
