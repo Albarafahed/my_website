@@ -1,6 +1,5 @@
-"use client";
-
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github, Layers3 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -51,14 +50,7 @@ export default function FlutterCollectionPage({ params }: { params: Promise<{ co
 
 async function CollectionContent({ params }: { params: Promise<{ collection: string }> }) {
   const { collection } = await params;
-  if (!Object.prototype.hasOwnProperty.call(collections, collection)) {
-    return (
-      <main className="mx-auto min-h-screen max-w-5xl px-5 py-12 sm:px-8">
-        <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-cyan"><ArrowLeft className="size-4" /> Back to projects</Link>
-        <h1 className="mt-10 text-3xl font-bold text-white">Collection not found</h1>
-      </main>
-    );
-  }
+  if (!Object.prototype.hasOwnProperty.call(collections, collection)) notFound();
 
   const item = collections[collection as CollectionKey];
 
