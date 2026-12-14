@@ -104,8 +104,8 @@ export const projects: Project[] = [
     title: "Real Estate Management System",
     category: "WinForms",
     description:
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85",
       "A desktop real estate management system built using C# WinForms, SQL Server, ADO.NET, and N-Tier Architecture. Manage clients, properties, contracts, payments, and reports through an organized desktop application.",
+    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85",
     technologies: ["C#", ".NET 9", "SQL Server", "ADO.NET", "N-Tier"],
     highlights: ["Client management", "Property management", "Contract management", "Payments and reports"],
     repository: "https://github.com/Albarafahed/RealEstateSolution-Windows-Form-CSharp",
