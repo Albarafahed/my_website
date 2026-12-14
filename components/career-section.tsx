@@ -28,7 +28,7 @@ export function CareerSection() {
           <Card className="career-card h-full p-6 sm:p-7">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-cyan">Project experience</p>
             <h3 className="mt-4 text-xl font-bold leading-7 text-white">.NET Backend Developer — Independent &amp; Capstone Projects</h3>
-            <p className="mt-3 text-xs font-medium text-muted-foreground">Oct 2025 – Present <span aria-hidden="true">·</span> Remote</p>
+            <p className="mt-3 text-xs font-medium text-muted-foreground">Oct 2025 – Present <span aria-hidden="true">|</span> Remote</p>
             <p className="mt-5 text-sm leading-7 text-muted-foreground">
               Building and documenting backend-focused academic and independent projects with C#, .NET, ASP.NET Core Web API, EF Core, ADO.NET, and SQL Server. Practical work covers Clean Architecture, SOLID, JWT access and refresh tokens, role- and ownership-based authorization, BCrypt, rate limiting, audit logging, and automated testing with xUnit and Moq.
             </p>
