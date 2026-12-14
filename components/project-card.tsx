@@ -52,13 +52,17 @@ const iconMap: Record<ProjectIcon, LucideIcon> = {
   graduation: GraduationCap,
 };
 
-const toneMap: Record<Project["category"], string> = {
-  WinForms: "from-sky-400/20 via-cyan-400/10 to-transparent",
+const toneMap: Partial<Record<Project["category"], string>> = {
+  "C# WinForms": "from-sky-400/20 via-cyan-400/10 to-transparent",
   Backend: "from-cyan-400/25 via-blue-500/10 to-transparent",
   "C++": "from-violet-500/25 via-blue-500/10 to-transparent",
-  "SQL Server": "from-cyan-400/20 via-teal-400/10 to-transparent",
-  Flutter: "from-sky-400/20 via-indigo-500/10 to-transparent",
-  Python: "from-amber-300/20 via-sky-500/10 to-transparent",
+  Frontend: "from-indigo-400/20 via-blue-500/10 to-transparent",
+  "Full Stack": "from-cyan-400/20 via-teal-400/10 to-transparent",
+  "Mobile Applications": "from-sky-400/20 via-indigo-500/10 to-transparent",
+  "UI Projects": "from-sky-400/20 via-indigo-500/10 to-transparent",
+  "AI & Machine Learning": "from-amber-300/20 via-sky-500/10 to-transparent",
+  Automation: "from-amber-300/20 via-sky-500/10 to-transparent",
+  "Python Applications": "from-amber-300/20 via-sky-500/10 to-transparent",
 };
 
 interface ProjectCardProps {
@@ -92,7 +96,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
         <div aria-hidden="true" className="project-card-image absolute inset-0" style={{ backgroundImage: `url("${project.image}")` }} />
         <div aria-hidden="true" className="project-card-image-shade absolute inset-0" />
-        <div className={`project-preview relative z-10 flex h-48 items-center justify-center overflow-hidden ${toneMap[project.category]}`}>
+        <div className={`project-preview relative z-10 flex h-48 items-center justify-center overflow-hidden ${toneMap[project.category] ?? "from-cyan-400/20 via-slate-400/10 to-transparent"}`}>
           <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
@@ -100,7 +104,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
             <Icon className="size-11" strokeWidth={1.6} />
           </div>
           <div className="project-category absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur">
-            {project.category}
+            {(project.categories ?? [project.category]).join(" · ")}
           </div>
           {project.featured ? (
             <div className="project-featured absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] backdrop-blur">
