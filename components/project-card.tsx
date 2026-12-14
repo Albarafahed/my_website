@@ -91,11 +91,11 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       aria-label={`Open details for ${project.title}`}
     >
       <Card className="project-card flex h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
-        <div className={`project-preview relative flex h-44 items-center justify-center overflow-hidden ${toneMap[project.category]}`}>
+        <div className={`project-preview relative flex h-52 items-center justify-center overflow-hidden ${toneMap[project.category]}`} style={{ backgroundImage: `linear-gradient(180deg, rgba(20,30,34,.10) 0%, rgba(20,30,34,.18) 45%, rgba(20,30,34,.62) 100%), url("${project.image}")`, backgroundSize: "cover", backgroundPosition: "center" }}>
           <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
-          <div className="project-icon-tile relative grid size-24 place-items-center rounded-3xl text-cyan transition duration-500 group-hover:scale-105">
+          <div className="project-icon-tile relative grid size-20 place-items-center rounded-3xl text-white transition duration-500 group-hover:scale-105">
             <Icon className="size-11" strokeWidth={1.6} />
           </div>
           <div className="project-category absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur">
