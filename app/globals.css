@@ -1514,3 +1514,39 @@ a[role="button"]:active *,
   .career-timeline .career-card,
   .certification-chip { transition: none !important; }
 }
+
+
+/* Match Experience, Education and certification surfaces to the Backend Development skill cards. */
+.career-timeline .career-card,
+.career-card,
+.certification-chip {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C9CED2 !important;
+  box-shadow: 0 12px 32px rgba(41,47,51,.07) !important;
+}
+.career-timeline .career-card:hover,
+.certification-chip:hover {
+  background: #FFFFFF !important;
+  border-color: #42A6B6 !important;
+  box-shadow: 0 16px 36px rgba(41,47,51,.11) !important;
+}
+.career-card h3,
+.career-card p,
+.career-card .career-index,
+.career-card .career-meta,
+.certification-chip > span:last-child {
+  color: #292F33 !important;
+}
+.career-card .career-meta {
+  border-color: #D5DADD !important;
+}
+.career-card .career-icon-wrap {
+  background: rgba(23,132,153,.10) !important;
+  border-color: rgba(23,132,153,.22) !important;
+  color: #126C7D !important;
+}
+.career-card .career-card-accent { opacity: .9; }
+.certification-chip .certification-number {
+  color: #FFFFFF !important;
+}
