@@ -1449,3 +1449,9 @@ a[role="button"]:active *,
   background: rgba(23,132,153,.10);
 }
 .back-to-top { bottom: calc(env(safe-area-inset-bottom) + 1.25rem) !important; }
+
+
+/* Keep the source-code button's icon transparent while preserving its contrast. */
+.case-study-hero .case-study-source-button { background: #178499 !important; border-color: #178499 !important; color: #FFFFFF !important; }
+.case-study-hero .case-study-source-button * { background: transparent !important; border-color: transparent !important; color: #FFFFFF !important; }
+.case-study-hero .case-study-source-button:hover { background: #42A6B6 !important; border-color: #42A6B6 !important; }
