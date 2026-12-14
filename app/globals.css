@@ -1584,27 +1584,182 @@ a[role="button"]:active *,
   color: #FFFFFF !important;
 }
 
-
-
-/* Make the silver 60% base visibly read as silver instead of near-white. */
-.site-background {
-  background: linear-gradient(180deg, #E5E7E9 0%, #DDE1E4 48%, #E5E7E9 100%) !important;
+/* Glass Silver visual system */
+:root {
+  --glass-silver: #DDE3E7;
+  --glass-surface: rgba(255, 255, 255, .48);
+  --glass-surface-strong: rgba(255, 255, 255, .66);
+  --glass-border: rgba(255, 255, 255, .76);
+  --glass-charcoal: #292F33;
+  --glass-muted: #59646A;
+  --glass-petrol: #178499;
+  --glass-petrol-hover: #42A6B6;
 }
-html, body {
-  background-color: #E5E7E9 !important;
-}
 
-
-/* Enforce the silver canvas on the actual page, not only the decorative layer. */
-html {
-  background: #E5E7E9 !important;
-}
+html,
 body {
-  background: #E5E7E9 !important;
-  background-color: #E5E7E9 !important;
-  color: #292F33 !important;
+  background: #DDE3E7 !important;
+  background-color: #DDE3E7 !important;
+  color: var(--glass-charcoal) !important;
 }
+
 .site-background {
   z-index: -1 !important;
-  background: linear-gradient(180deg, #E5E7E9 0%, #DDE1E4 52%, #E5E7E9 100%) !important;
+  background:
+    radial-gradient(ellipse at 12% 4%, rgba(255,255,255,.82), transparent 34rem),
+    radial-gradient(ellipse at 88% 30%, rgba(166,184,192,.30), transparent 32rem),
+    linear-gradient(145deg, #E8ECEF 0%, #D7DEE2 48%, #E3E8EB 100%) !important;
+}
+.site-background:after {
+  opacity: .10 !important;
+  background-image: radial-gradient(rgba(41,47,51,.16) .55px, transparent .55px) !important;
+}
+
+.profile-card,
+.skill-card,
+.project-card,
+.contact-panel,
+.career-timeline .career-card,
+.career-card,
+.certification-chip,
+#journey .group {
+  background: var(--glass-surface) !important;
+  background-color: var(--glass-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 12px 34px rgba(41,47,51,.075), inset 0 1px 0 rgba(255,255,255,.72) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+  transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.profile-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.contact-panel:hover,
+.career-timeline .career-card:hover,
+.career-card:hover,
+.certification-chip:hover,
+#journey .group:hover {
+  background: var(--glass-surface-strong) !important;
+  border-color: rgba(255,255,255,.94) !important;
+  box-shadow: 0 18px 42px rgba(41,47,51,.11), inset 0 1px 0 rgba(255,255,255,.86) !important;
+}
+
+.profile-card h3,
+.skill-card h3,
+.project-card h3,
+.career-card h3,
+.career-card p,
+.career-card .career-index,
+.career-card .career-meta,
+.certification-chip > span:last-child,
+#journey .group p {
+  color: var(--glass-charcoal) !important;
+}
+.profile-card p,
+.skill-card p,
+.project-card p,
+.contact-panel p {
+  color: var(--glass-muted) !important;
+}
+.profile-card .text-cyan,
+.skill-card .text-cyan,
+.project-card .text-cyan,
+.career-card .career-icon-wrap {
+  color: var(--glass-petrol) !important;
+}
+
+.site-nav,
+.mobile-nav {
+  background: rgba(255,255,255,.62) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  box-shadow: 0 8px 26px rgba(41,47,51,.08) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+.site-nav-links .site-nav-link,
+.mobile-nav-link {
+  background: rgba(255,255,255,.42) !important;
+  border-color: rgba(255,255,255,.78) !important;
+  color: var(--glass-charcoal) !important;
+}
+.site-nav-links .site-nav-link:hover,
+.site-nav-links .site-nav-link:focus-visible,
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible {
+  background: var(--glass-petrol-hover) !important;
+  border-color: var(--glass-petrol-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.project-filter {
+  background: rgba(255,255,255,.48) !important;
+  border-color: rgba(255,255,255,.82) !important;
+  color: var(--glass-charcoal) !important;
+}
+.project-filter.is-active {
+  background: var(--glass-petrol) !important;
+  border-color: var(--glass-petrol) !important;
+  color: #FFFFFF !important;
+}
+.project-filter:hover:not(.is-active) {
+  background: rgba(255,255,255,.78) !important;
+  border-color: rgba(23,132,153,.38) !important;
+}
+
+.hero-portrait-frame {
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(205,216,222,.58)) !important;
+  border-color: rgba(255,255,255,.86) !important;
+  box-shadow: 0 24px 58px rgba(41,47,51,.15) !important;
+}
+.hero-float-mark,
+.hero-note {
+  background: rgba(255,255,255,.62) !important;
+  border: 1px solid rgba(255,255,255,.86) !important;
+  color: var(--glass-charcoal) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.professional-goal-icon {
+  background: var(--glass-petrol) !important;
+  color: #FFFFFF !important;
+}
+.contact-icon-link {
+  background: rgba(41,47,51,.92) !important;
+  border-color: rgba(255,255,255,.18) !important;
+  color: #FFFFFF !important;
+}
+.contact-icon-link:hover {
+  background: var(--glass-petrol) !important;
+  border-color: var(--glass-petrol) !important;
+  color: #FFFFFF !important;
+}
+
+.project-dialog {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@supports not ((backdrop-filter: blur(1px))) {
+  .profile-card,
+  .skill-card,
+  .project-card,
+  .contact-panel,
+  .career-timeline .career-card,
+  .career-card,
+  .certification-chip,
+  #journey .group {
+    background: rgba(255,255,255,.88) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-card,
+  .skill-card,
+  .project-card,
+  .contact-panel,
+  .career-card,
+  .certification-chip,
+  #journey .group {
+    transition: none !important;
+  }
 }
