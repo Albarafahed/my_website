@@ -23,6 +23,7 @@ import {
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { ProjectCard } from "@/components/project-card";
+import { CareerSection } from "@/components/career-section";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -34,6 +35,7 @@ import { socialLinks } from "@/data/social";
 const navItems = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
@@ -97,7 +99,7 @@ function Navbar() {
 
         <div className="hidden shrink-0 lg:block">
           <Button asChild size="sm" className="petrol-button nav-connect-button">
-            <Link href="#contact">Let&apos;s connect <ArrowRight className="size-3.5" /></Link>
+            <Link href="#contact">Let&apos;s Connect <ArrowRight className="size-3.5" /></Link>
           </Button>
         </div>
 
@@ -196,7 +198,7 @@ function Hero() {
               <div className="hero-portrait-shade absolute inset-0" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-cyan">Engineering reliable systems</p>
-                <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-white">Junior .NET Developer</p>
+                <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-white"> .NET Backend Developer</p>
               </div>
             </div>
           </motion.div>
@@ -271,11 +273,11 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
   return (
     <AnimatePresence>
       {project ? (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="project-dialog-backdrop fixed inset-0 z-50 grid place-items-center p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={onClose}>
-          <motion.div initial={{ opacity: 0, scale: 0.96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 18 }} transition={{ duration: 0.2 }} onMouseDown={(event) => event.stopPropagation()} className="project-dialog w-full max-w-xl overflow-hidden rounded-3xl shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-5"><span className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">{project.category}</span><button className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-white/[0.08] hover:text-white" onClick={onClose} aria-label="Close project details"><X className="size-5" /></button></div>
-            <div className="p-6 sm:p-8"><h3 id="project-title" className="text-2xl font-bold tracking-[-0.03em] text-white">{project.title}</h3><p className="mt-4 leading-7 text-muted-foreground">{project.description}</p>
-              <div className="mt-7"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Highlights</p><ul className="mt-4 grid gap-3 sm:grid-cols-2">{project.highlights.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-slate-300"><Check className="mt-1 size-3.5 shrink-0 text-cyan" />{item}</li>)}</ul></div><div className="mt-8 flex flex-wrap gap-3">{project.repository ? <Button asChild><ExternalLink href={project.repository}><Github className="size-4" />Open repository <ArrowUpRight className="size-4" /></ExternalLink></Button> : null}<Button variant="outline" onClick={onClose}>Close</Button></div></div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="project-dialog-backdrop fixed inset-0 z-50 grid place-items-center bg-slate-900/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={onClose}>
+          <motion.div initial={{ opacity: 0, scale: 0.96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 18 }} transition={{ duration: 0.2 }} onMouseDown={(event) => event.stopPropagation()} className="project-dialog w-full max-w-xl overflow-hidden rounded-3xl bg-white text-slate-700 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5"><span className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">{project.category}</span><button className="grid size-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900" onClick={onClose} aria-label="Close project details"><X className="size-5" /></button></div>
+            <div className="p-6 sm:p-8"><h3 id="project-title" className="text-2xl font-bold tracking-[-0.03em] text-slate-900">{project.title}</h3><p className="mt-4 leading-7 text-slate-600">{project.description}</p>
+              <div className="mt-7"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Highlights</p><ul className="mt-4 grid gap-3 sm:grid-cols-2">{project.highlights.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-slate-700"><Check className="mt-1 size-3.5 shrink-0 text-cyan" />{item}</li>)}</ul></div><div className="mt-8 flex flex-wrap gap-3">{project.repository ? <Button asChild><ExternalLink href={project.repository}><Github className="size-4" />Open repository <ArrowUpRight className="size-4" /></ExternalLink></Button> : null}<Button variant="outline" onClick={onClose}>Close</Button></div></div>
           </motion.div>
         </motion.div>
       ) : null}
@@ -411,7 +413,7 @@ function BackToTop() {
           whileHover={{ y: -3, scale: 1.04 }}
           whileTap={{ scale: 0.92 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="back-to-top fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-2xl border shadow-lg backdrop-blur sm:bottom-7 sm:right-7"
+          className="back-to-top fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-5 z-40 grid size-12 place-items-center rounded-2xl border shadow-lg backdrop-blur sm:right-7"
           aria-label="Back to top"
           title="Back to top"
         >
@@ -427,5 +429,5 @@ function Footer() {
 }
 
 export function Portfolio() {
-  return <><Background /><Navbar /><main><Hero /><About /><Skills /><Projects /><Journey /><Contact /></main><BackToTop /><Footer /></>;
+  return <><Background /><Navbar /><main><Hero /><About /><Skills /><CareerSection /><Projects /><Journey /><Contact /></main><BackToTop /><Footer /></>;
 }
