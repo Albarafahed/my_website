@@ -47,17 +47,24 @@ const careerItems = [
   },
 ];
 
-export function CareerSection() {
+export function CareerSection({ isReady }: { isReady: boolean }) {
   return (
-    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
+    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <SectionHeading
         eyebrow="Experience & education"
         title="The foundation behind my work."
         description="A concise overview of my project experience, academic background, and continued professional learning."
       />
 
-      <div className="career-timeline mt-12 grid gap-5 lg:grid-cols-2">
-        {careerItems.map((item, index) => {
+      <div className="career-timeline mt-12 grid gap-5 lg:grid-cols-2" aria-busy={!isReady}>
+        {!isReady ? careerItems.map((item) => (
+          <div key={item.number} className="career-card skeleton-card h-full overflow-hidden rounded-2xl p-6 sm:p-8" aria-hidden="true">
+            <div className="flex items-start justify-between"><span className="skeleton-block size-12 rounded-2xl" /><span className="skeleton-block h-3 w-7 rounded" /></div>
+            <div className="mt-8 space-y-3"><span className="skeleton-block block h-3 w-32" /><span className="skeleton-block block h-7 w-3/4" /><span className="skeleton-block block h-4 w-1/2" /></div>
+            <div className="my-5 flex gap-4 border-y py-4"><span className="skeleton-block h-3 w-28" /><span className="skeleton-block h-3 w-20" /></div>
+            <div className="space-y-2"><span className="skeleton-block block h-3 w-full" /><span className="skeleton-block block h-3 w-full" /><span className="skeleton-block block h-3 w-4/5" /></div>
+          </div>
+        )) : careerItems.map((item, index) => {
           const Icon = item.icon;
 
           return (
@@ -80,11 +87,10 @@ export function CareerSection() {
                   </span>
                 </div>
 
-                <p className="section-eyebrow mt-7 mb-0 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan">
-                  <span className="h-px w-8 bg-cyan/70" />
+                <p className="career-card-label section-eyebrow text-xs font-bold uppercase tracking-[0.22em] text-cyan">
                   {item.label}
                 </p>
-                <h3 className="mt-3 text-xl font-bold leading-snug text-white sm:text-2xl">
+                <h3 className="career-card-title text-xl font-bold leading-snug text-white sm:text-2xl">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm font-semibold text-slate-200">
@@ -128,8 +134,12 @@ export function CareerSection() {
           </span>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {certifications.map((certification, index) => (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy={!isReady}>
+          {!isReady ? certifications.map((_, index) => (
+            <div key={index} className="certification-chip flex min-h-[76px] items-center gap-3 rounded-xl px-4 py-3.5" aria-hidden="true">
+              <span className="skeleton-block size-9 shrink-0 rounded-lg" /><span className="skeleton-block h-4 flex-1 rounded" />
+            </div>
+          )) : certifications.map((certification, index) => (
             <motion.div
               key={certification}
               initial={{ opacity: 0, y: 14 }}

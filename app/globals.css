@@ -1584,3 +1584,111 @@ a[role="button"]:active *,
   color: #FFFFFF !important;
 }
 
+
+
+/* Light Silver background refresh */
+:root {
+  --page: #ECEFF1;
+  --surface: #FFFFFF;
+  --line: #D8DEE2;
+  --shadow-soft: 0 18px 46px rgba(41,47,51,.07);
+}
+html, body {
+  background-color: #ECEFF1 !important;
+}
+body {
+  background: linear-gradient(135deg, #F4F6F7 0%, #E9EDF0 48%, #E3E8EB 100%) !important;
+}
+.site-background {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.95), transparent 34rem),
+    radial-gradient(ellipse at 92% 28%, rgba(210,219,224,.42), transparent 34rem),
+    linear-gradient(135deg, #F4F6F7 0%, #E9EDF0 52%, #E5E9EC 100%) !important;
+}
+.site-background:after {
+  opacity: .10 !important;
+  background-image: radial-gradient(rgba(73,85,93,.16) .55px, transparent .55px) !important;
+}
+.orb { opacity: .16 !important; }
+.site-nav, .mobile-nav {
+  background: rgba(250,252,253,.88) !important;
+  border-color: rgba(194,202,207,.78) !important;
+}
+
+
+/* Slightly brighter silver page background while preserving card contrast. */
+:root {
+  --page: #F7F9FA;
+  --surface: #FFFFFF;
+  --line: #DDE3E6;
+}
+html, body {
+  background-color: #F7F9FA !important;
+}
+body {
+  background: linear-gradient(135deg, #FAFBFC 0%, #F3F6F7 52%, #EEF2F4 100%) !important;
+}
+.site-background {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.98), transparent 35rem),
+    radial-gradient(ellipse at 92% 28%, rgba(222,230,234,.34), transparent 34rem),
+    linear-gradient(135deg, #FAFBFC 0%, #F3F6F7 52%, #EEF2F4 100%) !important;
+}
+.site-background:after {
+  opacity: .07 !important;
+}
+.orb { opacity: .12 !important; }
+/* Keep career card eyebrow labels consistent with the ABOUT section heading. */
+.career-card .section-eyebrow {
+  color: var(--accent-strong) !important;
+}
+
+/* Clear vertical separation between career card icons, labels, and titles. */
+.career-card .career-card-label {
+  display: block;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.22em;
+}
+.career-card .career-card-title {
+  margin-top: 0;
+}
+
+ 
+/* Lightweight card skeletons shown only until client hydration is ready. */
+.skeleton-card {
+  position: relative;
+  overflow: hidden;
+  --skeleton-base: #E4E8EB;
+  --skeleton-highlight: #F7F9FA;
+}
+.skeleton-block {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  background: var(--skeleton-base, #E4E8EB);
+  border-radius: .45rem;
+}
+.skeleton-block::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, var(--skeleton-highlight, rgba(255,255,255,.72)) 50%, transparent 100%);
+  animation: card-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-card-dark {
+  --skeleton-base: rgba(255,255,255,.13);
+  --skeleton-highlight: rgba(255,255,255,.27);
+  background: #292F33 !important;
+  border-color: rgba(201,206,210,.2) !important;
+}
+.skeleton-project-media {
+  background: rgba(255,255,255,.055);
+}
+@keyframes card-skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block::after { animation: none; transform: none; opacity: .35; }
+}
