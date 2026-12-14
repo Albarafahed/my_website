@@ -1550,3 +1550,37 @@ a[role="button"]:active *,
 .certification-chip .certification-number {
   color: #FFFFFF !important;
 }
+
+
+/* Final project action hover treatment: matching charcoal-grey hover for both actions. */
+.project-card .project-card-content .case-study-button,
+.project-card .project-card-content .details-button {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+.project-card .project-card-content .case-study-button:hover,
+.project-card .project-card-content .case-study-button:focus-visible,
+.project-card .project-card-content .details-button:hover,
+.project-card .project-card-content .details-button:focus-visible {
+  background: #505A60 !important;
+  background-color: #505A60 !important;
+  border-color: #505A60 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 14px rgba(41,47,51,.16) !important;
+}
+.project-card .project-card-content .case-study-button:hover *,
+.project-card .project-card-content .case-study-button:focus-visible *,
+.project-card .project-card-content .details-button:hover *,
+.project-card .project-card-content .details-button:focus-visible * {
+  color: #FFFFFF !important;
+}
+.project-card .project-card-content .case-study-button:active,
+.project-card .project-card-content .details-button:active {
+  background: #424B50 !important;
+  border-color: #424B50 !important;
+  color: #FFFFFF !important;
+}
+.project-card .project-card-content .case-study-button:active *,
+.project-card .project-card-content .details-button:active * {
+  color: #FFFFFF !important;
+}
+
