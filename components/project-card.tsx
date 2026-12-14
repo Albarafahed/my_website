@@ -95,7 +95,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
         }
       }}
       tabIndex={0}
-      aria-label={`Open details for ${project.title}`}
+      aria-label={project.collectionHref ? `Open ${project.title} collection` : `Open details for ${project.title}`}
     >
       <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
         <div aria-hidden="true" className="project-card-image absolute inset-0" style={{ backgroundImage: `url("${project.image}")` }} />
@@ -169,11 +169,9 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
                 </Link>
               </Button>
             ) : project.collectionHref ? (
-              <Button asChild size="sm" className="case-study-button">
-                <Link href={project.collectionHref} onClick={(event) => event.stopPropagation()}>
-                  View projects
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
+              <Button variant="ghost" size="sm" className="details-button" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
+                Details
+                <ChevronRight className="size-3.5" />
               </Button>
             ) : (
               <Button variant="ghost" size="sm" className="details-button" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
