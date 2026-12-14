@@ -1073,3 +1073,48 @@ a[role="button"]:active *,
 }
 .project-card .case-study-button:active *,
 .project-card .details-button:active * { color: #FFFFFF !important; }
+
+
+/* Minimal contact panel: icon-only links on soft grey surfaces. */
+#contact .contact-icons-panel {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #C9CED2 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 16px 40px rgba(41,47,51,.07) !important;
+}
+#contact .contact-icon-links { width: 100%; }
+#contact .contact-icon-link {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid #D2D7DA;
+  border-radius: 18px;
+  background: #E5E7E9 !important;
+  color: #292F33 !important;
+  box-shadow: 0 4px 12px rgba(41,47,51,.045);
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+#contact .contact-icon-link *,
+#contact .contact-icon-link:hover *,
+#contact .contact-icon-link:focus-visible * { color: inherit !important; }
+#contact .contact-icon-link:hover,
+#contact .contact-icon-link:focus-visible {
+  transform: translateY(-4px);
+  background: #D5DADD !important;
+  border-color: #B9C1C6 !important;
+  color: #126C7D !important;
+  box-shadow: 0 9px 20px rgba(41,47,51,.11);
+}
+#contact .contact-icon-link:active {
+  transform: scale(.95);
+  background: #C9CED2 !important;
+  border-color: #B9C1C6 !important;
+}
+@media (max-width: 480px) {
+  #contact .contact-icon-link { width: 52px; height: 52px; border-radius: 16px; }
+  #contact .contact-icon-links { gap: .75rem; }
+}
