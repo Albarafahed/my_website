@@ -90,8 +90,10 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       tabIndex={0}
       aria-label={`Open details for ${project.title}`}
     >
-      <Card className="project-card flex h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
-        <div className={`project-preview relative flex h-52 items-center justify-center overflow-hidden ${toneMap[project.category]}`} style={{ backgroundImage: `linear-gradient(180deg, rgba(20,30,34,.10) 0%, rgba(20,30,34,.18) 45%, rgba(20,30,34,.62) 100%), url("${project.image}")`, backgroundSize: "cover", backgroundPosition: "center" }}>
+      <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
+        <div aria-hidden="true" className="project-card-image absolute inset-0" style={{ backgroundImage: `url("${project.image}")` }} />
+        <div aria-hidden="true" className="project-card-image-shade absolute inset-0" />
+        <div className={`project-preview relative z-10 flex h-48 items-center justify-center overflow-hidden ${toneMap[project.category]}`}>
           <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
@@ -108,7 +110,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
           ) : null}
         </div>
 
-        <div className="project-card-content flex flex-1 flex-col p-5">
+        <div className="project-card-content relative z-10 flex flex-1 flex-col p-5">
           <h3 className="text-xl font-bold tracking-[-0.02em] text-white">{project.title}</h3>
           <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{project.description}</p>
 
