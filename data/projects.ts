@@ -37,7 +37,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "enterprise-inventory-analytics",
-    title: "Enterprise AI-Powered Inventory Management & Analytics System",
+    title: "Enterprise AI-Powered Inventory Management & Analytics System (Graduation Project)",
     category: "Backend",
     description: "Dec 2026 – Present · In progress: an offline-first enterprise inventory platform with a central SQL Server authority, per-device SQLite data, synchronization workflows, and predictive analytics.",
     image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
