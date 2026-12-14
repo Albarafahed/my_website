@@ -1614,3 +1614,27 @@ body {
   background: rgba(250,252,253,.88) !important;
   border-color: rgba(194,202,207,.78) !important;
 }
+
+
+/* Slightly brighter silver page background while preserving card contrast. */
+:root {
+  --page: #F7F9FA;
+  --surface: #FFFFFF;
+  --line: #DDE3E6;
+}
+html, body {
+  background-color: #F7F9FA !important;
+}
+body {
+  background: linear-gradient(135deg, #FAFBFC 0%, #F3F6F7 52%, #EEF2F4 100%) !important;
+}
+.site-background {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.98), transparent 35rem),
+    radial-gradient(ellipse at 92% 28%, rgba(222,230,234,.34), transparent 34rem),
+    linear-gradient(135deg, #FAFBFC 0%, #F3F6F7 52%, #EEF2F4 100%) !important;
+}
+.site-background:after {
+  opacity: .07 !important;
+}
+.orb { opacity: .12 !important; }
