@@ -314,152 +314,116 @@ function Contact() {
       id="contact"
       className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8"
     >
-      <Card className="contact-panel relative overflow-hidden p-7 sm:p-12">
-        <div className="absolute -right-20 -top-28 size-80 rounded-full bg-cyan/10 blur-3xl" />
-        <div className="contact-panel-glow absolute -bottom-28 -left-24 size-72 rounded-full blur-3xl" />
+      <div className="mb-10 max-w-2xl">
+        <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#126C7D]">
+          Contact
+        </p>
+        <h2 className="text-balance text-3xl font-bold tracking-[-0.045em] text-[#292F33] sm:text-5xl">
+          Let&apos;s build something useful.
+        </h2>
+        <p className="mt-4 max-w-xl text-base leading-7 text-[#505A60]">
+          Have a project, an opportunity, or a technical conversation in mind?
+          I&apos;d be glad to connect and discuss how I can contribute.
+        </p>
+      </div>
 
-        <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
-          <div>
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan">
-              <span className="size-2 rounded-full bg-cyan" />
-              {profile.availability}
-            </p>
+      <Card className="contact-panel contact-panel-redesign relative overflow-hidden p-6 sm:p-9">
+        <div className="contact-panel-glow absolute -right-20 -top-24 size-80 rounded-full blur-3xl" />
+        <div className="relative grid gap-8 lg:grid-cols-[.82fr_1.18fr] lg:gap-12">
+          <div className="flex flex-col justify-between gap-8">
+            <div>
+              <span className="contact-availability inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
+                <span className="size-2 rounded-full bg-white" />
+                {profile.availability}
+              </span>
+              <h3 className="mt-6 text-2xl font-bold tracking-[-0.035em] text-[#292F33] sm:text-3xl">
+                Open to meaningful opportunities.
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-[#505A60]">
+                I&apos;m looking to contribute as a Junior C#/.NET Backend
+                Developer, keep learning from an engineering team, and build
+                dependable software that solves real problems.
+              </p>
+            </div>
 
-            <h2 className="mt-5 max-w-xl text-balance text-3xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
-              Let&apos;s build something useful.
-            </h2>
-
-            <p className="mt-5 max-w-xl leading-7 text-muted-foreground">
-              I&apos;m interested in opportunities to contribute as a Junior
-              C#/.NET Backend Developer, learn from an engineering team, and
-              help turn real-world requirements into dependable software.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button asChild size="lg" className="petrol-button">
                 <a href={profile.cvPath} download>
                   <Download className="size-4" />
                   Download CV
                 </a>
               </Button>
-
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="contact-secondary-button">
                 <ExternalLink href={profile.github}>
                   <Github className="size-4" />
-                  GitHub
+                  View GitHub
+                  <ArrowUpRight className="size-4" />
                 </ExternalLink>
               </Button>
             </div>
           </div>
 
-          <div className="grid gap-3">
-
-            {/* GitHub */}
+          <div className="contact-methods grid gap-3 sm:grid-cols-2">
             <ExternalLink href={profile.github} className="contact-link">
-              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
+              <span className="contact-icon grid size-11 shrink-0 place-items-center rounded-xl">
                 <Github className="size-5" />
               </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  GitHub
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold">
-                  @Albarafahed
-                </span>
+              <span className="min-w-0">
+                <span className="block text-xs text-[#657078]">GitHub</span>
+                <span className="mt-1 block truncate text-sm font-semibold text-[#292F33]">@Albarafahed</span>
               </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+              <ArrowUpRight className="contact-arrow ml-auto size-4 shrink-0" />
             </ExternalLink>
 
-            {/* LinkedIn */}
             <ExternalLink href={profile.linkedin} className="contact-link">
-              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
+              <span className="contact-icon grid size-11 shrink-0 place-items-center rounded-xl">
                 <Linkedin className="size-5" />
               </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  LinkedIn
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold">
-                  albara-csharp-developer
-                </span>
+              <span className="min-w-0">
+                <span className="block text-xs text-[#657078]">LinkedIn</span>
+                <span className="mt-1 block truncate text-sm font-semibold text-[#292F33]">albara-csharp-developer</span>
               </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+              <ArrowUpRight className="contact-arrow ml-auto size-4 shrink-0" />
             </ExternalLink>
 
-            {/* Email */}
-            <ExternalLink
-              href="mailto:alharissyalbara@gmail.com"
-              className="contact-link"
-            >
-              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
+            <ExternalLink href="mailto:alharissyalbara@gmail.com" className="contact-link">
+              <span className="contact-icon grid size-11 shrink-0 place-items-center rounded-xl">
                 <Mail className="size-5" />
               </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  Email
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold">
-                  alharissyalbara@gmail.com
-                </span>
+              <span className="min-w-0">
+                <span className="block text-xs text-[#657078]">Email</span>
+                <span className="mt-1 block truncate text-sm font-semibold text-[#292F33]">alharissyalbara@gmail.com</span>
               </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+              <ArrowUpRight className="contact-arrow ml-auto size-4 shrink-0" />
             </ExternalLink>
 
-            {/* WhatsApp */}
-            <ExternalLink
-              href="https://wa.me/967774559799"
-              className="contact-link"
-            >
-              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
+            <ExternalLink href="https://wa.me/967774559799" className="contact-link">
+              <span className="contact-icon grid size-11 shrink-0 place-items-center rounded-xl">
                 <MessageCircle className="size-5" />
               </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  WhatsApp
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold">
-                  +967 774 559 799
-                </span>
+              <span className="min-w-0">
+                <span className="block text-xs text-[#657078]">WhatsApp</span>
+                <span className="mt-1 block text-sm font-semibold text-[#292F33]">+967 774 559 799</span>
               </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+              <ArrowUpRight className="contact-arrow ml-auto size-4 shrink-0" />
             </ExternalLink>
 
-            {/* Phone */}
-            <ExternalLink
-              href="tel:+967774559799"
-              className="contact-link"
-            >
-              <span className="contact-icon grid size-11 place-items-center rounded-xl text-cyan">
+            <ExternalLink href="tel:+967774559799" className="contact-link sm:col-span-2">
+              <span className="contact-icon grid size-11 shrink-0 place-items-center rounded-xl">
                 <Phone className="size-5" />
               </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  Phone
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold">
-                  +967 774 559 799
-                </span>
+              <span className="min-w-0">
+                <span className="block text-xs text-[#657078]">Phone</span>
+                <span className="mt-1 block text-sm font-semibold text-[#292F33]">+967 774 559 799</span>
               </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+              <ArrowUpRight className="contact-arrow ml-auto size-4 shrink-0" />
             </ExternalLink>
-
           </div>
         </div>
       </Card>
     </section>
   );
 }
-
 function BackToTop() {
   const [visible, setVisible] = useState(false);
 
