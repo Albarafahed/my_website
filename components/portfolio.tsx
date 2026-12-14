@@ -302,7 +302,7 @@ function Contact() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="petrol-button">
                 <a href={profile.cvPath} download>
                   <Download className="size-4" />
                   Download CV
