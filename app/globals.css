@@ -1190,3 +1190,34 @@ a[role="button"]:active *,
 @media (prefers-reduced-motion: reduce) {
   .project-card-image { transition: none !important; }
 }
+
+
+/* Professional goal icon: explicit white foreground. */
+#journey .professional-goal-icon,
+#journey .professional-goal-icon * {
+  color: #FFFFFF !important;
+}
+
+/* Contact social icons: charcoal tiles with white glyphs. */
+#contact .contact-icon-link,
+#contact .contact-icon-link:visited {
+  background: #292F33 !important;
+  border-color: #292F33 !important;
+  color: #FFFFFF !important;
+}
+#contact .contact-icon-link *,
+#contact .contact-icon-link:hover *,
+#contact .contact-icon-link:focus-visible * {
+  color: #FFFFFF !important;
+}
+#contact .contact-icon-link:hover,
+#contact .contact-icon-link:focus-visible {
+  background: #505A60 !important;
+  border-color: #505A60 !important;
+  color: #FFFFFF !important;
+}
+#contact .contact-icon-link:active {
+  background: #424B50 !important;
+  border-color: #424B50 !important;
+  color: #FFFFFF !important;
+}
