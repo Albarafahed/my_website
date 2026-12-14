@@ -396,7 +396,10 @@ function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const updateVisibility = () => {\n      const footerTop = document.querySelector("footer")?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;\n      setVisible(window.scrollY > 480 && footerTop > window.innerHeight - 96);\n    };
+    const updateVisibility = () => {
+      const footerTop = document.querySelector("footer")?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+      setVisible(window.scrollY > 480 && footerTop > window.innerHeight - 96);
+    };
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
     return () => window.removeEventListener("scroll", updateVisibility);
