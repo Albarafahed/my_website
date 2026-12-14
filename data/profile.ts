@@ -3,22 +3,22 @@ export const profile = {
   shortName: "Albara Fahed",
   initials: "AF",
   role: "Junior .NET Backend Developer",
-  headline: "I build secure, maintainable .NET backend systems — from REST APIs and authentication to data access, authorization, and SQL Server design.",
+  headline:
+    "I build secure REST APIs and data-driven applications with C#, ASP.NET Core, and SQL Server — with a focus on clean architecture, authentication, and reliable data access.",
   summary:
-    "I’m an Information Technology student focused on C#/.NET backend development, with hands-on experience building RESTful APIs and database-driven applications. My main project is a .NET 8 Contacts Management API built with Clean Architecture, ASP.NET Core, EF Core, and SQL Server. It brings together JWT authentication, refresh-token rotation and revocation, role-based and ownership-based authorization, rate limiting, and audit logging. I have also built an ASP.NET Core Student Management API using a layered architecture and ADO.NET, alongside C# Windows Forms systems backed by SQL Server. I care about secure access to data, clear architectural boundaries, reliable database operations, and code that remains understandable as an application grows. I’m seeking a remote junior .NET opportunity where I can contribute, learn from experienced engineers, and keep improving through real software work.",
+    "I’m an Information Technology student focused on C#/.NET backend development. My work includes a .NET 8 Contacts Management API built with Clean Architecture, ASP.NET Core, Entity Framework Core, and SQL Server. The API includes JWT authentication, refresh-token rotation and revocation, role- and ownership-based authorization, rate limiting, and audit logging. I’ve also built a Student Management API using ASP.NET Core and ADO.NET, as well as database-driven desktop applications with C# Windows Forms. I value clear architecture, secure data access, and dependable software that is easy to maintain. I’m looking for a junior .NET opportunity where I can contribute, learn from an experienced team, and grow through practical engineering work.",
   github: "https://github.com/Albarafahed",
   linkedin: "https://www.linkedin.com/in/albara-csharp-developer/",
-  // avatar: "https://github.com/Albarafahed.png?size=512",
-avatar: "/images/albara.png",
+  avatar: "/images/Albarafahed.jpg",
   cvPath: "/albara-fahed-alharissy-cv.pdf",
   availability: "Open to remote junior .NET opportunities",
   location: "Ibb, Yemen · Remote",
 } as const;
 
 export const siteConfig = {
- url: "https://albaradev.netlify.app",
+  url: "https://albaradev.netlify.app",
   github: "https://github.com/Albarafahed",
   title: "Albara Fahed Alharissy | Junior .NET Backend Developer",
   description:
-    "Portfolio of Albara Fahed Alharissy, a Junior C#/.NET Backend Developer building reliable applications with ASP.NET Core, Entity Framework Core, and SQL Server.",
+    "Portfolio of Albara Fahed Alharissy, a Junior C#/.NET Backend Developer building secure APIs and reliable data-driven applications with ASP.NET Core and SQL Server.",
 } as const;

@@ -46,12 +46,11 @@ const journey = [
   "ADO.NET",
   "ASP.NET Core",
   "Entity Framework Core",
-  "Seeking a Remote Junior .NET Role",
 ];
 
-function ExternalLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+function ExternalLink({ href, children, className, "aria-label": ariaLabel, title }: { href: string; children: ReactNode; className?: string; "aria-label"?: string; title?: string }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={className}>
+    <a href={href} target="_blank" rel="noreferrer" className={className} aria-label={ariaLabel} title={title}>
       {children}
     </a>
   );
@@ -59,12 +58,12 @@ function ExternalLink({ href, children, className }: { href: string; children: R
 
 function Background() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#050d22]">
+    <div aria-hidden="true" className="site-background pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0 bg-hero-grid bg-[length:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_74%)]" />
       <div className="orb orb-one" />
       <div className="orb orb-two" />
       <div className="orb orb-three" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(19,37,95,0.65),transparent_34%)]" />
+
     </div>
   );
 }
@@ -74,36 +73,36 @@ function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-[#08132f]/75 px-4 py-3 backdrop-blur-xl sm:px-5">
-        <Link href="#top" className="flex items-center gap-2 text-sm font-bold tracking-[-0.02em] text-white" onClick={() => setIsOpen(false)}>
+      <nav className="site-nav mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 sm:px-5">
+        <Link href="#top" className="site-brand flex items-center gap-2 text-sm font-bold tracking-[-0.02em]" onClick={() => setIsOpen(false)}>
           <span className="grid size-8 place-items-center rounded-lg bg-cyan font-mono text-xs text-navy">AF</span>
           <span>albara.dev</span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition hover:bg-white/[0.06] hover:text-white">
+            <Link key={item.href} href={item.href} className="site-nav-link rounded-lg px-3 py-2 text-sm transition">
               {item.label}
             </Link>
           ))}
         </div>
 
         <div className="hidden lg:block">
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="petrol-button">
             <Link href="#contact">Let&apos;s connect <ArrowRight className="size-3.5" /></Link>
           </Button>
         </div>
 
-        <button className="grid size-9 place-items-center rounded-lg text-white lg:hidden" onClick={() => setIsOpen((value) => !value)} aria-label="Toggle menu" aria-expanded={isOpen}>
+        <button className="mobile-menu-button grid size-9 place-items-center rounded-lg lg:hidden" onClick={() => setIsOpen((value) => !value)} aria-label="Toggle menu" aria-expanded={isOpen}>
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </nav>
       <AnimatePresence>
         {isOpen ? (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mx-auto max-w-6xl overflow-hidden rounded-b-2xl border-x border-b border-white/10 bg-[#08132f]/95 px-4 pb-4 backdrop-blur-xl lg:hidden">
+          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mobile-nav mx-auto max-w-6xl overflow-hidden rounded-b-2xl px-4 pb-4 lg:hidden">
             <div className="grid gap-1 pt-2">
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-white/[0.06] hover:text-white" onClick={() => setIsOpen(false)}>
+                <Link key={item.href} href={item.href} className="site-nav-link rounded-lg px-3 py-2.5 text-sm" onClick={() => setIsOpen(false)}>
                   {item.label}
                 </Link>
               ))}
@@ -117,14 +116,14 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section id="top" className="relative mx-auto flex min-h-[calc(100svh-88px)] max-w-6xl items-center px-6 pb-16 pt-20 sm:px-8 lg:pb-24 lg:pt-28">
+    <section id="top" className="hero-section relative mx-auto flex min-h-[calc(100svh-88px)] max-w-6xl items-center px-6 pb-16 pt-16 sm:px-8 lg:pb-24 lg:pt-20">
       <div className="grid w-full items-center gap-14 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
         <div className="relative z-10">
           <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-cyan">
             <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-cyan" /></span>
             {profile.availability}
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.62, delay: 0.08 }} className="max-w-3xl text-balance text-5xl font-bold leading-[0.98] tracking-[-0.065em] text-white sm:text-6xl lg:text-7xl">
+          <motion.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.62, delay: 0.08 }} className="hero-title max-w-3xl text-balance text-5xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
             Albara Fahed <span className="text-gradient">Alharissy</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.14 }} className="mt-6 font-mono text-sm font-bold uppercase tracking-[0.12em] text-cyan sm:text-base">
@@ -134,7 +133,7 @@ function Hero() {
             {profile.headline}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.32 }} className="mt-9 flex flex-wrap gap-3">
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="petrol-button">
               <a href={profile.cvPath} download><Download className="size-4" />Download CV</a>
             </Button>
             <Button asChild variant="outline" size="lg">
@@ -155,20 +154,20 @@ function Hero() {
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative mx-auto w-full max-w-md lg:ml-auto">
-          <motion.div animate={{ y: [-7, 7, -7], rotate: [-1, 1, -1] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="relative aspect-square rounded-[2rem] border border-cyan/25 bg-gradient-to-br from-[#153373] via-[#0d2050] to-[#08132f] p-3 shadow-cyan-lg">
-            <div className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle_at_20%_15%,rgba(36,230,255,.35),transparent_25%),radial-gradient(circle_at_85%_90%,rgba(69,93,255,.23),transparent_33%)]" />
-            <div className="relative h-full overflow-hidden rounded-[1.55rem] border border-white/10 bg-[#08132f]">
-              <Image src={profile.avatar} alt={`Profile photo of ${profile.name}`} fill priority sizes="(max-width: 768px) 90vw, 450px" className="object-cover object-top opacity-90 mix-blend-luminosity" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_38%,rgba(8,19,47,.2)_58%,rgba(8,19,47,.96)_100%)]" />
+        <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="hero-portrait relative mx-auto w-full max-w-md lg:ml-auto">
+          <motion.div animate={{ y: [-7, 7, -7], rotate: [-1, 1, -1] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="hero-portrait-frame relative aspect-[.92] rounded-[2rem] p-2.5 shadow-cyan-lg sm:aspect-square">
+            <div className="hero-portrait-glow absolute inset-0 rounded-[2rem]" />
+            <div className="hero-portrait-image relative h-full overflow-hidden rounded-[1.55rem]">
+              <Image src={profile.avatar} alt={`Profile photo of ${profile.name}`} fill priority sizes="(max-width: 768px) 90vw, 450px" className="object-cover object-top" />
+              <div className="hero-portrait-shade absolute inset-0" />
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-cyan">Engineering reliable systems</p>
                 <p className="mt-2 text-xl font-semibold tracking-[-0.03em] text-white">Junior .NET Developer</p>
               </div>
             </div>
           </motion.div>
-          <div className="absolute -bottom-5 -left-5 grid size-20 place-items-center rounded-2xl border border-white/15 bg-[#102454]/90 text-cyan shadow-cyan backdrop-blur"><Sparkles className="size-7" /></div>
-          <div className="absolute -right-5 top-1/4 rounded-xl border border-cyan/20 bg-[#0a1737]/90 px-4 py-3 text-xs font-medium text-white shadow-cyan backdrop-blur"><span className="mr-2 text-cyan">01</span> Build with intent</div>
+          <div className="hero-float-mark absolute -bottom-4 -left-4 grid size-16 place-items-center rounded-2xl text-cyan shadow-cyan backdrop-blur"><Sparkles className="size-7" /></div>
+          <div className="hero-note absolute -right-4 top-1/4 rounded-xl px-4 py-3 text-xs font-medium shadow-cyan backdrop-blur"><span className="mr-2 text-cyan">01</span> Build with intent</div>
         </motion.div>
       </div>
       <Link href="#about" aria-label="Scroll to about section" className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 text-muted-foreground transition hover:text-cyan sm:flex sm:flex-col sm:items-center sm:gap-2"><span className="text-[10px] font-bold uppercase tracking-[0.18em]">Explore</span><ArrowDown className="size-4 animate-bounce" /></Link>
@@ -180,46 +179,45 @@ function About() {
   const highlights = ["C# / .NET backend developer", "Clean Architecture & API security", "SQL Server & data-access design"];
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <div className="grid items-center gap-12 lg:grid-cols-[.88fr_1.12fr]">
-        <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative mx-auto w-full max-w-sm">
-          <Card className="relative overflow-hidden p-6 shadow-cyan">
+      <SectionHeading eyebrow="About" title="Intentional software, engineered to last." />
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} className="relative w-full max-w-sm">
+          <Card className="profile-card relative overflow-hidden p-6 shadow-cyan">
             <div className="absolute right-0 top-0 size-40 translate-x-1/3 -translate-y-1/3 rounded-full border border-cyan/20" />
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan">Developer profile</p>
             <div className="mt-8 grid gap-5">
               {highlights.map((item, index) => (
                 <div key={item} className="flex items-center gap-4">
                   <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-cyan/20 bg-cyan/10 font-mono text-xs font-bold text-cyan">0{index + 1}</span>
-                  <span className="text-sm font-semibold text-slate-200">{item}</span>
+                  <span className="text-sm font-semibold">{item}</span>
                 </div>
               ))}
             </div>
             <div className="mt-8 border-t border-white/10 pt-5"><span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground"><span className="size-2 rounded-full bg-cyan" /> {profile.location}</span></div>
           </Card>
         </motion.div>
-        <div>
-          <SectionHeading eyebrow="About me" title="Intentional software, engineered to last." />
-          <p className="mt-7 max-w-2xl text-pretty leading-8 text-muted-foreground">{profile.summary}</p>
+        <div className="min-w-0">
+          <p className="max-w-2xl text-pretty leading-8 text-muted-foreground">{profile.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {["Structured code", "Layered architecture", "Practical systems"].map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300">{item}</span>)}
+            {["Structured code", "Layered architecture", "Practical systems"].map((item) => <span key={item} style={{ backgroundColor: "#178499", borderColor: "#178499", color: "#FFFFFF" }} className="hero-value-chip rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5">{item}</span>)}
           </div>
         </div>
       </div>
     </section>
   );
 }
-
 function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <SectionHeading eyebrow="Capabilities" title="A backend-first toolkit." description="Practical backend capabilities demonstrated across API and desktop projects — from architecture and database design to authentication, authorization, and testing." align="center" />
+      <SectionHeading eyebrow="Skills" title="A backend-first toolkit." description="Practical backend capabilities demonstrated across API and desktop projects — from architecture and database design to authentication, authorization, and testing." />
       <div className="mt-14 grid gap-5 sm:grid-cols-2">
         {skillGroups.map((group, index) => {
           const Icon = group.icon;
           return (
             <motion.div key={group.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: index * 0.08 }}>
-              <Card className="h-full p-6 transition hover:-translate-y-1 hover:border-cyan/30 hover:shadow-cyan sm:p-7">
+              <Card className="skill-card h-full p-6 transition hover:-translate-y-1 hover:border-cyan/30 hover:shadow-cyan sm:p-7">
                 <div className="flex items-start justify-between gap-6"><div><h3 className="text-xl font-bold tracking-[-0.025em] text-white">{group.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{group.description}</p></div><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-cyan/10 text-cyan"><Icon className="size-5" /></span></div>
-                <div className="mt-6 flex flex-wrap gap-2">{group.skills.map((skill) => <span key={skill} className="rounded-lg border border-white/10 bg-white/[0.035] px-2.5 py-1.5 text-xs font-medium text-slate-300">{skill}</span>)}</div>
+                <div className="mt-6 flex flex-wrap gap-2">{group.skills.map((skill) => <span key={skill} className="skill-tag rounded-lg px-2.5 py-1.5 text-xs font-medium">{skill}</span>)}</div>
               </Card>
             </motion.div>
           );
@@ -239,8 +237,8 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
   return (
     <AnimatePresence>
       {project ? (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 grid place-items-center bg-[#030817]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={onClose}>
-          <motion.div initial={{ opacity: 0, scale: 0.96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 18 }} transition={{ duration: 0.2 }} onMouseDown={(event) => event.stopPropagation()} className="w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-[#0b193b] shadow-2xl">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="project-dialog-backdrop fixed inset-0 z-50 grid place-items-center p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={onClose}>
+          <motion.div initial={{ opacity: 0, scale: 0.96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 18 }} transition={{ duration: 0.2 }} onMouseDown={(event) => event.stopPropagation()} className="project-dialog w-full max-w-xl overflow-hidden rounded-3xl shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-5"><span className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">{project.category}</span><button className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-white/[0.08] hover:text-white" onClick={onClose} aria-label="Close project details"><X className="size-5" /></button></div>
             <div className="p-6 sm:p-8"><h3 id="project-title" className="text-2xl font-bold tracking-[-0.03em] text-white">{project.title}</h3><p className="mt-4 leading-7 text-muted-foreground">{project.description}</p>
               <div className="mt-7"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Highlights</p><ul className="mt-4 grid gap-3 sm:grid-cols-2">{project.highlights.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-slate-300"><Check className="mt-1 size-3.5 shrink-0 text-cyan" />{item}</li>)}</ul></div><div className="mt-8 flex flex-wrap gap-3">{project.repository ? <Button asChild><ExternalLink href={project.repository}><Github className="size-4" />Open repository <ArrowUpRight className="size-4" /></ExternalLink></Button> : null}<Button variant="outline" onClick={onClose}>Close</Button></div></div>
@@ -258,8 +256,8 @@ function Projects() {
 
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
-      <div className="no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">{projectCategories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${category === item ? "border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}</div>
+      <div className="projects-heading flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
+      <div className="project-filters no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">{projectCategories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${category === item ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}</div>
       <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{filteredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} onDetails={setSelectedProject} />)}</motion.div>
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
@@ -268,9 +266,44 @@ function Projects() {
 
 function Journey() {
   return (
-    <section id="journey" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-24 sm:px-8">
-      <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming to building backend systems that solve practical problems." align="center" />
-      <div className="relative mx-auto mt-14 max-w-2xl"><div className="absolute bottom-7 left-6 top-7 w-px bg-gradient-to-b from-cyan via-cyan/35 to-transparent sm:left-1/2" />{journey.map((step, index) => <motion.div key={step} initial={{ opacity: 0, x: index % 2 === 0 ? -24 : 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.45 }} className={`relative mb-6 flex items-center gap-5 sm:justify-between ${index % 2 === 0 ? "sm:flex-row" : "sm:flex-row-reverse"}`}><div className="order-2 w-full sm:w-[calc(50%-2rem)]"><Card className={`p-4 transition hover:border-cyan/30 ${index === journey.length - 1 ? "border-cyan/30 bg-cyan/10" : ""}`}><p className="text-sm font-semibold text-white">{step}</p><p className="mt-1 text-xs text-muted-foreground">Stage {String(index + 1).padStart(2, "0")}</p></Card></div><div className="relative z-10 order-1 grid size-12 shrink-0 place-items-center rounded-full border border-cyan/40 bg-[#08132f] font-mono text-xs font-bold text-cyan shadow-cyan sm:order-none">{String(index + 1).padStart(2, "0")}</div><div className="hidden w-[calc(50%-2rem)] sm:block" /></motion.div>)}</div>
+    <section id="journey" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8">
+      <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming to building backend systems that solve practical problems." />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {journey.map((step, index) => (
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: index * 0.06 }}
+          >
+            <Card className="group relative flex h-full min-h-36 flex-col overflow-hidden border border-[#D5DADD] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#178499]/50 hover:shadow-lg">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="journey-stage-number grid size-10 place-items-center rounded-xl bg-[#178499] font-mono text-sm font-bold text-white shadow-sm">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B858A]">
+                  Stage {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <p className="text-sm font-semibold leading-6 text-[#292F33]">{step}</p>
+              <div className="absolute bottom-0 left-5 right-5 h-0.5 origin-left scale-x-0 bg-[#178499] transition-transform duration-200 group-hover:scale-x-100" />
+            </Card>
+          </motion.div>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#178499]/20 bg-[#178499]/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#178499] text-white">
+            <BriefcaseBusiness className="size-4" />
+          </span>
+          <div>
+            <p className="text-sm font-semibold text-[#292F33]">Professional goal</p>
+            <p className="mt-1 text-sm text-[#59646A]">Seeking a Remote Junior .NET Role</p>
+          </div>
+        </div>
+        <span className="w-fit rounded-full border border-[#178499]/25 bg-white px-3 py-1 text-xs font-semibold text-[#178499]">Open to opportunities</span>
+      </div>
     </section>
   );
 }
@@ -281,156 +314,84 @@ function Contact() {
       id="contact"
       className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24 sm:px-8"
     >
-      <Card className="relative overflow-hidden p-7 sm:p-12">
-        <div className="absolute -right-20 -top-28 size-80 rounded-full bg-cyan/10 blur-3xl" />
-        <div className="absolute -bottom-28 -left-24 size-72 rounded-full bg-blue-600/15 blur-3xl" />
+      <div className="mx-auto mb-10 max-w-2xl text-center">
+        <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#126C7D]">
+          Contact
+        </p>
+        <h2 className="text-balance text-3xl font-bold tracking-[-0.045em] text-[#292F33] sm:text-5xl">
+          Let&apos;s build something useful.
+        </h2>
+        <p className="mt-4 text-base leading-7 text-[#505A60]">
+          Have a project, an opportunity, or a technical conversation in mind?
+          I&apos;d be glad to connect.
+        </p>
+      </div>
 
-        <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
-          <div>
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan">
-              <span className="size-2 rounded-full bg-cyan" />
-              Available for internships
-            </p>
-
-            <h2 className="mt-5 max-w-xl text-balance text-3xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
-              Let&apos;s build something useful.
-            </h2>
-
-            <p className="mt-5 max-w-xl leading-7 text-muted-foreground">
-              I&apos;m interested in opportunities to contribute as a Junior
-              C#/.NET Backend Developer, learn from an engineering team, and
-              help turn real-world requirements into dependable software.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <a href={profile.cvPath} download>
-                  <Download className="size-4" />
-                  Download CV
-                </a>
-              </Button>
-
-              <Button asChild variant="outline" size="lg">
-                <ExternalLink href={profile.github}>
-                  <Github className="size-4" />
-                  GitHub
-                </ExternalLink>
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid gap-3">
-
-            {/* GitHub */}
-            <ExternalLink href={profile.github} className="contact-link">
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
-                <Github className="size-5" />
-              </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  GitHub
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
-                  @Albarafahed
-                </span>
-              </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+      <Card className="contact-panel contact-icons-panel relative overflow-hidden p-8 sm:p-12">
+        <div className="contact-panel-glow absolute -right-20 -top-24 size-80 rounded-full blur-3xl" />
+        <div className="relative flex flex-col items-center gap-7">
+          <span className="contact-availability inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
+            <span className="size-2 rounded-full bg-white" />
+            {profile.availability}
+          </span>
+          <div className="contact-icon-links flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+            <ExternalLink href={profile.github} className="contact-icon-link" aria-label="GitHub" title="GitHub">
+              <Github className="size-6" />
             </ExternalLink>
-
-            {/* LinkedIn */}
-            <ExternalLink href={profile.linkedin} className="contact-link">
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
-                <Linkedin className="size-5" />
-              </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  LinkedIn
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
-                  albara-csharp-developer
-                </span>
-              </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+            <ExternalLink href={profile.linkedin} className="contact-icon-link" aria-label="LinkedIn" title="LinkedIn">
+              <Linkedin className="size-6" />
             </ExternalLink>
-
-            {/* Email */}
-            <ExternalLink
-              href="mailto:alharissyalbara@gmail.com"
-              className="contact-link"
-            >
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
-                <Mail className="size-5" />
-              </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  Email
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
-                  alharissyalbara@gmail.com
-                </span>
-              </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+            <ExternalLink href="mailto:alharissyalbara@gmail.com" className="contact-icon-link" aria-label="Email" title="Email">
+              <Mail className="size-6" />
             </ExternalLink>
-
-            {/* WhatsApp */}
-            <ExternalLink
-              href="https://wa.me/967774559799"
-              className="contact-link"
-            >
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
-                <MessageCircle className="size-5" />
-              </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  WhatsApp
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
-                  +967 774 559 799
-                </span>
-              </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+            <ExternalLink href="https://wa.me/967774559799" className="contact-icon-link" aria-label="WhatsApp" title="WhatsApp">
+              <MessageCircle className="size-6" />
             </ExternalLink>
-
-            {/* Phone */}
-            <ExternalLink
-              href="tel:+967774559799"
-              className="contact-link"
-            >
-              <span className="grid size-11 place-items-center rounded-xl bg-white/[0.06] text-cyan">
-                <Phone className="size-5" />
-              </span>
-
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  Phone
-                </span>
-                <span className="mt-0.5 block text-sm font-semibold text-white">
-                  +967 774 559 799
-                </span>
-              </span>
-
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
+            <ExternalLink href="tel:+967774559799" className="contact-icon-link" aria-label="Phone" title="Phone">
+              <Phone className="size-6" />
             </ExternalLink>
-
           </div>
         </div>
       </Card>
     </section>
   );
 }
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => setVisible(window.scrollY > 480);
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible ? (
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 12, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.9 }}
+          whileHover={{ y: -3, scale: 1.04 }}
+          whileTap={{ scale: 0.92 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="back-to-top fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-2xl border shadow-lg backdrop-blur sm:bottom-7 sm:right-7"
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <ArrowDown className="size-5 rotate-180" />
+        </motion.button>
+      ) : null}
+    </AnimatePresence>
+  );
+}
 
 function Footer() {
-  return <footer className="border-t border-white/10 px-6 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><p className="text-sm text-muted-foreground">Designed &amp; Developed by <span className="font-semibold text-white">Albara Fahed Alharissy</span></p><div className="flex items-center gap-4">{socialLinks.map((social) => { const Icon = social.icon; return <ExternalLink key={social.label} href={social.href} className="text-muted-foreground transition hover:text-cyan"><Icon className="size-4" aria-label={social.label} /></ExternalLink>; })}<span className="text-xs text-slate-500">© {new Date().getFullYear()}</span></div></div></footer>;
+  return <footer className="border-t border-white/10 px-6 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"><p className="text-sm text-muted-foreground">Designed &amp; Developed by <span className="font-semibold">Albara Fahed Alharissy</span></p><div className="flex items-center gap-4">{socialLinks.map((social) => { const Icon = social.icon; return <ExternalLink key={social.label} href={social.href} className="text-muted-foreground transition hover:text-cyan"><Icon className="size-4" aria-label={social.label} /></ExternalLink>; })}<span className="text-xs text-slate-500">© {new Date().getFullYear()}</span></div></div></footer>;
 }
 
 export function Portfolio() {
-  return <><Background /><Navbar /><main><Hero /><About /><Skills /><Projects /><Journey /><Contact /></main><Footer /></>;
+  return <><Background /><Navbar /><main><Hero /><About /><Skills /><Projects /><Journey /><Contact /></main><BackToTop /><Footer /></>;
 }
