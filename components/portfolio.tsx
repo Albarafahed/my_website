@@ -241,12 +241,17 @@ function About() {
     </section>
   );
 }
-function Skills() {
+function Skills({ isReady }: { isReady: boolean }) {
   return (
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <SectionHeading eyebrow="Skills" title="A backend-first toolkit." description="Practical backend capabilities demonstrated across API and desktop projects — from architecture and database design to authentication, authorization, and testing." />
-      <div className="mt-14 grid gap-5 sm:grid-cols-2">
-        {skillGroups.map((group, index) => {
+      <div className="mt-14 grid gap-5 sm:grid-cols-2" aria-busy={!isReady}>
+        {!isReady ? skillGroups.map((group, index) => (
+          <div key={index} className="skill-card skeleton-card h-full rounded-2xl border p-6 sm:p-7" aria-hidden="true">
+            <div className="flex items-start justify-between gap-6"><div className="min-w-0 flex-1 space-y-3"><span className="skeleton-block block h-6 w-2/3" /><span className="skeleton-block block h-4 w-full" /><span className="skeleton-block block h-4 w-4/5" /></div><span className="skeleton-block size-11 shrink-0 rounded-xl" /></div>
+            <div className="mt-6 flex flex-wrap gap-2">{group.skills.slice(0, 5).map((_, chip) => <span key={chip} className="skeleton-block h-7 w-16 rounded-lg" />)}</div>
+          </div>
+        )) : skillGroups.map((group, index) => {
           const Icon = group.icon;
           return (
             <motion.div key={group.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: index * 0.08 }}>
@@ -284,7 +289,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
   );
 }
 
-function Projects() {
+function Projects({ isReady }: { isReady: boolean }) {
   const [category, setCategory] = useState<ProjectCategory | "All">("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const filteredProjects = useMemo(() => category === "All" ? projects : projects.filter((project) => project.category === category), [category]);
@@ -293,7 +298,14 @@ function Projects() {
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <div className="projects-heading flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
       <div className="project-filters no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">{projectCategories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${category === item ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}</div>
-      <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{filteredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} onDetails={setSelectedProject} />)}</motion.div>
+      <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-busy={!isReady}>
+        {!isReady ? filteredProjects.slice(0, 3).map((project, index) => (
+          <div key={index} className="project-card skeleton-card skeleton-card-dark min-h-[500px] overflow-hidden rounded-2xl" aria-hidden="true">
+            <div className="skeleton-project-media relative flex h-48 items-center justify-center"><span className="skeleton-block size-20 rounded-3xl" /><span className="skeleton-block absolute left-3 top-3 h-6 w-20 rounded-full" /><span className="skeleton-block absolute right-3 top-3 h-5 w-16 rounded-full" /></div>
+            <div className="space-y-4 p-5"><span className="skeleton-block block h-6 w-3/4" /><div className="space-y-2"><span className="skeleton-block block h-3.5 w-full" /><span className="skeleton-block block h-3.5 w-11/12" /><span className="skeleton-block block h-3.5 w-2/3" /></div><div className="flex flex-wrap gap-2">{project.technologies.slice(0, 4).map((_, chip) => <span key={chip} className="skeleton-block h-6 w-16 rounded-md" />)}</div><div className="flex gap-2 pt-6"><span className="skeleton-block h-9 flex-1 rounded-lg" /><span className="skeleton-block h-9 w-24 rounded-lg" /></div></div>
+          </div>
+        )) : filteredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} onDetails={setSelectedProject} />)}
+      </motion.div>
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
@@ -431,5 +443,7 @@ function Footer() {
 }
 
 export function Portfolio() {
-  return <><Background /><Navbar /><main><Hero /><About /><Skills /><CareerSection /><Projects /><Journey /><Contact /></main><BackToTop /><Footer /></>;
+  const [isReady, setIsReady] = useState(false);
+  useEffect(() => { setIsReady(true); }, []);
+  return <><Background /><Navbar /><main><Hero /><About /><Skills isReady={isReady} /><CareerSection isReady={isReady} /><Projects isReady={isReady} /><Journey /><Contact /></main><BackToTop /><Footer /></>;
 }
