@@ -1584,25 +1584,3 @@ a[role="button"]:active *,
   color: #FFFFFF !important;
 }
 
-
-/* Match Case Study hover to the Details button's light-grey hover treatment. */
-.project-card .project-card-content .case-study-button:hover,
-.project-card .project-card-content .case-study-button:focus-visible {
-  background: #E5E7E9 !important;
-  background-color: #E5E7E9 !important;
-  border-color: #E5E7E9 !important;
-  color: #292F33 !important;
-  box-shadow: none !important;
-}
-.project-card .project-card-content .case-study-button:hover *,
-.project-card .project-card-content .case-study-button:focus-visible * {
-  color: #292F33 !important;
-}
-.project-card .project-card-content .case-study-button:active {
-  background: #D5DADD !important;
-  border-color: #D5DADD !important;
-  color: #292F33 !important;
-}
-.project-card .project-card-content .case-study-button:active * {
-  color: #292F33 !important;
-}
