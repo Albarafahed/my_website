@@ -1593,3 +1593,18 @@ a[role="button"]:active *,
 html, body {
   background-color: #E5E7E9 !important;
 }
+
+
+/* Enforce the silver canvas on the actual page, not only the decorative layer. */
+html {
+  background: #E5E7E9 !important;
+}
+body {
+  background: #E5E7E9 !important;
+  background-color: #E5E7E9 !important;
+  color: #292F33 !important;
+}
+.site-background {
+  z-index: -1 !important;
+  background: linear-gradient(180deg, #E5E7E9 0%, #DDE1E4 52%, #E5E7E9 100%) !important;
+}
