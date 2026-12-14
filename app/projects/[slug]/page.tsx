@@ -62,7 +62,7 @@ const caseStudies = {
     eyebrow: "Backend API",
     architecture: "Clean Architecture",
     summary:
-      "A secure .NET 8 contact-management API organized into Domain, Application, Infrastructure, and API projects. It uses EF Core and SQL Server, with JWT authentication, role-based access, contact ownership enforcement, and audit logging.",
+      "A Clean Architecture REST API organized into Domain, Application, Infrastructure, and API projects. It uses ASP.NET Core Web API, EF Core, SQL Server, Repository Pattern, Dependency Injection, and DTOs, with JWT authentication, role- and ownership-based authorization, rate limiting, logging, and auditing.",
     icon: ContactRound,
     problem:
       "A multi-user contact system must protect private records while keeping business rules, application workflows, persistence, and HTTP concerns maintainable and clearly separated.",
@@ -170,6 +170,40 @@ const caseStudies = {
     next: ["Review password storage and local credential handling using a modern password-hashing approach.", "Add automated tests for billing, appointments, and visit workflows.", "Consider inventory and multi-branch capabilities only if the project scope requires them."],
     stackNote: "C# · Windows Forms · .NET Framework 4.7.2 · ADO.NET · SQL Server · 3-Tier architecture",
   },
+  "enterprise-inventory-analytics": {
+    eyebrow: "Graduation project · Dec 2026 – Present",
+    architecture: "Offline-first modular architecture",
+    summary:
+      "An enterprise inventory management and analytics system being developed as a university graduation project. Its target architecture combines a central SQL Server database, per-device SQLite storage, synchronization workflows, modular .NET backend services, and predictive analytics through a Python AI service.",
+    icon: Layers3,
+    problem:
+      "Warehouse operations need to continue during connectivity interruptions while preserving controlled inventory movements, reliable synchronization, and institution-wide visibility when devices reconnect.",
+    workflow: ["Warehouse user and device", "Local WinForms client", "Per-device SQLite store", "Synchronization API", "Central SQL Server", "Analytics and forecasting service"],
+    decisions: [
+      ["Offline-first operation", "The design allows warehouse staff to continue permitted local operations while connectivity is unavailable; synchronization is handled when the device reconnects."],
+      ["Central authority with local storage", "SQL Server is the central source of truth, while each device uses SQLite for local operations and cached working data."],
+      ["Controlled synchronization", "Operations are designed to carry device and operation identifiers so the central service can validate, process, and reconcile submitted changes."],
+      ["Modular backend services", "The ASP.NET Core Web API and application layers separate use cases, business rules, persistence, and synchronization responsibilities."],
+      ["Predictive analytics", "A Python-based AI service is planned to analyze historical inventory data and provide forecasts and anomaly insights without blocking core inventory workflows."],
+    ],
+    capabilities: [
+      "Requirements and system architecture for an offline-first inventory platform",
+      "Central SQL Server and per-device SQLite data model",
+      "Device-aware synchronization and operation reconciliation design",
+      "Warehouse, device, inventory, and user-permission workflows",
+      "Predictive inventory analytics planned through a Python service",
+    ],
+    evidence: [
+      ["Project stage", "The project is in progress; the current portfolio description covers its analysis and design scope, not a completed production implementation."],
+      ["Architecture scope", "The planned stack includes C#, .NET, ASP.NET Core Web API, SQL Server, SQLite, and Python."],
+    ],
+    limitations: [
+      "The system is an active graduation project and should not be presented as a completed or deployed product.",
+      "Predictive analytics and synchronization behavior remain subject to implementation and verification during later project phases.",
+    ],
+    next: ["Implement the central API and data model.", "Build the per-device SQLite workflow and synchronization pipeline.", "Integrate and evaluate predictive analytics using historical inventory data.", "Test offline operations, synchronization conflicts, authorization, and data consistency."],
+    stackNote: "C# · .NET · ASP.NET Core Web API · SQL Server · SQLite · Python · Offline-first design",
+  },
 } as const;
 
 type CaseStudySlug = keyof typeof caseStudies;
@@ -225,7 +259,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
         <ArrowLeft className="size-4" /> Back to all projects
       </Link>
 
-      <header className="relative mt-9 overflow-hidden rounded-3xl border border-white/10 bg-[#0b193b] p-7 sm:p-10">
+      <header className="case-study-hero relative mt-9 overflow-hidden rounded-3xl border border-white/10 bg-[#0b193b] p-7 sm:p-10">
         <div aria-hidden="true" className="absolute -right-16 -top-20 size-64 rounded-full border border-cyan/10" />
         <div aria-hidden="true" className="absolute -bottom-24 -left-12 size-64 rounded-full bg-cyan/5 blur-3xl" />
         <div className="relative">
@@ -237,12 +271,12 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
               <Icon className="size-10" strokeWidth={1.5} />
             </div>
             <div>
-              <h1 className="text-3xl font-bold tracking-[-0.04em] text-white sm:text-4xl">{project.title}</h1>
-              <p className="mt-3 max-w-2xl leading-7 text-slate-300">{study.summary}</p>
+              <h1 className="case-study-title text-3xl font-bold tracking-[-0.04em] text-white sm:text-4xl">{project.title}</h1>
+              <p className="case-study-description mt-3 max-w-2xl leading-7 text-slate-300">{study.summary}</p>
             </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            {project.repository && <Button asChild><a href={project.repository} target="_blank" rel="noreferrer"><Github className="size-4" /> View source code <ArrowUpRight className="size-4" /></a></Button>}
+            {project.repository && <Button asChild className="case-study-source-button"><a href={project.repository} target="_blank" rel="noreferrer"><Github className="size-4" /> View source code <ArrowUpRight className="size-4" /></a></Button>}
             <Button asChild variant="outline"><Link href="/#contact">Get in touch</Link></Button>
           </div>
         </div>

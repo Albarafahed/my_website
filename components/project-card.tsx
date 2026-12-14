@@ -58,7 +58,6 @@ const toneMap: Record<Project["category"], string> = {
   "C++": "from-violet-500/25 via-blue-500/10 to-transparent",
   "SQL Server": "from-cyan-400/20 via-teal-400/10 to-transparent",
   Flutter: "from-sky-400/20 via-indigo-500/10 to-transparent",
-  "PHP & MySQL": "from-indigo-500/25 via-purple-500/10 to-transparent",
   Python: "from-amber-300/20 via-sky-500/10 to-transparent",
 };
 
@@ -150,7 +149,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
             {project.featured ? (
               <Button asChild size="sm" className="case-study-button">
                 <Link href={`/projects/${project.slug}`} onClick={(event) => event.stopPropagation()}>
-                  Case study
+                  Case Study
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Button>

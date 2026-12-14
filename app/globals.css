@@ -1403,3 +1403,150 @@ a[role="button"]:active *,
 @media (min-width: 1024px) {
   .site-nav-links { display: flex !important; }
 }
+
+
+/* Case-study hero: force readable foregrounds on the dark navy header. */
+.case-study-hero .case-study-title,
+.case-study-hero .case-study-description { color: #FFFFFF !important; }
+.case-study-hero .case-study-description { color: #F1F5F9 !important; }
+.case-study-hero .case-study-source-button,
+.case-study-hero .case-study-source-button * {
+  background: #178499 !important;
+  border-color: #178499 !important;
+  color: #FFFFFF !important;
+}
+.case-study-hero .case-study-source-button:hover,
+.case-study-hero .case-study-source-button:hover * {
+  background: #42A6B6 !important;
+  border-color: #42A6B6 !important;
+  color: #FFFFFF !important;
+}
+
+/* Project details dialog must be an opaque, light surface over a dim backdrop. */
+.project-dialog-backdrop { background: rgba(15, 23, 42, .60) !important; }
+.project-dialog {
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+.project-dialog h3 { color: #0F172A !important; }
+.project-dialog p,
+.project-dialog li,
+.project-dialog span { color: #334155; }
+.project-dialog .text-cyan { color: #126C7D !important; }
+.project-dialog button[aria-label="Close project details"] { color: #475569 !important; }
+.project-dialog button[aria-label="Close project details"]:hover { color: #FFFFFF !important; }
+
+/* Career and certification cards retain the portfolio's dark-card visual system. */
+.career-card {
+  border: 1px solid rgba(255,255,255,.12) !important;
+  background: #292F33 !important;
+}
+.certification-chip { transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+.certification-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(66,166,182,.55);
+  background: rgba(23,132,153,.10);
+}
+.back-to-top { bottom: calc(env(safe-area-inset-bottom) + 1.25rem) !important; }
+
+
+/* Keep the source-code button's icon transparent while preserving its contrast. */
+.case-study-hero .case-study-source-button { background: #178499 !important; border-color: #178499 !important; color: #FFFFFF !important; }
+.case-study-hero .case-study-source-button * { background: transparent !important; border-color: transparent !important; color: #FFFFFF !important; }
+.case-study-hero .case-study-source-button:hover { background: #42A6B6 !important; border-color: #42A6B6 !important; }
+
+
+/* Experience and education: structured cards with clear hierarchy. */
+.career-timeline .career-card {
+  min-height: 100%;
+  border: 1px solid rgba(201,206,210,.2) !important;
+  border-radius: 1.35rem !important;
+  background: #292F33 !important;
+  box-shadow: 0 16px 38px rgba(0,0,0,.13);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.career-timeline .career-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(66,166,182,.62) !important;
+  box-shadow: 0 22px 46px rgba(0,0,0,.2);
+}
+.career-card-accent {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #178499, #42A6B6 58%, transparent);
+}
+.career-icon-wrap {
+  color: #FFFFFF !important;
+  background: rgba(23,132,153,.2);
+  border: 1px solid rgba(66,166,182,.35);
+}
+.career-index { color: #9AA7AD; }
+.career-meta {
+  border-color: rgba(201,206,210,.17);
+  color: #C9D1D5;
+}
+.career-count {
+  color: #D9F4F7;
+  background: rgba(23,132,153,.18);
+  border: 1px solid rgba(66,166,182,.28);
+}
+.certification-chip {
+  border: 1px solid rgba(201,206,210,.16);
+  background: #292F33;
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.certification-chip:hover {
+  transform: translateY(-3px);
+  border-color: rgba(66,166,182,.62);
+  background: rgba(23,132,153,.13);
+}
+.certification-number {
+  color: #FFFFFF;
+  background: #178499;
+  border: 1px solid rgba(255,255,255,.16);
+}
+@media (max-width: 639px) {
+  .career-timeline .career-card { padding: 1.35rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-timeline .career-card,
+  .certification-chip { transition: none !important; }
+}
+
+
+/* Match Experience, Education and certification surfaces to the Backend Development skill cards. */
+.career-timeline .career-card,
+.career-card,
+.certification-chip {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C9CED2 !important;
+  box-shadow: 0 12px 32px rgba(41,47,51,.07) !important;
+}
+.career-timeline .career-card:hover,
+.certification-chip:hover {
+  background: #FFFFFF !important;
+  border-color: #42A6B6 !important;
+  box-shadow: 0 16px 36px rgba(41,47,51,.11) !important;
+}
+.career-card h3,
+.career-card p,
+.career-card .career-index,
+.career-card .career-meta,
+.certification-chip > span:last-child {
+  color: #292F33 !important;
+}
+.career-card .career-meta {
+  border-color: #D5DADD !important;
+}
+.career-card .career-icon-wrap {
+  background: rgba(23,132,153,.10) !important;
+  border-color: rgba(23,132,153,.22) !important;
+  color: #126C7D !important;
+}
+.career-card .career-card-accent { opacity: .9; }
+.certification-chip .certification-number {
+  color: #FFFFFF !important;
+}

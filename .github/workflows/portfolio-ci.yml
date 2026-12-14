@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, "design/**"]
+    branches: [main, "design/**", "portfolio/**"]
 
 permissions:
   contents: read
@@ -34,8 +34,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Lint
+        run: pnpm lint
+
       - name: Check TypeScript
         run: pnpm exec tsc --noEmit
+
+      - name: Verify public assets
+        run: pnpm verify:assets
 
       - name: Build production app
         run: pnpm build
