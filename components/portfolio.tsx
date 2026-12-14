@@ -140,7 +140,7 @@ function Navbar() {
             </div>
             <div className="mt-3 border-t border-[#D5DADD] pt-3">
               <Button asChild size="sm" className="petrol-button w-full justify-center">
-                <Link href="#contact" onClick={() => setIsOpen(false)}>Let&apos;s connect <ArrowRight className="size-3.5" /></Link>
+                <Link href="#contact" onClick={() => setIsOpen(false)}>Let&apos;s Connect <ArrowRight className="size-3.5" /></Link>
               </Button>
             </div>
           </motion.div>
@@ -396,7 +396,7 @@ function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const updateVisibility = () => setVisible(window.scrollY > 480);
+    const updateVisibility = () => {\n      const footerTop = document.querySelector("footer")?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;\n      setVisible(window.scrollY > 480 && footerTop > window.innerHeight - 96);\n    };
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
     return () => window.removeEventListener("scroll", updateVisibility);
