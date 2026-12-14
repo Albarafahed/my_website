@@ -1403,3 +1403,49 @@ a[role="button"]:active *,
 @media (min-width: 1024px) {
   .site-nav-links { display: flex !important; }
 }
+
+
+/* Case-study hero: force readable foregrounds on the dark navy header. */
+.case-study-hero .case-study-title,
+.case-study-hero .case-study-description { color: #FFFFFF !important; }
+.case-study-hero .case-study-description { color: #F1F5F9 !important; }
+.case-study-hero .case-study-source-button,
+.case-study-hero .case-study-source-button * {
+  background: #178499 !important;
+  border-color: #178499 !important;
+  color: #FFFFFF !important;
+}
+.case-study-hero .case-study-source-button:hover,
+.case-study-hero .case-study-source-button:hover * {
+  background: #42A6B6 !important;
+  border-color: #42A6B6 !important;
+  color: #FFFFFF !important;
+}
+
+/* Project details dialog must be an opaque, light surface over a dim backdrop. */
+.project-dialog-backdrop { background: rgba(15, 23, 42, .60) !important; }
+.project-dialog {
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+.project-dialog h3 { color: #0F172A !important; }
+.project-dialog p,
+.project-dialog li,
+.project-dialog span { color: #334155; }
+.project-dialog .text-cyan { color: #126C7D !important; }
+.project-dialog button[aria-label="Close project details"] { color: #475569 !important; }
+.project-dialog button[aria-label="Close project details"]:hover { color: #FFFFFF !important; }
+
+/* Career and certification cards retain the portfolio's dark-card visual system. */
+.career-card {
+  border: 1px solid rgba(255,255,255,.12) !important;
+  background: rgba(17, 29, 39, .94) !important;
+}
+.certification-chip { transition: transform .2s ease, border-color .2s ease, background-color .2s ease; }
+.certification-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(66,166,182,.55);
+  background: rgba(23,132,153,.10);
+}
+.back-to-top { bottom: calc(env(safe-area-inset-bottom) + 1.25rem) !important; }
