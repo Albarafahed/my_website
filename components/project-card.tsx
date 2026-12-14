@@ -133,7 +133,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
 
           <div className="mt-auto flex items-center gap-2 pt-6">
             {project.repository ? (
-              <Button asChild variant="outline" size="sm" className="flex-1">
+              <Button asChild variant="outline" size="sm" className="project-github-button flex-1">
                 <a href={project.repository} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} aria-label={`Open ${project.title} on GitHub`}>
                   <Github className="size-3.5" />
                   GitHub
@@ -146,7 +146,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
               </span>
             )}
             {project.featured ? (
-              <Button asChild size="sm" className="petrol-button">
+              <Button asChild size="sm" className="case-study-button">
                 <Link href={`/projects/${project.slug}`} onClick={(event) => event.stopPropagation()}>
                   Case study
                   <ArrowUpRight className="size-3.5" />
