@@ -150,7 +150,7 @@ export const projects: Project[] = [
     title: "Calculator",
     category: "C# WinForms",
     description: "A C# Windows Forms calculator for practicing event-driven UI programming and handling user input for arithmetic operations.",
-    image: "https://images.unsplash.com/photo-1656711111035-e9a5d6fb3c29?auto=format&fit=crop&w=1200&q=85",
+    image: "https://raw.githubusercontent.com/Albarafahed/Calculator-Windows-Form-CSharp/master/Images/Calculator.png",
     technologies: ["C#", "Windows Forms", "Event Handling"],
     highlights: ["C#", "Windows Forms", "Event handling"],
     repository: "https://github.com/Albarafahed/Calculator-Windows-Form-CSharp",
