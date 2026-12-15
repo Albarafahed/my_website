@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { projects } from "@/data/projects";
+import { caseStudySlugs } from "@/data/case-study-slugs";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -206,14 +207,14 @@ const caseStudies = {
   },
 } as const;
 
-type CaseStudySlug = keyof typeof caseStudies;
+type CaseStudySlug = (typeof caseStudySlugs)[number];
 
 function isCaseStudySlug(slug: string): slug is CaseStudySlug {
-  return Object.prototype.hasOwnProperty.call(caseStudies, slug);
+  return (caseStudySlugs as readonly string[]).includes(slug);
 }
 
 export function generateStaticParams() {
-  return Object.keys(caseStudies).map((slug) => ({ slug }));
+  return caseStudySlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -222,10 +223,42 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (!isCaseStudySlug(slug)) {
+    return {
+      title: "Project Not Found | Albara's Portfolio",
+      robots: { index: false, follow: false },
+    };
+  }
+
   const project = projects.find((item) => item.slug === slug);
+  const study = caseStudies[slug];
+  if (!project) {
+    return {
+      title: "Project Not Found | Albara's Portfolio",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const title = `${project.title} | Albara's Portfolio`;
+  const description = study.summary;
+  const canonical = `/projects/${slug}`;
+
   return {
-    title: project ? `${project.title} | Albara's Portfolio` : "Project Not Found | Albara's Portfolio",
-    description: project?.description,
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "Albara Fahed Alharissy",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 
