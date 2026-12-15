@@ -147,7 +147,7 @@ main > section:not(.hero-section) {
 .skill-card h3, .project-card h3 { color: #29362f; }
 .skill-card p, .project-card p { color: #4e5c53; }
 #projects .project-filters { margin-top: 2rem; }
-#projects .project-card-content { padding: clamp(.9rem, 1.5vw, 1.15rem); }
+#projects .project-card-content { padding: clamp(1.15rem, 2vw, 1.5rem); }
 #journey .relative.mx-auto.mt-14 { margin-top: 2.75rem; }
 #journey .relative.mx-auto.mt-14 > div > div { margin-bottom: 1rem; }
 #journey .relative.mx-auto.mt-14 > div > div > div:first-child > div {
