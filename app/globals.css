@@ -193,8 +193,6 @@ a.contact-link:hover { border-color: rgba(var(--petrol-rgb), .38); background: r
 
 /* Responsive layout system */
 
-html { scroll-padding-top: 6rem; }
-body { overflow-x: clip; }
 
 main > section:not(.hero-section) {
   padding-block: var(--section-space);
@@ -504,14 +502,6 @@ footer { padding-block: 1.75rem; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
 
 
 /* Click and touch feedback */
@@ -1345,14 +1335,13 @@ a[role="button"]:active *,
 .skeleton-card {
   position: relative;
   overflow: hidden;
-  --skeleton-base: var(--skeleton-base);
   --skeleton-highlight: var(--page);
 }
 .skeleton-block {
   position: relative;
   display: inline-block;
   overflow: hidden;
-  background: var(--skeleton-base, var(--skeleton-base));
+  background: var(--skeleton-base);
   border-radius: .45rem;
 }
 .skeleton-block::after {
