@@ -26,6 +26,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 
 import type { Project, ProjectIcon } from "@/data/projects";
 import { Button } from "@/components/ui/button";
@@ -50,6 +51,27 @@ const iconMap: Record<ProjectIcon, LucideIcon> = {
   brain: BrainCircuit,
   server: Server,
   graduation: GraduationCap,
+};
+
+const iconColorMap: Record<ProjectIcon, string> = {
+  id: "#60A5FA",
+  contacts: "#2DD4BF",
+  clinic: "#FB7185",
+  building: "#FBBF24",
+  pizza: "#FB923C",
+  calculator: "#A78BFA",
+  notebook: "#CBD5E1",
+  game: "#C084FC",
+  code: "#38BDF8",
+  terminal: "#4ADE80",
+  database: "#34D399",
+  mobile: "#22D3EE",
+  book: "#FACC15",
+  tasks: "#F472B6",
+  medical: "#FDA4AF",
+  brain: "#A78BFA",
+  server: "#2DD4BF",
+  graduation: "#93C5FD",
 };
 
 const toneMap: Partial<Record<Project["category"], string>> = {
@@ -92,7 +114,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
           <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
-          <div className="project-icon-tile relative grid size-20 place-items-center rounded-3xl text-white transition duration-500 group-hover:scale-105">
+          <div className="project-icon-tile relative grid size-20 place-items-center rounded-3xl transition duration-500 group-hover:scale-105" style={{ "--project-icon-color": iconColorMap[project.icon] } as CSSProperties}>
             <Icon className="size-11" strokeWidth={1.6} />
           </div>
           <div className="project-category absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur">
