@@ -262,7 +262,7 @@ export const projects: Project[] = [
     title: "Memory Math Game",
     category: "Games",
     description: "An educational mobile game combining memory challenges with basic mathematics.",
-    image: "https://sefikcevik.com/_astro/ss-4.BTklBdsB_79jnj.webp",
+    image: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cd/c1/2d/cdc12d3f-d951-facd-ec8d-ce01bfa2b020/us_minus_t2_1.jpeg/471x1024.jpeg",
     technologies: ["Flutter", "Dart", "Memory Game"],
     highlights: ["Memory-based challenges", "Math exercises", "Interactive gameplay"],
     repository: "https://github.com/Albarafahed/Memory-Math-Game-Flutter",
