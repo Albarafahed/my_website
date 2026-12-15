@@ -457,7 +457,7 @@ function Projects({ isReady }: { isReady: boolean }) {
 function Journey() {
   return (
     <section id="journey" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
-      <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming to building backend systems that solve practical problems." />
+      <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming and desktop applications to backend engineering, while expanding my skills in frontend web development." />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {journey.map((step, index) => (
           <motion.div
@@ -489,7 +489,7 @@ function Journey() {
           </span>
           <div>
             <p className="text-sm font-semibold text-[#292F33]">Professional goal</p>
-            <p className="mt-1 text-sm text-[#59646A]">Seeking a Remote Junior .NET Role</p>
+            <p className="mt-1 text-sm text-[#59646A]">Seeking Remote Junior .NET Backend Developer Opportunities</p>
           </div>
         </div>
         <span className="w-fit rounded-full border border-[#178499]/25 bg-white px-3 py-1 text-xs font-semibold text-[#178499]">Open to opportunities</span>
