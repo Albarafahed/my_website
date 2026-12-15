@@ -5,27 +5,27 @@
 /* Single source of truth for the silver, charcoal, and petrol palette. */
 :root {
   color-scheme: light;
-  --page: var(--page);
+  --page: #F7F9FA;
   --surface: #FFFFFF;
-  --ink: var(--charcoal);
+  --ink: #292F33;
   --muted: #59646A;
-  --line: var(--silver-border);
-  --silver-border: var(--silver-border);
-  --silver-muted: var(--silver-muted);
-  --silver-hover: var(--silver-hover);
-  --silver-active: var(--silver-active);
-  --petrol: var(--petrol);
-  --petrol-hover: var(--petrol-hover);
-  --petrol-dark: var(--petrol-dark);
+  --line: #D5DADD;
+  --silver-border: #C9CED2;
+  --silver-muted: #7B858A;
+  --silver-hover: #B9C1C6;
+  --silver-active: #9AA3A9;
+  --petrol: #178499;
+  --petrol-hover: #42A6B6;
+  --petrol-dark: #126C7D;
   --petrol-rgb: 23, 132, 153;
-  --charcoal: var(--charcoal);
-  --charcoal-hover: var(--charcoal-hover);
-  --charcoal-active: var(--charcoal-active);
+  --charcoal: #292F33;
+  --charcoal-hover: #505A60;
+  --charcoal-active: #424B50;
   --charcoal-rgb: 41, 47, 51;
   --white: #FFFFFF;
-  --white-soft: var(--white-soft);
-  --skeleton-base: var(--skeleton-base);
-  --skeleton-highlight: var(--page);
+  --white-soft: #F1F5F9;
+  --skeleton-base: #E4E8EB;
+  --skeleton-highlight: #F7F9FA;
   --shadow-soft: 0 16px 42px rgba(41, 47, 51, .07);
   --section-space: clamp(3.5rem, 6vw, 5.5rem);
 }
