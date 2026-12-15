@@ -361,7 +361,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
 
       <section className="mt-5">
         <Card className="p-6 sm:p-8">
-          <SectionHeading icon={CheckCircle2} eyebrow="Current implementation" title="Implemented capabilities" />
+          <SectionHeading icon={CheckCircle2} eyebrow="Current design" title="Designed capabilities" />
           <ul className="grid gap-3 sm:grid-cols-2">
             {study.capabilities.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-slate-300"><CheckCircle2 className="mt-1 size-4 shrink-0 text-cyan" /><span>{item}</span></li>)}
           </ul>
