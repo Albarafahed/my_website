@@ -712,23 +712,6 @@ a[role="button"]:active *,
   color: #FFFFFF !important;
 }
 
-/* Case study returns to a monochrome charcoal-and-white treatment. */
-.project-card .case-study-button,
-.project-card .case-study-button:hover,
-.project-card .case-study-button:focus-visible,
-.project-card .case-study-button:active {
-  background: var(--charcoal) !important;
-  border-color: var(--charcoal) !important;
-  color: #FFFFFF !important;
-  box-shadow: none !important;
-}
-.project-card .case-study-button *,
-.project-card .case-study-button:hover *,
-.project-card .case-study-button:focus-visible *,
-.project-card .case-study-button:active * {
-  color: #FFFFFF !important;
-}
-
 /* GitHub action uses petrol fill with a deliberate charcoal label. */
 .project-card .project-github-button,
 .project-card .project-github-button:hover,
@@ -902,19 +885,6 @@ a[role="button"]:active *,
 .project-card .project-card-content .project-github-button {
   background: var(--petrol) !important;
   border-color: var(--petrol) !important;
-}
-.project-card .project-card-content .case-study-button,
-.project-card .project-card-content .details-button {
-  background: #FFFFFF !important;
-  border-color: #FFFFFF !important;
-  color: var(--charcoal) !important;
-}
-.project-card .project-card-content .case-study-button *,
-.project-card .project-card-content .details-button * { color: var(--charcoal) !important; }
-.project-card .project-card-content .case-study-button:hover,
-.project-card .project-card-content .details-button:hover {
-  background: var(--silver-hover) !important;
-  border-color: var(--silver-hover) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .project-card-image { transition: none !important; }
