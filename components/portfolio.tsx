@@ -41,12 +41,15 @@ const navItems = [
 ];
 
 const journey = [
-  "Programming",
+  "Programming Fundamentals",
   "Desktop Applications",
   "SQL Server",
   "ADO.NET",
-  "ASP.NET Core",
+  "ASP.NET Core Web API",
   "Entity Framework Core",
+  "API Security",
+  "SOLID Principles",
+  "Frontend Web Development",
 ];
 
 function ExternalLink({ href, children, className, "aria-label": ariaLabel, title }: { href: string; children: ReactNode; className?: string; "aria-label"?: string; title?: string }) {
@@ -472,9 +475,15 @@ function Journey() {
                 <span className="journey-stage-number grid size-10 place-items-center rounded-xl bg-[#178499] font-mono text-sm font-bold text-white shadow-sm">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B858A]">
-                  Stage {String(index + 1).padStart(2, "0")}
-                </span>
+                {index === journey.length - 1 ? (
+                  <span className="rounded-full border border-[#178499]/25 bg-[#178499]/[0.08] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#178499]">
+                    In Progress
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B858A]">
+                    Stage {String(index + 1).padStart(2, "0")}
+                  </span>
+                )}
               </div>
               <p className="text-sm font-semibold leading-6 text-[#292F33]">{step}</p>
               <div className="absolute bottom-0 left-5 right-5 h-0.5 origin-left scale-x-0 bg-[#178499] transition-transform duration-200 group-hover:scale-x-100" />
