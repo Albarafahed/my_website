@@ -1369,9 +1369,3 @@ a[role="button"]:active *,
   .skeleton-block::after { animation: none; transform: none; opacity: .35; }
 }
 
-
-/* Compact project cards — combined from PR #12 without replacing PR #11 styling. */
-#projects .project-card-content { padding: clamp(.9rem, 1.5vw, 1.15rem); }
-@media (max-width: 640px) {
-  #projects .project-card-content { padding: .9rem; }
-}
