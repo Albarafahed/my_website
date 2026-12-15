@@ -123,7 +123,7 @@ export function CareerSection({ isReady }: { isReady: boolean }) {
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-cyan">
               Continuous learning
             </p>
-            <h3 className="mt-2 flex items-center gap-3 text-2xl font-bold tracking-[-0.03em] text-white">
+            <h3 className="mt-2 flex items-center gap-3 text-2xl font-bold tracking-[-0.03em] text-[#1F2933]">
               <Award size={23} className="text-cyan" />
               Selected certifications
             </h3>
