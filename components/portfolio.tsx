@@ -19,7 +19,7 @@ import {
   X,
   MessageCircle,
 } from "lucide-react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { ProjectCard } from "@/components/project-card";
 import { CareerSection } from "@/components/career-section";
@@ -27,7 +27,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { profile } from "@/data/profile";
-import { projectCategories, projects, type Project, type ProjectCategory } from "@/data/projects";
+import { projectCategoryGroups, projects, type Project, type ProjectCategory } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 import { socialLinks } from "@/data/social";
 
@@ -41,12 +41,15 @@ const navItems = [
 ];
 
 const journey = [
-  "Programming",
+  "Programming Fundamentals",
   "Desktop Applications",
   "SQL Server",
   "ADO.NET",
-  "ASP.NET Core",
+  "ASP.NET Core Web API",
   "Entity Framework Core",
+  "API Security",
+  "SOLID Principles",
+  "Frontend Web Development",
 ];
 
 function ExternalLink({ href, children, className, "aria-label": ariaLabel, title }: { href: string; children: ReactNode; className?: string; "aria-label"?: string; title?: string }) {
@@ -71,14 +74,18 @@ function Background() {
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape" && isOpen) {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, []);
+  }, [isOpen]);
 
   return (
     <header className="site-header sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
@@ -103,6 +110,7 @@ function Navbar() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="mobile-menu-button grid size-10 shrink-0 place-items-center rounded-xl lg:hidden"
           onClick={() => setIsOpen((value) => !value)}
@@ -268,20 +276,124 @@ function Skills({ isReady }: { isReady: boolean }) {
 }
 
 function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [onClose]);
+    if (!project) return;
+
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    dialogRef.current?.querySelector<HTMLElement>("[data-dialog-close]")?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ?? [],
+      ).filter((element) => element.getClientRects().length > 0);
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialogRef.current?.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousBodyOverflow;
+      previouslyFocused?.focus();
+    };
+  }, [project, onClose]);
 
   return (
     <AnimatePresence>
       {project ? (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="project-dialog-backdrop fixed inset-0 z-50 grid place-items-center bg-slate-900/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={onClose}>
-          <motion.div initial={{ opacity: 0, scale: 0.96, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 18 }} transition={{ duration: 0.2 }} onMouseDown={(event) => event.stopPropagation()} className="project-dialog w-full max-w-xl overflow-hidden rounded-3xl bg-white text-slate-700 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5"><span className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">{project.category}</span><button className="grid size-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900" onClick={onClose} aria-label="Close project details"><X className="size-5" /></button></div>
-            <div className="p-6 sm:p-8"><h3 id="project-title" className="text-2xl font-bold tracking-[-0.03em] text-slate-900">{project.title}</h3><p className="mt-4 leading-7 text-slate-600">{project.description}</p>
-              <div className="mt-7"><p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Highlights</p><ul className="mt-4 grid gap-3 sm:grid-cols-2">{project.highlights.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-slate-700"><Check className="mt-1 size-3.5 shrink-0 text-cyan" />{item}</li>)}</ul></div><div className="mt-8 flex flex-wrap gap-3">{project.repository ? <Button asChild><ExternalLink href={project.repository}><Github className="size-4" />Open repository <ArrowUpRight className="size-4" /></ExternalLink></Button> : null}<Button variant="outline" onClick={onClose}>Close</Button></div></div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="project-dialog-backdrop fixed inset-0 z-50 grid place-items-center bg-slate-900/60 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            ref={dialogRef}
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 18 }}
+            transition={{ duration: 0.2 }}
+            className="project-dialog w-full max-w-xl overflow-hidden rounded-3xl bg-white text-slate-700 shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-title"
+            tabIndex={-1}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">
+                {(project.categories ?? [project.category]).join(" · ")}
+              </span>
+              <button
+                type="button"
+                data-dialog-close
+                className="grid size-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                onClick={onClose}
+                aria-label="Close project details"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+            <div className="p-6 sm:p-8">
+              <h3 id="project-title" className="text-2xl font-bold tracking-[-0.03em] text-slate-900">
+                {project.title}
+              </h3>
+              <p className="mt-4 leading-7 text-slate-600">{project.description}</p>
+              <div className="mt-7">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Highlights</p>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex gap-2 text-sm leading-6 text-slate-700">
+                      <Check className="mt-1 size-3.5 shrink-0 text-cyan" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.repository ? (
+                  <Button asChild>
+                    <ExternalLink href={project.repository}>
+                      <Github className="size-4" />
+                      Open repository
+                      <ArrowUpRight className="size-4" />
+                    </ExternalLink>
+                  </Button>
+                ) : null}
+                <Button variant="outline" onClick={onClose}>Close</Button>
+              </div>
+            </div>
           </motion.div>
         </motion.div>
       ) : null}
@@ -290,23 +402,56 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
 }
 
 function Projects({ isReady }: { isReady: boolean }) {
-  const [category, setCategory] = useState<ProjectCategory | "All">("All");
+  const [categoryGroup, setCategoryGroup] = useState<string | "all">("all");
+  const [subcategory, setSubcategory] = useState<ProjectCategory | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const filteredProjects = useMemo(() => category === "All" ? projects : projects.filter((project) => project.category === category), [category]);
+  const closeProjectDialog = useCallback(() => setSelectedProject(null), []);
+  const activeGroup = projectCategoryGroups.find((group) => group.id === categoryGroup);
+  const visibleSubcategories = activeGroup?.categories ?? [];
+  const filteredProjects = useMemo(() => {
+    const matches = projects.filter((project) => {
+      const projectCategories: readonly string[] = project.categories ?? [project.category];
+      if (categoryGroup === "all") return !subcategory || projectCategories.includes(subcategory);
+      if (!activeGroup || !projectCategories.some((item) => (activeGroup.categories as readonly string[]).includes(item))) return false;
+      return !subcategory || projectCategories.includes(subcategory);
+    });
+
+    if (categoryGroup !== "web") return matches;
+
+    const backendPriority = [
+      "contacts-management-api",
+      "student-management-api",
+      "enterprise-inventory-analytics",
+    ];
+    return matches.sort((a, b) => {
+      const aPriority = backendPriority.indexOf(a.slug);
+      const bPriority = backendPriority.indexOf(b.slug);
+      return (aPriority < 0 ? backendPriority.length : aPriority) - (bPriority < 0 ? backendPriority.length : bPriority);
+    });
+  }, [categoryGroup, subcategory, activeGroup]);
 
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
       <div className="projects-heading flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
-      <div className="project-filters no-scrollbar mt-10 flex gap-2 overflow-x-auto pb-2">{projectCategories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${category === item ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}</div>
+      <div className="mt-10 space-y-3">
+        <div className="project-filters no-scrollbar flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter projects by development area">
+          <button type="button" aria-pressed={categoryGroup === "all"} onClick={() => { setCategoryGroup("all"); setSubcategory(null); }} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${categoryGroup === "all" ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>All Projects</button>
+          {projectCategoryGroups.map((group) => <button type="button" key={group.id} aria-pressed={categoryGroup === group.id} onClick={() => { setCategoryGroup(group.id); setSubcategory(null); }} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${categoryGroup === group.id ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{group.label}</button>)}
+        </div>
+        {categoryGroup !== "all" && visibleSubcategories.length > 0 ? <div className="project-subfilters no-scrollbar flex flex-wrap gap-2" role="group" aria-label="Filter projects by specialization">
+          <button type="button" aria-pressed={subcategory === null} onClick={() => setSubcategory(null)} className={`project-filter whitespace-nowrap rounded-full border px-3 py-1.5 text-[11px] font-semibold transition ${subcategory === null ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>All {activeGroup?.label}</button>
+          {visibleSubcategories.map((item) => <button type="button" key={item} aria-pressed={subcategory === item} onClick={() => setSubcategory(item)} className={`project-filter whitespace-nowrap rounded-full border px-3 py-1.5 text-[11px] font-semibold transition ${subcategory === item ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>{item}</button>)}
+        </div> : null}
+      </div>
       <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-busy={!isReady}>
         {!isReady ? filteredProjects.slice(0, 3).map((project, index) => (
-          <div key={index} className="project-card skeleton-card skeleton-card-dark min-h-[500px] overflow-hidden rounded-2xl" aria-hidden="true">
-            <div className="skeleton-project-media relative flex h-48 items-center justify-center"><span className="skeleton-block size-20 rounded-3xl" /><span className="skeleton-block absolute left-3 top-3 h-6 w-20 rounded-full" /><span className="skeleton-block absolute right-3 top-3 h-5 w-16 rounded-full" /></div>
-            <div className="space-y-4 p-5"><span className="skeleton-block block h-6 w-3/4" /><div className="space-y-2"><span className="skeleton-block block h-3.5 w-full" /><span className="skeleton-block block h-3.5 w-11/12" /><span className="skeleton-block block h-3.5 w-2/3" /></div><div className="flex flex-wrap gap-2">{project.technologies.slice(0, 4).map((_, chip) => <span key={chip} className="skeleton-block h-6 w-16 rounded-md" />)}</div><div className="flex gap-2 pt-6"><span className="skeleton-block h-9 flex-1 rounded-lg" /><span className="skeleton-block h-9 w-24 rounded-lg" /></div></div>
+          <div key={index} className="project-card skeleton-card skeleton-card-dark min-h-[430px] overflow-hidden rounded-2xl" aria-hidden="true">
+            <div className="skeleton-project-media relative flex h-40 items-center justify-center"><span className="skeleton-block size-16 rounded-2xl" /><span className="skeleton-block absolute left-3 top-3 h-6 w-20 rounded-full" /><span className="skeleton-block absolute right-3 top-3 h-5 w-16 rounded-full" /></div>
+            <div className="space-y-3 p-4"><span className="skeleton-block block h-6 w-3/4" /><div className="space-y-2"><span className="skeleton-block block h-3.5 w-full" /><span className="skeleton-block block h-3.5 w-11/12" /><span className="skeleton-block block h-3.5 w-2/3" /></div><div className="flex flex-wrap gap-2">{project.technologies.slice(0, 4).map((_, chip) => <span key={chip} className="skeleton-block h-6 w-16 rounded-md" />)}</div><div className="flex gap-2 pt-4"><span className="skeleton-block h-9 flex-1 rounded-lg" /><span className="skeleton-block h-9 w-24 rounded-lg" /></div></div>
           </div>
         )) : filteredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} onDetails={setSelectedProject} />)}
       </motion.div>
-      <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectDialog project={selectedProject} onClose={closeProjectDialog} />
     </section>
   );
 }
@@ -314,7 +459,7 @@ function Projects({ isReady }: { isReady: boolean }) {
 function Journey() {
   return (
     <section id="journey" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
-      <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming to building backend systems that solve practical problems." />
+      <SectionHeading eyebrow="Learning journey" title="One focused step at a time." description="A progression from foundational programming and desktop applications to backend engineering, while expanding my skills in frontend web development." />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {journey.map((step, index) => (
           <motion.div
@@ -329,9 +474,15 @@ function Journey() {
                 <span className="journey-stage-number grid size-10 place-items-center rounded-xl bg-[#178499] font-mono text-sm font-bold text-white shadow-sm">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B858A]">
-                  Stage {String(index + 1).padStart(2, "0")}
-                </span>
+                {index === journey.length - 1 ? (
+                  <span className="rounded-full border border-[#178499]/25 bg-[#178499]/[0.08] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#178499]">
+                    In Progress
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7B858A]">
+                    Stage {String(index + 1).padStart(2, "0")}
+                  </span>
+                )}
               </div>
               <p className="text-sm font-semibold leading-6 text-[#292F33]">{step}</p>
               <div className="absolute bottom-0 left-5 right-5 h-0.5 origin-left scale-x-0 bg-[#178499] transition-transform duration-200 group-hover:scale-x-100" />
@@ -346,7 +497,7 @@ function Journey() {
           </span>
           <div>
             <p className="text-sm font-semibold text-[#292F33]">Professional goal</p>
-            <p className="mt-1 text-sm text-[#59646A]">Seeking a Remote Junior .NET Role</p>
+            <p className="mt-1 text-sm text-[#59646A]">Seeking Remote Junior .NET Backend Developer Opportunities</p>
           </div>
         </div>
         <span className="w-fit rounded-full border border-[#178499]/25 bg-white px-3 py-1 text-xs font-semibold text-[#178499]">Open to opportunities</span>

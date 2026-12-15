@@ -26,6 +26,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 
 import type { Project, ProjectIcon } from "@/data/projects";
 import { Button } from "@/components/ui/button";
@@ -52,13 +53,39 @@ const iconMap: Record<ProjectIcon, LucideIcon> = {
   graduation: GraduationCap,
 };
 
-const toneMap: Record<Project["category"], string> = {
-  WinForms: "from-sky-400/20 via-cyan-400/10 to-transparent",
+const iconColorMap: Record<ProjectIcon, string> = {
+  id: "#60A5FA",
+  contacts: "#2DD4BF",
+  clinic: "#FB7185",
+  building: "#FBBF24",
+  pizza: "#FB923C",
+  calculator: "#A78BFA",
+  notebook: "#CBD5E1",
+  game: "#C084FC",
+  code: "#38BDF8",
+  terminal: "#4ADE80",
+  database: "#34D399",
+  mobile: "#22D3EE",
+  book: "#FACC15",
+  tasks: "#F472B6",
+  medical: "#FDA4AF",
+  brain: "#A78BFA",
+  server: "#2DD4BF",
+  graduation: "#93C5FD",
+};
+
+const toneMap: Partial<Record<Project["category"], string>> = {
+  "C# WinForms": "from-sky-400/20 via-cyan-400/10 to-transparent",
   Backend: "from-cyan-400/25 via-blue-500/10 to-transparent",
   "C++": "from-violet-500/25 via-blue-500/10 to-transparent",
-  "SQL Server": "from-cyan-400/20 via-teal-400/10 to-transparent",
-  Flutter: "from-sky-400/20 via-indigo-500/10 to-transparent",
-  Python: "from-amber-300/20 via-sky-500/10 to-transparent",
+  Frontend: "from-indigo-400/20 via-blue-500/10 to-transparent",
+  "Full Stack": "from-cyan-400/20 via-teal-400/10 to-transparent",
+  Games: "from-violet-400/20 via-indigo-500/10 to-transparent",
+  Applications: "from-sky-400/20 via-indigo-500/10 to-transparent",
+  "UI Projects": "from-sky-400/20 via-indigo-500/10 to-transparent",
+  "AI & Machine Learning": "from-amber-300/20 via-sky-500/10 to-transparent",
+  Automation: "from-amber-300/20 via-sky-500/10 to-transparent",
+  "Python Applications": "from-amber-300/20 via-sky-500/10 to-transparent",
 };
 
 interface ProjectCardProps {
@@ -78,29 +105,20 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.035, 0.18) }}
       className="project-card-wrap group"
-      onClick={() => onDetails(project)}
-      onKeyDown={(event) => {
-        if (event.target !== event.currentTarget) return;
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onDetails(project);
-        }
-      }}
-      tabIndex={0}
-      aria-label={`Open details for ${project.title}`}
+      aria-labelledby={`project-title-${project.slug}`}
     >
-      <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
+      <Card className="project-card relative flex min-h-[430px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan/35 group-hover:shadow-cyan">
         <div aria-hidden="true" className="project-card-image absolute inset-0" style={{ backgroundImage: `url("${project.image}")` }} />
         <div aria-hidden="true" className="project-card-image-shade absolute inset-0" />
-        <div className={`project-preview relative z-10 flex h-48 items-center justify-center overflow-hidden ${toneMap[project.category]}`}>
+        <div className={`project-preview relative z-10 flex h-40 items-center justify-center overflow-hidden ${toneMap[project.category] ?? "from-cyan-400/20 via-slate-400/10 to-transparent"}`}>
           <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
-          <div className="project-icon-tile relative grid size-20 place-items-center rounded-3xl text-white transition duration-500 group-hover:scale-105">
-            <Icon className="size-11" strokeWidth={1.6} />
+          <div className="project-icon-tile relative grid size-16 place-items-center rounded-2xl transition duration-500 group-hover:scale-105" style={{ "--project-icon-color": iconColorMap[project.icon] } as CSSProperties}>
+            <Icon className="size-9" strokeWidth={1.6} />
           </div>
           <div className="project-category absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur">
-            {project.category}
+            {(project.categories ?? [project.category]).join(" · ")}
           </div>
           {project.featured ? (
             <div className="project-featured absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] backdrop-blur">
@@ -109,12 +127,12 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
           ) : null}
         </div>
 
-        <div className="project-card-content relative z-10 flex flex-1 flex-col p-5">
-          <h3 className="text-xl font-bold tracking-[-0.02em] text-white">{project.title}</h3>
-          <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{project.description}</p>
+        <div className="project-card-content relative z-10 flex flex-1 flex-col p-4">
+          <h3 id={`project-title-${project.slug}`} className="text-lg font-bold tracking-[-0.02em] text-white">{project.title}</h3>
+          <p className="mt-2 line-clamp-3 text-[13px] leading-5 text-muted-foreground">{project.description}</p>
 
           {project.featured ? (
-            <ul className="mt-4 grid gap-2">
+            <ul className="mt-3 grid gap-1.5">
               {project.highlights.slice(0, 2).map((item) => (
                 <li key={item} className="flex gap-2 text-xs leading-5 text-muted-foreground">
                   <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan" />
@@ -124,7 +142,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
             </ul>
           ) : null}
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-1.5">
             {project.technologies.slice(0, 4).map((technology) => (
               <span key={technology} className="project-tech rounded-md px-2.5 py-1 text-[11px] font-medium">
                 {technology}
@@ -132,7 +150,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
             ))}
           </div>
 
-          <div className="mt-auto flex items-center gap-2 pt-6">
+          <div className="mt-auto flex items-center gap-2 pt-4">
             {project.repository ? (
               <Button asChild variant="outline" size="sm" className="project-github-button flex-1">
                 <a href={project.repository} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} aria-label={`Open ${project.title} on GitHub`}>
@@ -147,14 +165,14 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
               </span>
             )}
             {project.featured ? (
-              <Button asChild size="sm" className="case-study-button">
+              <Button asChild variant="ghost" size="sm" className="case-study-button">
                 <Link href={`/projects/${project.slug}`} onClick={(event) => event.stopPropagation()}>
                   Case Study
                   <ArrowUpRight className="size-3.5" />
                 </Link>
               </Button>
             ) : (
-              <Button variant="ghost" size="sm" className="details-button" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
+              <Button variant="ghost" size="sm" className="details-button" onClick={() => onDetails(project)} aria-label={`View ${project.title} details`} aria-haspopup="dialog">
                 Details
                 <ChevronRight className="size-3.5" />
               </Button>

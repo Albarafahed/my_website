@@ -1,7 +1,23 @@
 import type { MetadataRoute } from "next";
 
+import { caseStudySlugs } from "@/data/case-study-slugs";
 import { siteConfig } from "@/data/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteConfig.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+  const lastModified = new Date();
+
+  return [
+    {
+      url: siteConfig.url,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+    ...caseStudySlugs.map((slug) => ({
+      url: `${siteConfig.url}/projects/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
 }
