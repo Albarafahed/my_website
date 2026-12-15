@@ -83,16 +83,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.035, 0.18) }}
       className="project-card-wrap group"
-      onClick={() => onDetails(project)}
-      onKeyDown={(event) => {
-        if (event.target !== event.currentTarget) return;
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onDetails(project);
-        }
-      }}
-      tabIndex={0}
-      aria-label={`Open details for ${project.title}`}
+      aria-labelledby={`project-title-${project.slug}`}
     >
       <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
         <div aria-hidden="true" className="project-card-image absolute inset-0" style={{ backgroundImage: `url("${project.image}")` }} />
@@ -115,7 +106,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
         </div>
 
         <div className="project-card-content relative z-10 flex flex-1 flex-col p-5">
-          <h3 className="text-xl font-bold tracking-[-0.02em] text-white">{project.title}</h3>
+          <h3 id={`project-title-${project.slug}`} className="text-xl font-bold tracking-[-0.02em] text-white">{project.title}</h3>
           <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{project.description}</p>
 
           {project.featured ? (
@@ -159,7 +150,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
                 </Link>
               </Button>
             ) : (
-              <Button variant="ghost" size="sm" className="details-button" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
+              <Button variant="ghost" size="sm" className="details-button" onClick={() => onDetails(project)} aria-label={`View ${project.title} details`} aria-haspopup="dialog">
                 Details
                 <ChevronRight className="size-3.5" />
               </Button>
