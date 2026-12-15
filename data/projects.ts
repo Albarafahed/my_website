@@ -86,7 +86,7 @@ export const projects: Project[] = [
     title: "DVLD System",
     category: "C# WinForms",
     description: "A C# Windows Forms application for managing people, drivers, driving-license applications, test appointments, license issuance, and related services through SQL Server and a 3-tier structure.",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85",
+    image: "https://khamsat.hsoubcdn.com/images/profiles/402375/6156c156bb1c52dff2dc34082e3f79d6.jpg",
     technologies: ["C# WinForms", "SQL Server", "3-Tier", "ADO.NET"],
     highlights: ["Drivers management", "License management", "Testing workflow", "User management"],
     repository: "https://github.com/Albarafahed/DVLD-Windows-Form-CSharp",
