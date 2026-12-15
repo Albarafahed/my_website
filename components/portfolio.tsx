@@ -422,7 +422,6 @@ function Projects({ isReady }: { isReady: boolean }) {
       "contacts-management-api",
       "student-management-api",
       "enterprise-inventory-analytics",
-      "sql-database-practice",
     ];
     return matches.sort((a, b) => {
       const aPriority = backendPriority.indexOf(a.slug);
