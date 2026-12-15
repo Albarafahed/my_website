@@ -17,6 +17,7 @@
   --petrol: #178499;
   --petrol-hover: #42A6B6;
   --petrol-dark: #126C7D;
+  --accent-strong: var(--petrol-dark);
   --petrol-rgb: 23, 132, 153;
   --charcoal: #292F33;
   --charcoal-hover: #505A60;
