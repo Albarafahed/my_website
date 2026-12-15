@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   BookOpen,
@@ -74,8 +73,6 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
-  const router = useRouter();
-  const openProject = () => project.collectionHref ? router.push(project.collectionHref) : onDetails(project);
   const Icon = iconMap[project.icon] ?? CircleHelp;
 
   return (
@@ -86,16 +83,16 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.035, 0.18) }}
       className="project-card-wrap group"
-      onClick={openProject}
+      onClick={() => onDetails(project)}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          openProject();
+          onDetails(project);
         }
       }}
       tabIndex={0}
-      aria-label={project.collectionHref ? `Open ${project.title} collection` : `Open details for ${project.title}`}
+      aria-label={`Open details for ${project.title}`}
     >
       <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-1 group-hover:border-cyan/35 group-hover:shadow-cyan">
         <div aria-hidden="true" className="project-card-image absolute inset-0" style={{ backgroundImage: `url("${project.image}")` }} />
@@ -141,14 +138,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
           </div>
 
           <div className="mt-auto flex items-center gap-2 pt-6">
-            {project.collectionHref ? (
-              <Button asChild variant="outline" size="sm" className="project-github-button flex-1">
-                <Link href={project.collectionHref} onClick={(event) => event.stopPropagation()}>
-                  <ArrowUpRight className="size-3.5" />
-                  Explore collection
-                </Link>
-              </Button>
-            ) : project.repository ? (
+            {project.repository ? (
               <Button asChild variant="outline" size="sm" className="project-github-button flex-1">
                 <a href={project.repository} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()} aria-label={`Open ${project.title} on GitHub`}>
                   <Github className="size-3.5" />
@@ -167,11 +157,6 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
                   Case Study
                   <ArrowUpRight className="size-3.5" />
                 </Link>
-              </Button>
-            ) : project.collectionHref ? (
-              <Button variant="ghost" size="sm" className="details-button" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
-                Details
-                <ChevronRight className="size-3.5" />
               </Button>
             ) : (
               <Button variant="ghost" size="sm" className="details-button" onClick={(event) => { event.stopPropagation(); onDetails(project); }} aria-label={`View ${project.title} details`}>
