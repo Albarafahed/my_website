@@ -165,7 +165,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
               </span>
             )}
             {project.featured ? (
-              <Button asChild size="sm" className="case-study-button">
+              <Button asChild variant="ghost" size="sm" className="case-study-button">
                 <Link href={`/projects/${project.slug}`} onClick={(event) => event.stopPropagation()}>
                   Case Study
                   <ArrowUpRight className="size-3.5" />
