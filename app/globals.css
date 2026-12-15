@@ -868,11 +868,12 @@ a[role="button"]:active *,
   background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 70%);
 }
 .project-card .project-icon-tile {
-  background: rgba(23,132,153,.88) !important;
-  border: 1px solid rgba(255,255,255,.4);
-  color: #FFFFFF !important;
-  box-shadow: 0 12px 28px rgba(0,0,0,.22);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--project-icon-color) 18%, rgba(255,255,255,.08)) !important;
+  border: 1px solid color-mix(in srgb, var(--project-icon-color) 58%, rgba(255,255,255,.24));
+  color: var(--project-icon-color) !important;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--project-icon-color) 18%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 .project-card .project-category,
 .project-card .project-featured {
