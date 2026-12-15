@@ -306,7 +306,7 @@ export const projects: Project[] = [
     title: "Event Manager",
     category: "Applications",
     description: "A Flutter application for organizing and managing events.",
-    image: "https://images.unsplash.com/photo-150 event?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85",
     technologies: ["Flutter", "Dart", "Event Organization"],
     highlights: ["Event organization", "Event information", "Mobile application workflow"],
     repository: "https://github.com/Albarafahed/Event-Manger-Flutter",
