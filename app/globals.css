@@ -1359,14 +1359,13 @@ a[role="button"]:active *,
 .case-study-content-card svg.text-cyan {
   color: #126C7D !important;
 }
-.case-study-content-card .bg-cyan\\/\\[0\\.06\\] {
+.case-study-content-card [class*="bg-cyan/"] {
   background-color: rgba(23,132,153,.08) !important;
 }
-.case-study-content-card .border-white\\/10 {
+.case-study-content-card [class*="border-white/10"] {
   border-color: #D5DADD !important;
 }
-.case-study-content-card .bg-white\\/\\[0\\.025\\],
-.case-study-content-card .bg-white\\/\\[0\\.035\\] {
+.case-study-content-card [class*="bg-white/"] {
   background-color: #F8FAFB !important;
 }
 .case-study-page > footer p { color: #59646A !important; }
