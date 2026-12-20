@@ -416,23 +416,34 @@ function Projects({ isReady }: { isReady: boolean }) {
       return !subcategory || projectCategories.includes(subcategory);
     });
 
-    if (categoryGroup !== "web") return matches;
+    const projectPriorityByGroup: Record<string, readonly string[]> = {
+      web: [
+        "enterprise-inventory-analytics",
+        "tvet-licensing-system",
+        "contacts-management-api",
+        "student-management-api",
+      ],
+      desktop: [
+        "enterprise-inventory-analytics",
+        "tvet-licensing-system",
+        "dvld-system",
+        "clinic-management",
+        "contacts-management-api",
+      ],
+    };
+    const priority = projectPriorityByGroup[categoryGroup];
+    if (!priority) return matches;
 
-    const backendPriority = [
-      "contacts-management-api",
-      "student-management-api",
-      "enterprise-inventory-analytics",
-    ];
-    return matches.sort((a, b) => {
-      const aPriority = backendPriority.indexOf(a.slug);
-      const bPriority = backendPriority.indexOf(b.slug);
-      return (aPriority < 0 ? backendPriority.length : aPriority) - (bPriority < 0 ? backendPriority.length : bPriority);
+    return [...matches].sort((a, b) => {
+      const aPriority = priority.indexOf(a.slug);
+      const bPriority = priority.indexOf(b.slug);
+      return (aPriority < 0 ? priority.length : aPriority) - (bPriority < 0 ? priority.length : bPriority);
     });
   }, [categoryGroup, subcategory, activeGroup]);
 
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 pt-0 pb-24 sm:px-8">
-      <div className="projects-heading flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Start with my Contacts Management API, then explore the backend and desktop systems where I apply .NET, SQL Server, layered architecture, and API security." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
+      <div className="projects-heading flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><SectionHeading eyebrow="Selected work" title="Projects built through practice." description="Explore the systems I am building, starting with my ongoing AI-powered inventory graduation project, followed by TVET licensing, contact management, and backend API work." /><div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-sm text-muted-foreground"><BriefcaseBusiness className="size-4 text-cyan" /><span>{projects.filter((project) => project.repository).length} linked repositories</span></div></div>
       <div className="mt-10 space-y-3">
         <div className="project-filters no-scrollbar flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter projects by development area">
           <button type="button" aria-pressed={categoryGroup === "all"} onClick={() => { setCategoryGroup("all"); setSubcategory(null); }} className={`project-filter whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${categoryGroup === "all" ? "is-active border-cyan bg-cyan text-navy" : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-cyan/40 hover:text-white"}`}>All Projects</button>
