@@ -25,6 +25,45 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 const caseStudies = {
+  "tvet-licensing-system": {
+    eyebrow: "Desktop + backend management system",
+    architecture: "Clean Architecture with an API-driven Windows Forms client",
+    summary:
+      "A centralized Training and Vocational Education and Training (TVET) licensing system. The Windows Forms client communicates with an ASP.NET Core Web API, which applies application rules and persists institutional records in SQL Server through Entity Framework Core.",
+    icon: GraduationCap,
+    problem:
+      "Training authorities need a consistent way to manage institutes, trainers, trainees, programs, enrollments, certificates, and financial records while controlling access to sensitive operations and keeping activity traceable.",
+    workflow: ["Windows Forms client", "ASP.NET Core Web API", "JWT authentication and authorization", "Application services", "Repositories and EF Core", "SQL Server"],
+    decisions: [
+      ["Clean Architecture", "Domain, Application, Infrastructure, and API layers separate business rules, use cases, persistence, and HTTP concerns."],
+      ["API-driven desktop client", "The Windows Forms application communicates with the backend through API clients instead of accessing the database directly."],
+      ["JWT and refresh tokens", "Protected API requests use JWT authentication, with refresh-token handling for session renewal."],
+      ["Role-based and user-specific authorization", "Roles and user-specific authorization rules protect management operations according to the user's permissions."],
+      ["Entity Framework Core and SQL Server", "EF Core configurations and repositories manage relational data, constraints, and database operations."],
+      ["Audit logging", "Important user activities are recorded to support traceability and administrative review."],
+    ],
+    capabilities: [
+      "Training institute and institute-program management",
+      "Trainer and trainee records",
+      "Training program and enrollment management",
+      "Certificate issuance and management",
+      "Fee bonds, inquiries, and reports",
+      "User management and protected management operations",
+      "Windows Forms client integrated with the ASP.NET Core Web API",
+      "JWT authentication, refresh tokens, role-based authorization, and audit logging",
+    ],
+    evidence: [
+      ["Desktop interface and API documentation", "The repository includes Windows Forms screenshots and Swagger / OpenAPI screenshots, as well as a project walkthrough video."],
+      ["Database verification", "The repository provides SQL Server initialization and database verification scripts."],
+      ["Build verification", "The README documents building the ASP.NET Core API project with the .NET 10 SDK."],
+    ],
+    limitations: [
+      "Automated unit and integration test projects are not documented as part of the current repository; database verification is provided through a SQL script.",
+      "The project documentation describes a local development setup and does not claim a production deployment.",
+    ],
+    next: ["Expand automated unit and integration test coverage for authentication, authorization, and management workflows.", "Improve deployment and environment-configuration documentation.", "Continue refining the desktop user experience and reporting capabilities."],
+    stackNote: "C# · .NET 10 · Windows Forms · ASP.NET Core Web API · EF Core · SQL Server · Clean Architecture · JWT · Swagger",
+  },
   "student-management-api": {
     eyebrow: "Backend API",
     architecture: "Layered architecture",
@@ -60,16 +99,17 @@ const caseStudies = {
     stackNote: "ASP.NET Core Web API · .NET 8 · C# · SQL Server · ADO.NET · JWT · xUnit · Moq",
   },
   "contacts-management-api": {
-    eyebrow: "Backend API",
-    architecture: "Clean Architecture",
+    eyebrow: "Desktop client + backend API",
+    architecture: "Clean Architecture with an API-driven Windows Forms client",
     summary:
-      "A Clean Architecture REST API organized into Domain, Application, Infrastructure, and API projects. It uses ASP.NET Core Web API, EF Core, SQL Server, Repository Pattern, Dependency Injection, and DTOs, with JWT authentication, role- and ownership-based authorization, rate limiting, logging, and auditing.",
+      "A secure contact management system combining a C# Windows Forms client with a .NET 10 ASP.NET Core REST API. The backend is organized into Domain, Application, Infrastructure, and API projects, using EF Core, SQL Server, repositories, DTOs, JWT authentication, role- and ownership-based authorization, rate limiting, and audit logging.",
     icon: ContactRound,
     problem:
       "A multi-user contact system must protect private records while keeping business rules, application workflows, persistence, and HTTP concerns maintainable and clearly separated.",
-    workflow: ["HTTP request", "JWT authentication", "Authorization and ownership checks", "API controller", "Application service", "Repository / Unit of Work", "EF Core", "SQL Server"],
+    workflow: ["Windows Forms client", "ASP.NET Core Web API", "JWT authentication", "Role and ownership checks", "Application services", "Repository / Unit of Work", "EF Core", "SQL Server"],
     decisions: [
       ["Clean Architecture", "Domain, Application, Infrastructure, and API responsibilities are separated, with infrastructure implementations behind application abstractions."],
+      ["Windows Forms client", "The desktop client provides login, registration, contact management, user administration, and audit-log screens while consuming the API."],
       ["JWT and refresh-token lifecycle", "Access tokens authenticate API requests; refresh tokens are stored as hashes and support rotation, revocation, and logout."],
       ["Role and ownership authorization", "Admin and User roles are supported, while contact access is scoped to the authenticated owner."],
       ["Auditability", "Authentication and contact operations produce audit records with outcome, UTC timestamp, affected entity details, and request Trace ID when available."],
@@ -77,7 +117,8 @@ const caseStudies = {
       ["Domain validation and HTTP semantics", "Domain rules validate contact data, while controllers return appropriate HTTP status codes for successful and missing-resource cases."],
     ],
     capabilities: [
-      "Contact and country CRUD operations",
+      "Windows Forms screens for authentication, contacts, users, and audit logs",
+      "Contact and country CRUD operations through the REST API",
       "JWT authentication with registration, login, refresh, token rotation, and logout",
       "Role-based and ownership-based authorization",
       "Hashed password storage and hashed refresh-token storage",
@@ -89,7 +130,7 @@ const caseStudies = {
       "Swagger / OpenAPI documentation with Bearer authentication",
     ],
     evidence: [
-      ["Repository documentation", "The README documents JWT authentication, ownership protection, refresh-token rotation and revocation, rate limiting, audit logs, and the four-project architecture."],
+      ["Repository documentation", "The README documents the Windows Forms client, .NET 10 API, JWT authentication, ownership protection, refresh-token rotation and revocation, rate limiting, audit logs, and the four-project architecture."],
       ["Audit Logs API", "The documented GET /api/AuditLogs endpoint supports admin-only access, filtering, and pagination."],
     ],
     limitations: [
@@ -97,7 +138,7 @@ const caseStudies = {
       "Docker, cloud deployment, CI/CD, API versioning, and advanced search are identified in the README as potential future enhancements.",
     ],
     next: ["Add and run automated unit and integration tests for authentication, ownership, contacts, and audit logging.", "Add deployment automation and containerization when the application is ready for deployment.", "Consider API versioning and advanced contact search as the API evolves."],
-    stackNote: ".NET 8 · ASP.NET Core Web API · C# · EF Core · SQL Server · Clean Architecture · JWT · RBAC · Audit Logging · Swagger",
+    stackNote: "C# · .NET 10 · Windows Forms · ASP.NET Core Web API · EF Core · SQL Server · Clean Architecture · JWT · RBAC · Audit Logging · Swagger",
   },
   "dvld-system": {
     eyebrow: "Desktop management system",
@@ -287,7 +328,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
   const Icon = study.icon;
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl px-5 py-10 sm:px-8 sm:py-16">
+    <main className="case-study-page mx-auto min-h-screen max-w-5xl px-5 py-10 sm:px-8 sm:py-16">
       <Link href="/#projects" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-cyan">
         <ArrowLeft className="size-4" /> Back to all projects
       </Link>
@@ -316,7 +357,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
       </header>
 
       <section className="mt-8 grid gap-5 md:grid-cols-[1.1fr_.9fr]">
-        <Card className="p-6 sm:p-7">
+        <Card className="case-study-content-card p-6 sm:p-7">
           <SectionHeading icon={Workflow} eyebrow="Project context" title="Problem being addressed" />
           <p className="text-sm leading-7 text-slate-300">{study.problem}</p>
         </Card>
@@ -330,7 +371,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
       </section>
 
       <section className="mt-5">
-        <Card className="p-6 sm:p-8">
+        <Card className="case-study-content-card p-6 sm:p-8">
           <SectionHeading icon={Layers3} eyebrow="System design" title="Architecture & request flow" />
           <p className="mb-5 text-sm leading-7 text-slate-300">{study.architecture}. The flow below summarizes the documented responsibility boundaries.</p>
           <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-2">

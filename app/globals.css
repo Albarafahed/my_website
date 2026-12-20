@@ -824,72 +824,66 @@ a[role="button"]:active *,
 }
 
 
-/* Full-bleed project photography with a dark readable overlay. */
+/* Project cards: clear repository screenshots with a calm, readable content panel. */
 .project-card {
   position: relative;
   isolation: isolate;
-  background: var(--charcoal) !important;
-  border-color: rgba(255,255,255,.22) !important;
+  overflow: hidden;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 8px 28px rgba(var(--charcoal-rgb), .055);
 }
-.project-card-image {
-  z-index: -2;
-  background-size: cover;
-  background-position: center;
-  transform: scale(1.01);
-  transition: transform .55s ease;
-}
-.project-card-image-shade {
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(20,29,33,.34) 0%, rgba(20,29,33,.68) 43%, rgba(20,29,33,.94) 100%);
-}
-.project-card-wrap:hover .project-card-image { transform: scale(1.07); }
 .project-card .project-preview {
-  background-color: transparent !important;
-  background-image: none !important;
+  border-bottom: 1px solid var(--line);
+  background-color: #E8ECEF !important;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 .project-card .project-preview-wash {
-  background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 70%);
+  background: linear-gradient(180deg, rgba(15,23,42,.02) 45%, rgba(15,23,42,.12) 100%);
 }
+.project-card .project-preview:before,
+.project-card .project-preview:after { display: none; }
 .project-card .project-icon-tile {
-  background: color-mix(in srgb, var(--project-icon-color) 18%, rgba(255,255,255,.08)) !important;
-  border: 1px solid color-mix(in srgb, var(--project-icon-color) 58%, rgba(255,255,255,.24));
-  color: var(--project-icon-color) !important;
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--project-icon-color) 18%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.72);
+  background: rgba(255,255,255,.9) !important;
+  color: var(--petrol-dark) !important;
+  box-shadow: 0 5px 18px rgba(15,23,42,.16);
 }
 .project-card .project-category,
 .project-card .project-featured {
-  background: rgba(255,255,255,.92) !important;
-  border: 1px solid rgba(255,255,255,.65) !important;
-  color: var(--charcoal) !important;
+  background: rgba(255,255,255,.94) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  color: #1F2933 !important;
+  box-shadow: 0 2px 8px rgba(15,23,42,.08);
 }
-.project-card .project-card-content h3,
+.project-card .project-featured { background: rgba(255,255,255,.96) !important; }
+.project-card .project-card-content h3 { color: #1F2933 !important; }
 .project-card .project-card-content p,
 .project-card .project-card-content li,
-.project-card .project-card-content li span {
-  color: #FFFFFF !important;
-}
-.project-card .project-card-content p,
-.project-card .project-card-content li { opacity: .88; }
+.project-card .project-card-content li span { color: #475569 !important; opacity: 1; }
 .project-card .project-tech {
-  background: rgba(255,255,255,.16) !important;
-  border-color: rgba(255,255,255,.28) !important;
-  color: #FFFFFF !important;
-  backdrop-filter: blur(8px);
+  background: #F1F4F5 !important;
+  border-color: #D5DADD !important;
+  color: #334155 !important;
 }
 .project-card .project-tech:hover {
   background: var(--petrol-hover) !important;
   border-color: var(--petrol-hover) !important;
+  color: #FFFFFF !important;
 }
-.project-card .project-card-content .project-github-button {
+.project-card .project-github-button {
   background: var(--petrol) !important;
   border-color: var(--petrol) !important;
+  color: #FFFFFF !important;
+}
+.project-card .project-github-button:hover {
+  background: var(--petrol-hover) !important;
+  border-color: var(--petrol-hover) !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-card-image { transition: none !important; }
+  .project-card { transition: none !important; }
 }
-
 
 /* Professional goal icon: explicit white foreground. */
 #journey .professional-goal-icon,
@@ -1339,3 +1333,65 @@ a[role="button"]:active *,
   .skeleton-block::after { animation: none; transform: none; opacity: .35; }
 }
 
+/* Case-study content cards use the light site surface, so their text must stay dark and high-contrast. */
+.case-study-content-card {
+  background: #FFFFFF !important;
+  border-color: #D5DADD !important;
+  color: #334155 !important;
+}
+.case-study-content-card h2,
+.case-study-content-card h3 {
+  color: #1F2933 !important;
+}
+.case-study-content-card p,
+.case-study-content-card li,
+.case-study-content-card span,
+.case-study-content-card [class*="text-slate-"] {
+  color: #475569 !important;
+}
+.case-study-content-card .text-cyan,
+.case-study-content-card svg.text-cyan {
+  color: #126C7D !important;
+}
+.case-study-content-card [class*="bg-cyan/"] {
+  background-color: rgba(23,132,153,.08) !important;
+}
+.case-study-content-card [class*="border-white/10"] {
+  border-color: #D5DADD !important;
+}
+.case-study-content-card [class*="bg-white/"] {
+  background-color: #F8FAFB !important;
+}
+.case-study-page > footer p { color: #59646A !important; }
+.case-study-page > footer a { color: #126C7D !important; }
+
+/* Final Case Study contrast pass: every content card is light, so all nested text
+   must use dark foregrounds (not only the two cards with a special class). */
+.case-study-page .surface-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #D5DADD !important;
+  color: #334155 !important;
+}
+.case-study-page .surface-card :is(h2, h3) {
+  color: #1F2933 !important;
+}
+.case-study-page .surface-card :is(p, li, span, strong, [class*="text-slate-"], [class~="text-white"], [class~="text-muted-foreground"]) {
+  color: #475569 !important;
+}
+.case-study-page .surface-card :is(.text-cyan, svg.text-cyan, .text-amber-300) {
+  color: #126C7D !important;
+}
+.case-study-page .surface-card [class*="bg-cyan/"] {
+  background-color: #EAF3F4 !important;
+}
+.case-study-page .surface-card [class*="bg-white/"] {
+  background-color: #F5F7F8 !important;
+}
+.case-study-page .surface-card [class*="border-white/"] {
+  border-color: #D5DADD !important;
+}
+.case-study-page .surface-card [class~="text-slate-200"],
+.case-study-page .surface-card [class~="text-slate-300"] {
+  color: #475569 !important;
+}

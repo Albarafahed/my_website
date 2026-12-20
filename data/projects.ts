@@ -35,11 +35,13 @@ export interface Project {
   categories?: readonly ProjectCategory[];
   description: string;
   image: string;
+  imageFit?: "cover" | "contain";
   technologies: readonly string[];
   highlights: readonly string[];
   repository?: string;
   icon: ProjectIcon;
   featured?: boolean;
+  status?: "In Progress" | "Completed";
 }
 
 // Source of truth for every project and repository extracted from the legacy portfolio.
@@ -56,15 +58,30 @@ export const projects: Project[] = [
     repository: "https://github.com/Albarafahed/EnterpriseInventory",
     icon: "brain",
     featured: true,
+    status: "In Progress",
+  },
+  {
+    slug: "tvet-licensing-system",
+    title: "TVET Licensing Management System",
+    category: "C# WinForms",
+    categories: ["C# WinForms", "Backend"],
+    description: "A centralized training and vocational education licensing system that combines a C# Windows Forms desktop client with a .NET 10 ASP.NET Core Web API and SQL Server database.",
+    image: "https://raw.githubusercontent.com/Albarafahed/TVETLicensingSystem/master/Image/ListInstitutes.png",
+    technologies: ["C#", ".NET 10", "Windows Forms", "ASP.NET Core Web API", "Entity Framework Core", "SQL Server", "Clean Architecture", "JWT"],
+    highlights: ["Management of institutes, trainers, trainees, programs, enrollments, certificates, and fee bonds", "Windows Forms client integrated with the ASP.NET Core Web API", "Clean Architecture with Domain, Application, Infrastructure, and API layers", "JWT authentication, refresh tokens, role-based authorization, and rate limiting", "Audit logging for important user activities", "Swagger / OpenAPI documentation and SQL Server database scripts"],
+    repository: "https://github.com/Albarafahed/TVETLicensingSystem",
+    icon: "graduation",
+    featured: true,
   },
   {
     slug: "contacts-management-api",
-    title: "Contacts Management API",
+    title: "Contacts Management System",
     category: "Backend",
-    description: "A Clean Architecture REST API for contact management, built with ASP.NET Core Web API, EF Core, SQL Server, Repository Pattern, Dependency Injection, and DTOs, with JWT authentication, RBAC and ownership authorization, logging, and auditing.",
-    image: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/50adf3168014001.643393930a516.jpg",
-    technologies: [".NET 8", "ASP.NET Core Web API", "EF Core", "SQL Server", "Clean Architecture", "JWT", "RBAC"],
-    highlights: ["JWT authentication with refresh-token rotation and revocation", "Role-based and ownership-based authorization for contact data", "Contact and country management using application services and repositories", "Rate limiting, centralized exception handling, and secure password hashing", "Audit logs with admin-only access, filtering, and pagination", "Unit of Work, Dependency Injection, DTOs, and asynchronous EF Core operations"],
+    categories: ["C# WinForms", "Backend"],
+    description: "A secure contact management solution combining a C# Windows Forms client with a .NET 10 ASP.NET Core REST API, built using Clean Architecture and SQL Server.",
+    image: "https://raw.githubusercontent.com/Albarafahed/ContactsSystemCleanArchitecture/master/docs/images/contacts-list.png",
+    technologies: ["C#", ".NET 10", "Windows Forms", "ASP.NET Core Web API", "EF Core", "SQL Server", "Clean Architecture", "JWT", "RBAC"],
+    highlights: ["Windows Forms client for login, registration, contact management, user administration, and audit-log viewing", "JWT authentication with refresh-token rotation, revocation, and logout", "Role-based and ownership-based authorization for contact data", "Contact and country management using application services and repositories", "Rate limiting, centralized exception handling, and secure password hashing", "Audit logs with admin-only access, filtering, and pagination"],
     repository: "https://github.com/Albarafahed/ContactsSystemCleanArchitecture",
     icon: "contacts",
     featured: true,
@@ -86,7 +103,7 @@ export const projects: Project[] = [
     title: "DVLD System",
     category: "C# WinForms",
     description: "A C# Windows Forms application for managing people, drivers, driving-license applications, test appointments, license issuance, and related services through SQL Server and a 3-tier structure.",
-    image: "https://khamsat.hsoubcdn.com/images/profiles/402375/6156c156bb1c52dff2dc34082e3f79d6.jpg",
+    image: "https://raw.githubusercontent.com/Albarafahed/DVLD-Windows-Form-CSharp/master/Images/Driver/frmListDriver.png",
     technologies: ["C# WinForms", "SQL Server", "3-Tier", "ADO.NET"],
     highlights: ["Drivers management", "License management", "Testing workflow", "User management"],
     repository: "https://github.com/Albarafahed/DVLD-Windows-Form-CSharp",
@@ -100,7 +117,7 @@ export const projects: Project[] = [
     title: "Clinic Management System",
     category: "C# WinForms",
     description: "A C# Windows Forms clinic system that organizes patient records, appointments, doctor visits, pharmacy workflows, billing, and payments through a SQL Server-backed desktop application.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85",
+    image: "https://raw.githubusercontent.com/Albarafahed/Clinic-Windows-Form-CSharp/main/Image/Patient/frmListPatients.png",
     technologies: ["C# WinForms", "SQL Server", ".NET Framework 4.7.2", "Architecture"],
     highlights: ["Patients management", "Doctors management", "Appointments", "Medical operations"],
     repository: "https://github.com/Albarafahed/Clinic-Windows-Form-CSharp",
@@ -113,7 +130,7 @@ export const projects: Project[] = [
     title: "Contacts Management",
     category: "C# WinForms",
     description: "A C# Windows Forms contact manager built with a layered structure, using SQL Server for contact and country records, image-path handling, and DataGridView binding.",
-    image: "https://images.openai.com/static-rsc-4/gTPOyNLAeb3RocrdNV3PBPOvOMbamVss57qOAl8eiD6Qp5VhQbJ0UySbIpfe9i_RF78jMzkL4MCAQCw4YPa11flkHhV495duR7T6Zd6OAtsPmgFVdrARZJGc6M2EbnMVCpD5rGkpcwpyR9tgIXlR9otaOWPH_HbpP6FpPDFLSsvJnq-YN1xA4YrRZZTSmvkf?purpose=inline",
+    image: "https://raw.githubusercontent.com/Albarafahed/Contact-Windows-Form-CSharp/master/Images/frmListContacts.png",
     technologies: ["C# WinForms", "SQL Server", "EF", "Layered Architecture"],
     highlights: ["Contact CRUD operations", "Country management", "Image path handling", "DataGridView binding"],
     repository: "https://github.com/Albarafahed/Contact-Windows-Form-CSharp",
@@ -127,7 +144,7 @@ export const projects: Project[] = [
     category: "C# WinForms",
     description:
       "A desktop real estate management system built using C# WinForms, SQL Server, ADO.NET, and N-Tier Architecture. Manage clients, properties, contracts, payments, and reports through an organized desktop application.",
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85",
+    image: "https://raw.githubusercontent.com/Albarafahed/RealEstateSolution-Windows-Form-CSharp/master/Images/frmCustomers.png",
     technologies: ["C#", ".NET 9", "SQL Server", "ADO.NET", "N-Tier"],
     highlights: ["Client management", "Property management", "Contract management", "Payments and reports"],
     repository: "https://github.com/Albarafahed/RealEstateSolution-Windows-Form-CSharp",
@@ -139,7 +156,7 @@ export const projects: Project[] = [
     title: "Pizza Ordering System",
     category: "C# WinForms",
     description: "A C# Windows Forms ordering application that practices desktop UI design, order-management workflows, and JSON-based data storage.",
-    image: "https://images.openai.com/static-rsc-4/3WsLuqwg7cCdFH9HbIaFV0Gejv29Qvtba8297UNc3fSsZOWw0j5T5BtA-ENoVBIyJap5_Nb-CiWdCV-QEA5EdPVi804MtdSClM-bKXa73miXLLImDGXOcEOTvbrBwcuANrlpricRFarV_S4bfBAKLwRBgegANf5d2IdcuuaLsss3_FqSBMO3BzN5Hvd3ZcZa?purpose=inline",
+    image: "https://raw.githubusercontent.com/Albarafahed/Pizza-Ordering-Management-System--Windows-Form-CSharp/master/Images/frmPizzaOrder.png",
     technologies: ["C# WinForms", "UI Design", "Order Management","JSON Storage"],
     highlights: ["C# WinForms", "User interface design", "Order management"],
     repository: "https://github.com/Albarafahed/Pizza-Ordering-Management-System--Windows-Form-CSharp",
@@ -151,6 +168,8 @@ export const projects: Project[] = [
     category: "C# WinForms",
     description: "A C# Windows Forms calculator for practicing event-driven UI programming and handling user input for arithmetic operations.",
     image: "https://raw.githubusercontent.com/Albarafahed/Calculator-Windows-Form-CSharp/master/Images/Calculator.png",
+    imageFit: "contain",
+
     technologies: ["C#", "Windows Forms", "Event Handling"],
     highlights: ["C#", "Windows Forms", "Event handling"],
     repository: "https://github.com/Albarafahed/Calculator-Windows-Form-CSharp",
@@ -161,7 +180,7 @@ export const projects: Project[] = [
     title: "Notebook",
     category: "C# WinForms",
     description: "A lightweight C# Windows Forms text editor that practices file handling, form events, and desktop text-editing interactions.",
-    image: "https://images.unsplash.com/photo-1722929025573-3d461531ac4d?auto=format&fit=crop&w=1200&q=85",
+    image: "https://raw.githubusercontent.com/Albarafahed/Note-Book-Windows-Form-CSharp/master/images/Notebook.png",
     technologies: ["C#", "Windows Forms", "File Handling"],
     highlights: ["File handling", "Windows Forms", "C# events"],
     repository: "https://github.com/Albarafahed/Note-Book-Windows-Form-CSharp",
@@ -173,7 +192,7 @@ export const projects: Project[] = [
     title: "XO Game (Windows Forms)",
     category: "C# WinForms",
     description: "A two-player Tic-Tac-Toe desktop game built with C# and Windows Forms, applying turn-based game logic and interactive UI events.",
-    image: "https://images.openai.com/static-rsc-4/9xGyKa1gl6E7mh8vBmSNG6MjVogpGAS8P0Bzv9hfyH8WZ8IRevjm0C_btTh2j1lcabl174H0K7dwznxOxM9dmCjclaa-EbT06P8TE1lB5Y9p0ndKG5qHpnZSH6nCHBXiHJ4MAKHYkbt7aKyslW-knJyLFRSv4WDsQaWj0xmQuZM?purpose=inline",
+    image: "https://raw.githubusercontent.com/Albarafahed/XO-Game-Windows-Form-CSharp/master/Images/XOGame.png",
     technologies: ["C#", "Windows Forms", "Game Logic"],
     highlights: ["Game logic", "C# programming", "UI interaction"],
     repository: "https://github.com/Albarafahed/XO-Game-Windows-Form-CSharp",
@@ -295,7 +314,9 @@ export const projects: Project[] = [
     title: "Event Manager",
     category: "Applications",
     description: "A Flutter mobile app for creating and organizing event information through a focused application interface.",
-    image: "https://cdn.dribbble.com/userupload/46852879/file/1e4c72ba4e1a549aa6bdd48329eefe29.png?resize=%7Bwidth%7Dx%7Bheight%7D&vertical=center",
+    image: "https://raw.githubusercontent.com/Albarafahed/Event-Manger-Flutter/master/assets/images/CreateEvent_screenshot.png",
+    imageFit: "contain",
+
     technologies: ["Flutter", "Dart", "Event Organization"],
     highlights: ["Event organization", "Event information", "Mobile application workflow"],
     repository: "https://github.com/Albarafahed/Event-Manger-Flutter",
@@ -363,7 +384,9 @@ export const projects: Project[] = [
     title: "Traffic Light Control",
     category: "C# WinForms",
     description: "A reusable C# Windows Forms UserControl that simulates a traffic light with automatic state transitions, configurable durations, countdown display, and custom events.",
-    image: "https://images.openai.com/static-rsc-4/D9k1g87YTaPXlmRVxdnGDuY14-W0apZ9xW4tkkmZdl5kocw7eRhqPg3zBasDA47dtnsgUM3Ms01HBfxlTRb9pRN5WHsP9ROaHrEXz9zBI2x5-2Ribdjlqh2TNkyvodn-9thZXHVjijV5NS_cDz2NEuamkB7R9rfkwL7zSbMvLeM?purpose=inline",
+    image: "https://raw.githubusercontent.com/Albarafahed/trafic-light-Project/master/Resources/Red.png",
+    imageFit: "contain",
+
     technologies: ["C#", "Windows Forms", "UserControl", "Timer", "Events", "OOP"],
     highlights: ["Simulate Red, Orange, and Green light states", "Run automatic transitions with a configurable timer", "Customize each light duration and display a countdown", "Expose Start and Stop methods", "Raise custom events when each light turns on or off"],
     repository: "https://github.com/Albarafahed/trafic-light-Project",
