@@ -169,7 +169,7 @@ export const projects: Project[] = [
     description: "A C# Windows Forms calculator for practicing event-driven UI programming and handling user input for arithmetic operations.",
     image: "https://raw.githubusercontent.com/Albarafahed/Calculator-Windows-Form-CSharp/master/Images/Calculator.png",
     imageFit: "contain",
-    imageFit: "contain",
+
     technologies: ["C#", "Windows Forms", "Event Handling"],
     highlights: ["C#", "Windows Forms", "Event handling"],
     repository: "https://github.com/Albarafahed/Calculator-Windows-Form-CSharp",
@@ -316,7 +316,7 @@ export const projects: Project[] = [
     description: "A Flutter mobile app for creating and organizing event information through a focused application interface.",
     image: "https://raw.githubusercontent.com/Albarafahed/Event-Manger-Flutter/master/assets/images/CreateEvent_screenshot.png",
     imageFit: "contain",
-    imageFit: "contain",
+
     technologies: ["Flutter", "Dart", "Event Organization"],
     highlights: ["Event organization", "Event information", "Mobile application workflow"],
     repository: "https://github.com/Albarafahed/Event-Manger-Flutter",
@@ -386,7 +386,7 @@ export const projects: Project[] = [
     description: "A reusable C# Windows Forms UserControl that simulates a traffic light with automatic state transitions, configurable durations, countdown display, and custom events.",
     image: "https://raw.githubusercontent.com/Albarafahed/trafic-light-Project/master/Resources/Red.png",
     imageFit: "contain",
-    imageFit: "contain",
+
     technologies: ["C#", "Windows Forms", "UserControl", "Timer", "Events", "OOP"],
     highlights: ["Simulate Red, Orange, and Green light states", "Run automatic transitions with a configurable timer", "Customize each light duration and display a countdown", "Expose Start and Stop methods", "Raise custom events when each light turns on or off"],
     repository: "https://github.com/Albarafahed/trafic-light-Project",
