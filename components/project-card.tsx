@@ -122,7 +122,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
           </div>
           {project.featured ? (
             <div className="project-featured absolute right-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] backdrop-blur">
-              Featured
+              {project.status ?? "Featured"}
             </div>
           ) : null}
         </div>
