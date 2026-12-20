@@ -1370,3 +1370,34 @@ a[role="button"]:active *,
 }
 .case-study-page > footer p { color: #59646A !important; }
 .case-study-page > footer a { color: #126C7D !important; }
+
+/* Final Case Study contrast pass: every content card is light, so all nested text
+   must use dark foregrounds (not only the two cards with a special class). */
+.case-study-page .surface-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #D5DADD !important;
+  color: #334155 !important;
+}
+.case-study-page .surface-card :is(h2, h3) {
+  color: #1F2933 !important;
+}
+.case-study-page .surface-card :is(p, li, span, strong, [class*="text-slate-"], [class~="text-white"], [class~="text-muted-foreground"]) {
+  color: #475569 !important;
+}
+.case-study-page .surface-card :is(.text-cyan, svg.text-cyan, .text-amber-300) {
+  color: #126C7D !important;
+}
+.case-study-page .surface-card [class*="bg-cyan/"] {
+  background-color: #EAF3F4 !important;
+}
+.case-study-page .surface-card [class*="bg-white/"] {
+  background-color: #F5F7F8 !important;
+}
+.case-study-page .surface-card [class*="border-white/"] {
+  border-color: #D5DADD !important;
+}
+.case-study-page .surface-card [class~="text-slate-200"],
+.case-study-page .surface-card [class~="text-slate-300"] {
+  color: #475569 !important;
+}
