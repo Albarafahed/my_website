@@ -1,4 +1,5 @@
 export const caseStudySlugs = [
+  "tvet-licensing-system",
   "student-management-api",
   "contacts-management-api",
   "dvld-system",
