@@ -108,7 +108,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       aria-labelledby={`project-title-${project.slug}`}
     >
       <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan/35 group-hover:shadow-cyan">
-        <div className={`project-preview relative z-10 flex h-48 items-center justify-center overflow-hidden ${toneMap[project.category] ?? "from-cyan-400/20 via-slate-400/10 to-transparent"}`}>
+        <div className={`project-preview relative z-10 flex h-48 items-center justify-center overflow-hidden ${toneMap[project.category] ?? "from-cyan-400/20 via-slate-400/10 to-transparent"}`} style={{ backgroundImage: `linear-gradient(180deg, rgba(15,23,42,.03), rgba(15,23,42,.12)), url("${project.image}")`, backgroundSize: project.imageFit === "contain" ? "contain" : "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
           <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
