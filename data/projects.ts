@@ -40,6 +40,7 @@ export interface Project {
   repository?: string;
   icon: ProjectIcon;
   featured?: boolean;
+  status?: "In Progress" | "Completed";
 }
 
 // Source of truth for every project and repository extracted from the legacy portfolio.
@@ -56,6 +57,7 @@ export const projects: Project[] = [
     repository: "https://github.com/Albarafahed/EnterpriseInventory",
     icon: "brain",
     featured: true,
+    status: "In Progress",
   },
   {
     slug: "tvet-licensing-system",
