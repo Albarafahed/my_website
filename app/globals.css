@@ -1339,3 +1339,34 @@ a[role="button"]:active *,
   .skeleton-block::after { animation: none; transform: none; opacity: .35; }
 }
 
+/* Case-study content cards use the light site surface, so their text must stay dark and high-contrast. */
+.case-study-content-card {
+  background: #FFFFFF !important;
+  border-color: #D5DADD !important;
+  color: #334155 !important;
+}
+.case-study-content-card h2,
+.case-study-content-card h3 {
+  color: #1F2933 !important;
+}
+.case-study-content-card p,
+.case-study-content-card li,
+.case-study-content-card span {
+  color: #475569 !important;
+}
+.case-study-content-card .text-cyan,
+.case-study-content-card svg.text-cyan {
+  color: #126C7D !important;
+}
+.case-study-content-card .bg-cyan\\/\\[0\\.06\\] {
+  background-color: rgba(23,132,153,.08) !important;
+}
+.case-study-content-card .border-white\\/10 {
+  border-color: #D5DADD !important;
+}
+.case-study-content-card .bg-white\\/\\[0\\.025\\],
+.case-study-content-card .bg-white\\/\\[0\\.035\\] {
+  background-color: #F8FAFB !important;
+}
+.case-study-page > footer p { color: #59646A !important; }
+.case-study-page > footer a { color: #126C7D !important; }
