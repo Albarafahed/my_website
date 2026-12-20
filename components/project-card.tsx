@@ -108,14 +108,12 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
       aria-labelledby={`project-title-${project.slug}`}
     >
       <Card className="project-card relative flex min-h-[500px] h-full flex-col overflow-hidden transition duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan/35 group-hover:shadow-cyan">
-        <div aria-hidden="true" className="project-card-image absolute inset-0" style={{ backgroundImage: `url("${project.image}")` }} />
-        <div aria-hidden="true" className="project-card-image-shade absolute inset-0" />
         <div className={`project-preview relative z-10 flex h-48 items-center justify-center overflow-hidden ${toneMap[project.category] ?? "from-cyan-400/20 via-slate-400/10 to-transparent"}`}>
           <div aria-hidden="true" className="project-preview-wash absolute inset-0" />
           <div aria-hidden="true" className="absolute -right-10 -top-16 size-48 rounded-full border border-white/[0.07]" />
           <div aria-hidden="true" className="absolute -bottom-24 -left-8 size-56 rounded-full border border-white/[0.06]" />
-          <div className="project-icon-tile relative grid size-20 place-items-center rounded-3xl transition duration-500 group-hover:scale-105" style={{ "--project-icon-color": iconColorMap[project.icon] } as CSSProperties}>
-            <Icon className="size-11" strokeWidth={1.6} />
+          <div className="project-icon-tile absolute bottom-3 right-3 grid size-12 place-items-center rounded-2xl transition duration-500 group-hover:scale-105" style={{ "--project-icon-color": iconColorMap[project.icon] } as CSSProperties}>
+            <Icon className="size-6" strokeWidth={1.7} />
           </div>
           <div className="project-category absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur">
             {(project.categories ?? [project.category]).join(" · ")}
