@@ -1351,7 +1351,8 @@ a[role="button"]:active *,
 }
 .case-study-content-card p,
 .case-study-content-card li,
-.case-study-content-card span {
+.case-study-content-card span,
+.case-study-content-card [class*="text-slate-"] {
   color: #475569 !important;
 }
 .case-study-content-card .text-cyan,
